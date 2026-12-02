@@ -1,0 +1,211 @@
+===== R2D2 TRAINING FILES =====
+./checkpoints/r2d2_v1_trained.bin
+./checkpoints/r2d2_v1_trained.json
+./deployment/cpp/r2d2_runtime.cpp
+./deployment/cpp/r2d2_runtime.h
+./deployment/model_schema/r2d2_schema.json
+./software/build/CMakeFiles/avid_daemon.dir/workspaces/avid-task25-deps/layer3/deployment/cpp/r2d2_runtime.cpp.o
+./software/build/CMakeFiles/avid_daemon.dir/workspaces/avid-task25-deps/layer3/deployment/cpp/r2d2_runtime.cpp.o.d
+./software/src/control/r2d2_lstm_controller.h
+./task23_evidence/flow_005_r2d2_delivery.log
+./task23_evidence/r2d2_training_search.txt
+./task23_evidence/restart_training_audit.txt
+./task23_evidence/training_provenance_search.txt
+
+===== TRAINING AND DATA SPLIT REFERENCES =====
+software/src/inference/avid_daemon.cpp:10: *   4. Exact 21-parameter ground-truth tracking (fixes M8), held-out multi-pair,
+software/src/inference/avid_daemon.cpp:291:    } else if (std::strcmp(scenario, "heldout_multi_pair_12_67") == 0) {
+software/src/inference/avid_daemon.cpp:292:        /* Held-out multi-pair crosstalk on (1,2) [edge 1] and (6,7) [edge 4] */
+software/src/inference/avid_daemon.cpp:300:    } else if (std::strcmp(scenario, "heldout_spatial_3qubit_streak") == 0) {
+software/src/inference/avid_daemon.cpp:309:    } else if (std::strcmp(scenario, "heldout_phenomenological_readout") == 0) {
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:307:        ctx.record().test_description = "Run correlated_noise and heldout_multi_pair_12_67 over live AF_UNIX simulation bridge and compare vs static B0 LER";
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:328:            opts.daemon_bin + " --scenario heldout_multi_pair_12_67 --rounds 2048 --window 256 --seed 2026"
+tests/layer3/common/test_ids.yaml:1180:  description: Correlated-noise transition — Compare `stationary_noise` vs `correlated_noise` vs `heldout_multi_pair_12_67`
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:182:            opts.daemon_bin + " --scenario heldout_multi_pair_12_67 --rounds 768 --window 256 --seed 9090 --backend physical"
+
+===== CHECKPOINT REFERENCES =====
+software/tests/test_baseline_suite.cpp:9: *   6. Trained 64-unit Dueling LSTM R2D2 checkpoint loading, multi-action selection,
+software/tests/test_baseline_suite.cpp:156:static void test_trained_r2d2_checkpoint_and_actions() {
+software/tests/test_baseline_suite.cpp:158:    assert(ctrl.is_checkpoint_loaded());
+software/tests/test_baseline_suite.cpp:188:    printf("[PASS] C++ Trained R2D2 Checkpoint Loaded (%zu distinct actions across regimes)\n",
+software/tests/test_baseline_suite.cpp:195:    if (!rt.load_default_checkpoint(&err)) {
+software/tests/test_baseline_suite.cpp:196:        fprintf(stderr, "Failed to load default checkpoint: %s\n", err.c_str());
+software/tests/test_baseline_suite.cpp:235:    test_trained_r2d2_checkpoint_and_actions();
+software/src/control/r2d2_lstm_controller.h:4: *   - Trained checkpoint loading via deployment/cpp/r2d2_runtime.h (fixes M2)
+software/src/control/r2d2_lstm_controller.h:68:    bool load_checkpoint(const std::string& path, std::string* err_msg = nullptr) {
+software/src/control/r2d2_lstm_controller.h:69:        return runtime_.load_checkpoint(path, err_msg);
+software/src/control/r2d2_lstm_controller.h:72:    bool is_checkpoint_loaded() const {
+software/src/control/r2d2_lstm_controller.h:76:    const std::string& checkpoint_path() const {
+software/src/control/r2d2_lstm_controller.h:77:        return runtime_.checkpoint_path();
+software/src/control/r2d2_lstm_controller.h:92:        runtime_.load_default_checkpoint(nullptr);
+software/src/inference/avid_daemon.cpp:7: *      loaded from checkpoints/r2d2_v1_trained.bin via deployment/cpp/ (fixes M1-M4).
+software/src/inference/avid_daemon.cpp:610:    std::string checkpoint_str;
+software/src/inference/avid_daemon.cpp:723:        } else if (std::strcmp(argv[i], "--checkpoint") == 0) {
+software/src/inference/avid_daemon.cpp:725:                std::fprintf(stderr, "[avid_daemon] Missing value for --checkpoint\n");
+software/src/inference/avid_daemon.cpp:728:            checkpoint_str = argv[++i];
+software/src/inference/avid_daemon.cpp:837:    const char *checkpoint_path = checkpoint_str.c_str();
+software/src/inference/avid_daemon.cpp:855:    if (checkpoint_path && checkpoint_path[0] != '\0') {
+software/src/inference/avid_daemon.cpp:857:        if (!g_r2d2.load_checkpoint(checkpoint_path, &err_msg)) {
+software/src/inference/avid_daemon.cpp:858:            std::fprintf(stderr, "[avid_daemon] FATAL: Failed to load R2D2 checkpoint '%s': %s\n",
+software/src/inference/avid_daemon.cpp:859:                         checkpoint_path, err_msg.c_str());
+software/src/inference/avid_daemon.cpp:863:        std::fprintf(stderr, "[avid_daemon] FATAL: controller_mode=avid_r2d2 requires a valid R2D2 checkpoint.\n");
+software/src/inference/avid_daemon.cpp:1597:                "  \"r2d2_checkpoint_loaded\": %s,\n"
+software/src/inference/avid_daemon.cpp:1598:                "  \"r2d2_checkpoint_path\": \"%s\",\n"
+software/src/inference/avid_daemon.cpp:1686:                g_r2d2.is_checkpoint_loaded() ? "true" : "false",
+software/src/inference/avid_daemon.cpp:1687:                g_r2d2.checkpoint_path().c_str(),
+deployment/model_schema/r2d2_schema.json:3:  "schema_name": "AVID_R2D2_Binary_Checkpoint_Schema",
+deployment/cpp/r2d2_runtime.cpp:57:bool R2D2Runtime::load_checkpoint(const std::string& path, std::string* err_msg) {
+deployment/cpp/r2d2_runtime.cpp:59:    return load_r2d2_binary_checkpoint(path, weights_, err_msg);
+deployment/cpp/r2d2_runtime.cpp:62:bool R2D2Runtime::load_default_checkpoint(std::string* err_msg) {
+deployment/cpp/r2d2_runtime.cpp:64:    return load_default_r2d2_checkpoint(weights_, err_msg);
+deployment/cpp/r2d2_runtime.cpp:74:    if (!weights_.loaded_from_checkpoint) {
+deployment/cpp/model_loader.cpp:38:        out_paths.push_back(dir + "/checkpoints/r2d2_v1_trained.bin");
+deployment/cpp/model_loader.cpp:44:bool load_r2d2_binary_checkpoint(
+deployment/cpp/model_loader.cpp:50:        if (err_msg) *err_msg = "Failed to open checkpoint file: " + path;
+deployment/cpp/model_loader.cpp:72:            *err_msg = "Checkpoint size mismatch in " + path + ": expected " +
+deployment/cpp/model_loader.cpp:87:        if (err_msg) *err_msg = "Invalid checkpoint magic in " + path;
+deployment/cpp/model_loader.cpp:91:        if (err_msg) *err_msg = "Unsupported checkpoint version: " + std::to_string(hdr.version);
+deployment/cpp/model_loader.cpp:124:    out_weights.loaded_from_checkpoint = true;
+deployment/cpp/model_loader.cpp:125:    out_weights.checkpoint_path = path;
+deployment/cpp/model_loader.cpp:129:bool load_default_r2d2_checkpoint(
+deployment/cpp/model_loader.cpp:133:    if (const char* env_path = std::getenv("AVID_CHECKPOINT_PATH")) {
+deployment/cpp/model_loader.cpp:138:    candidate_paths.emplace_back("checkpoints/r2d2_v1_trained.bin");
+deployment/cpp/model_loader.cpp:139:    candidate_paths.emplace_back("../checkpoints/r2d2_v1_trained.bin");
+deployment/cpp/model_loader.cpp:140:    candidate_paths.emplace_back("../../checkpoints/r2d2_v1_trained.bin");
+deployment/cpp/model_loader.cpp:141:    candidate_paths.emplace_back("../../../checkpoints/r2d2_v1_trained.bin");
+deployment/cpp/model_loader.cpp:149:            if (load_r2d2_binary_checkpoint(candidate, out_weights, &last_err)) {
+deployment/cpp/model_loader.cpp:156:                       ? "Could not locate checkpoints/r2d2_v1_trained.bin"
+deployment/cpp/r2d2_runtime.h:28:    bool load_checkpoint(const std::string& path, std::string* err_msg = nullptr);
+deployment/cpp/r2d2_runtime.h:29:    bool load_default_checkpoint(std::string* err_msg = nullptr);
+deployment/cpp/r2d2_runtime.h:39:    bool is_loaded() const { return weights_.loaded_from_checkpoint; }
+deployment/cpp/r2d2_runtime.h:40:    const std::string& checkpoint_path() const { return weights_.checkpoint_path; }
+deployment/cpp/model_loader.h:38:    bool loaded_from_checkpoint = false;
+deployment/cpp/model_loader.h:39:    std::string checkpoint_path;
+deployment/cpp/model_loader.h:43: * Load trained R2D2 weights from an IEEE-754 binary checkpoint (.bin).
+deployment/cpp/model_loader.h:47:bool load_r2d2_binary_checkpoint(
+deployment/cpp/model_loader.h:53: * Resolve default checkpoint path across working directories and load weights.
+deployment/cpp/model_loader.h:55:bool load_default_r2d2_checkpoint(
+tests/layer3/scripts/verify_branch.sh:16:    if ! git diff --quiet HEAD -- software/ architecture/ deployment/ configs/ checkpoints/; then
+tests/layer3/scripts/verify_branch.sh:18:        git status --short software/ architecture/ deployment/ configs/ checkpoints/ >&2
+tests/layer3/scripts/verify_branch.sh:50:     "software/", "architecture/", "deployment/", "configs/", "checkpoints/"],
+tests/layer3/scripts/verify_branch.sh:84:    "production_paths_checked": ["software/", "architecture/", "deployment/", "configs/", "checkpoints/"],
+tests/layer3/set3_pipeline_flow/optimizer_execution/test_solver_call_path.cpp:69:        std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set3_pipeline_flow/optimizer_execution/test_solver_call_path.cpp:70:        ASSERT_TRUE(r2d2.load_checkpoint(ckpt));
+tests/layer3/set3_pipeline_flow/fsm_to_hal/test_fsm_to_hal_action.cpp:135:            " --checkpoint " + opts.repo_root + "/checkpoints/r2d2_v1_trained.bin" + san_dl +
+tests/layer3/set3_pipeline_flow/scheduler_integration/test_commit_scheduling.cpp:65:        ASSERT_TRUE(r2d2.load_checkpoint(opts.repo_root + "/checkpoints/r2d2_v1_trained.bin"));
+tests/layer3/set3_pipeline_flow/scheduler_integration/test_fast_slow_loop_separation.cpp:93:                " --checkpoint " + opts.repo_root + "/checkpoints/r2d2_v1_trained.bin"
+tests/layer3/set3_pipeline_flow/scheduler_integration/test_fast_slow_loop_separation.cpp:257:        ASSERT_TRUE(r2d2.load_checkpoint(opts.repo_root + "/checkpoints/r2d2_v1_trained.bin", &err));
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:244:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:261:            " --checkpoint " + ckpt + san_dl013 + " --metrics-out " + mpath);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:283:            " --checkpoint " + ckpt + " --metrics-out " + mp1).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:286:            " --checkpoint " + ckpt + " --metrics-out " + mp2).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:316:                " --backend sim --socket " + sock1 + " --checkpoint " + ckpt + " --metrics-out " + mp1);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:329:            " --backend physical --checkpoint " + ckpt + " --metrics-out " + mp2).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:345:            " --checkpoint " + ckpt + " --metrics-out " + mpath).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:367:                " --backend sim --socket " + sock + " --checkpoint " + ckpt + " --metrics-out " + mp);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:387:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:434:                " --backend sim --socket " + sock + " --checkpoint " + ckpt + " --metrics-out " + mp);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:462:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:493:            " --checkpoint " + ckpt + san_dl022 + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:516:            " --checkpoint " + ckpt + san_dl023 + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:731:            " --checkpoint " + ckpt + " --metrics-out " + mp128).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:734:            " --checkpoint " + ckpt + " --metrics-out " + mp512).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:814:            " --checkpoint " + ckpt + " --metrics-out " + mp1).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:817:            " --checkpoint " + ckpt + " --metrics-out " + mp2).exit_code, 0);
+tests/layer3/set3_pipeline_flow/end_to_end/test_stationary_flow.cpp:840:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/common/test_ids.yaml:1531:    R2D2 checkpoint load, HAL open, initial boot commit
+tests/layer3/common/test_ids.yaml:1532:  expected_behavior: Exits `0`, `r2d2_checkpoint_loaded == true`, `initial_boot_commits == 1`
+tests/layer3/common/test_ids.yaml:1572:  description: Missing input — Launch `./avid_daemon --checkpoint /no/such.bin` & `--stim-bin /no/such.bin` & `--backend sim
+tests/layer3/common/test_ids.yaml:1693:  expected_behavior: Validate telemetry retains `r2d2_checkpoint_path`, `seed`, `scenario`, `backend`, `controller_mode` +
+tests/layer3/common/test_ids.yaml:1694:    compute SHA-256 of `avid_daemon` binary & checkpoint in Python harness
+tests/layer3/common/test_ids.yaml:1704:  expected_behavior: Restart `avid_daemon` cleanly -> verify documented fresh deterministic initialization from checkpoint
+tests/layer3/common/test_ids.yaml:1705:    (`r2d2_v1_trained.bin`) & explicit note that warm disk-checkpoint restoration is not implemented (`INCONCLUSIVE` for warm
+tests/layer3/common/supplementary_set1_specs.yaml:133:    specification: "Daemon startup failure check for missing --checkpoint, nonexistent --stim-bin, and dangling CLI value flags (--window with no argument)."
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:72:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:100:        ctx.record().test_description = "Launch avid_daemon --self-test --checkpoint ... --metrics-out ...";
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:101:        ctx.record().independent_oracle = "Exit 0, r2d2_checkpoint_loaded==true, initial_boot_commits==1, epoch_commit_reconciled==true";
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:105:            opts.daemon_bin + " --self-test --checkpoint " + ckpt + " --metrics-out " + mp);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:108:        ASSERT_TRUE(body.find("\"r2d2_checkpoint_loaded\": true") != std::string::npos);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:122:        SubprocessResult r_self = run_command_capture(opts.daemon_bin + " --self-test --checkpoint " + ckpt);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:155:                " --checkpoint " + ckpt + " --metrics-out " + mp;
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:176:            "--window 0 --checkpoint " + ckpt,
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:177:            "--rounds -5 --checkpoint " + ckpt,
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:178:            "--osd-mode 9 --checkpoint " + ckpt,
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:194:        ctx.record().test_description = "Launch avid_daemon with nonexistent --checkpoint, --stim-bin, and --socket";
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:197:        SubprocessResult r1 = run_command_capture(opts.daemon_bin + " --checkpoint /tmp/no_such_ckpt_99999.bin");
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:201:        SubprocessResult r2 = run_command_capture(opts.daemon_bin + " --checkpoint " + ckpt + " --stim-bin /tmp/no_such_stim_99999.bin");
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:205:        SubprocessResult r3 = run_command_capture(opts.daemon_bin + " --checkpoint " + ckpt + " --backend sim --socket /tmp/no_such_sock_99999.sock");
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:223:                " --checkpoint " + ckpt + " --metrics-out " + mp);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:246:            " --checkpoint " + ckpt + " --metrics-out " + mp_short);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:249:            " --checkpoint " + ckpt + " --metrics-out " + mp_long);
+tests/layer3/set4_execution_recovery/startup_shutdown/test_daemon_startup.cpp:271:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/fault_injection/test_malformed_packet_recovery.cpp:54:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set4_execution_recovery/fault_injection/test_malformed_packet_recovery.cpp:130:            " --seed 2026 --backend physical --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/fault_injection/test_malformed_packet_recovery.cpp:351:                    "--checkpoint", ckpt.c_str(),
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:63:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:81:                    "--checkpoint", ckpt.c_str(),
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:111:            " --checkpoint " + ckpt + " --state-out " + sp + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:140:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:164:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:200:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:218:                " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:246:            " --checkpoint " + ckpt + san_dl016 + " --metrics-out " + mp1).exit_code, 0);
+tests/layer3/set4_execution_recovery/runtime_stress/test_long_running_daemon.cpp:255:            " --checkpoint " + ckpt + san_dl016 + " --metrics-out " + mp2).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:71:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:77:        ctx.record().test_description = "Verify telemetry retains checkpoint_path, seed, scenario, backend, controller_mode and SHA-256 digests";
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:78:        ctx.record().independent_oracle = "All provenance strings match invocation and sha256sum yields 64-hex digests for binary and checkpoint";
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:83:            " --controller-mode avid_r2d2 --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:88:        ASSERT_EQ(extract_json_string(body, "r2d2_checkpoint_path"), ckpt);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:115:            " --checkpoint " + ckpt + " --state-out " + st_file + " --metrics-out " + mp1).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:122:            " --checkpoint " + ckpt + " --state-in " + st_file + " --metrics-out " + mp2).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:139:            " --checkpoint " + ckpt + " --state-in " + st_file + " --metrics-out " + mp3).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:157:            " --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:183:            " --controller-mode avid_r2d2 --checkpoint " + ckpt + " --metrics-out " + mp_orig).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:188:        std::string ckp  = extract_json_string(orig, "r2d2_checkpoint_path");
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:197:            " --checkpoint " + ckp + " --metrics-out " + mp_replay).exit_code, 0);
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:282:                    "--checkpoint", ckpt.c_str(),
+tests/layer3/set4_execution_recovery/persistence/test_warm_resume.cpp:295:            " --checkpoint " + ckpt + " --metrics-out " + mp);
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:90:    const std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:182:        ASSERT_TRUE(r2d2.load_checkpoint(ckpt, &err));
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:473:            " --checkpoint " + ckpt + " --metrics-out " + mp,
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:504:        long rss_1k   = measure_maxrss_kb(opts.daemon_bin + " --scenario stationary_noise --rounds 1024 --window 256 --backend physical --checkpoint " + ckpt + " --metrics-out " + mp1);
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:505:        long rss_100k = measure_maxrss_kb(opts.daemon_bin + " --scenario stationary_noise --rounds 100000 --window 1000 --backend physical --checkpoint " + ckpt + " --metrics-out " + mp2);
+tests/layer3/set4_execution_recovery/concurrency/test_race_conditions.cpp:598:            " --seed 2026 --backend physical --checkpoint " + ckpt + " --metrics-out " + mp).exit_code, 0);
+tests/layer3/set4_execution_recovery/README.md:10:- `persistence/` (must explicitly classify unimplemented disk checkpoint warm-resume as `NOT_IMPLEMENTED`): `test_histogram_persistence.cpp`, `test_estimator_state_persistence.cpp`, `test_optimizer_state_persistence.cpp`, `test_epoch_persistence.cpp`, `test_fsm_persistence.cpp`, `test_warm_resume.cpp`.
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:22:        ctx.record().fixture = "checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:26:        std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:29:            "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:56:    ctx.record().fixture = "checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:66:    std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:69:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/runtime_config/test_config_consumption.cpp:72:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:12:                    "main CLI & required resource validation (--checkpoint, --stim-bin)");
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:15:        "Missing required runtime inputs — verify avid_daemon safely rejects controller_mode=avid_r2d2 without --checkpoint, nonexistent --checkpoint, and nonexistent --stim-bin with exit code 2";
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:16:    ctx.record().input_contract = "Missing required checkpoint or stimulus file must fail fast with non-zero exit code 2";
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:23:    /* 1. Default controller_mode=avid_r2d2 without --checkpoint */
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:26:    ASSERT_TRUE((r_no_ckpt.stdout_text + r_no_ckpt.stderr_text).find("requires a valid R2D2 checkpoint") != std::string::npos);
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:28:    /* 2. Missing/nonexistent --checkpoint file */
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:29:    auto r_bad_ckpt = run_command_capture("\"" + daemon + "\" --checkpoint /nonexistent/r2d2_missing.bin --rounds 64 --window 64");
+tests/layer3/set1_input_contracts/runtime_config/test_config_missing.cpp:31:    ASSERT_TRUE((r_bad_ckpt.stdout_text + r_bad_ckpt.stderr_text).find("Failed to load R2D2 checkpoint") != std::string::npos);
+tests/layer3/set1_input_contracts/estimator_inputs/test_parameter_dimensions.cpp:50:    ctx.log("Note: NoiseModel::ParamVec enforces dimension 21 at compile time via Eigen::Matrix<double, 21, 1>; runtime array loader for arbitrary-length double* does not exist separately from checkpoint/CLI initialization.");
+tests/layer3/set1_input_contracts/integration/test_daemon_histogram_path.cpp:24:    std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/integration/test_daemon_histogram_path.cpp:32:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_daemon_histogram_path.cpp:35:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_invalid_input_propagation.cpp:42:    std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/integration/test_invalid_input_propagation.cpp:49:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_invalid_input_propagation.cpp:52:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_stage6_producer_compatibility.cpp:120:    std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set1_input_contracts/integration/test_stage6_producer_compatibility.cpp:181:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_stage6_producer_compatibility.cpp:217:        "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set1_input_contracts/integration/test_stage6_producer_compatibility.cpp:300:            "\"" + daemon + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" + ckpt +
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:129:        std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:130:        auto r_ok = run_command_capture("\"" + opts.daemon_bin + "\" --self-test --checkpoint \"" + ckpt + "\"");
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:181:        std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:182:        auto r = run_command_capture("\"" + opts.daemon_bin + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" +
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:203:        std::string ckpt = opts.repo_root + "/checkpoints/r2d2_v1_trained.bin";
+tests/layer3/set2_output_statistics/fsm_output/test_fsm_action_output.cpp:209:        auto r = run_command_capture("\"" + opts.daemon_bin + "\" --backend physical --controller-mode avid_r2d2 --checkpoint \"" +
+tests/layer3/acceptance/test_traceability.yaml:1454:  expected_result: Exits `0`, `r2d2_checkpoint_loaded == true`, `initial_boot_commits == 1`
+tests/layer3/acceptance/test_traceability.yaml:1611:  expected_result: Validate telemetry retains `r2d2_checkpoint_path`, `seed`, `scenario`, `backend`, `controller_mode` + compute
+tests/layer3/acceptance/test_traceability.yaml:1612:    SHA-256 of `avid_daemon` binary & checkpoint in Python harness
+tests/layer3/acceptance/test_traceability.yaml:1622:  expected_result: Restart `avid_daemon` cleanly -> verify documented fresh deterministic initialization from checkpoint (`r2d2_v1_trained.bin`)
+tests/layer3/acceptance/test_traceability.yaml:1623:    & explicit note that warm disk-checkpoint restoration is not implemented (`INCONCLUSIVE` for warm resume, `PASS` for deterministic

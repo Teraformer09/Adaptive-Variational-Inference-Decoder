@@ -1,0 +1,13 @@
+=== AVID Layer 3 Test Execution Log ===
+Test ID: L3-FLOW-015
+Test Name: correlated_noise_transition_and_sim_ler_advantage
+Status: PASS
+Source Commit: 31c2638
+Implementation File: software/src/inference/avid_daemon.cpp, software/src/hal/simulation_backend.cpp
+Implementation Function: main (--backend sim)
+Execution Command: ctest --test-dir build/layer3 -R "^L3-FLOW-015$" --output-on-failure
+Fixture:
+Failure Classification: NONE
+----------------------------------------
+Initialized test context: build_config=Standard compiler=GCC/Clang 13.3.0 os=Linux 6.8.0-1070-azure x86_64
+correlated_noise sim: avid_ler=0.052080 static_ler=0.095700

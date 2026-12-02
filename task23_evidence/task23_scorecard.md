@@ -24,16 +24,24 @@
 - Max estimator time: 277.48 us
 
 ## Calibration provenance
-- Train/calibration/test split: NOT FOUND in searched repository files
-- Calibration shot count: NOT FOUND
-- Calibration elapsed time: NOT FOUND
-- Calibration output-to-weight-update linkage: NOT YET PROVEN
+- Expected calibration output: fitted 21-D theta_21 noise parameters (confirmed by Tirtha)
+- Existing theta_21-to-R2D2 path: VERIFIED by L3-FLOW-005 (21/21 bitwise match)
+- R2D2-to-weight-update path: VERIFIED by source trace through candidate weights, fallback selection, scheduler and HAL commit
+- Separate calibration artifact: not required according to Tirtha
+- Train/calibration/test split: not specified during current testing phase; confirmation pending
+- Calibration shot count: pending confirmation
+- Calibration elapsed time: not verified; calibration-specific clock/profiler measurement needs confirmation
 
 ## Interpretation
-The held-out replay passed, loaded the trained R2D2 checkpoint,
-completed adaptive commits, and recorded zero fallback events.
-Estimator timing is not calibration timing. The replay does not
-by itself establish calibration provenance or calibration-shot count.
+L3-FLOW-005 verifies bit-for-bit delivery of the fitted 21-D theta
+estimate into R2D2. The source trace establishes how R2D2 outputs
+influence candidate weights and the scheduler/HAL commit path.
+L3-FLOW-015 is a smoke-test/path-validation result and passes the recorded LER comparison. Its held-out command
+uses --backend physical, but metrics identify the syndrome source as
+deterministic_simulation_generator; this is not proof of a real
+hardware experiment. FLOW-015 metadata also describes the test as
+simulation-bridge execution, so its metadata is inconsistent with
+the held-out command. Estimator timing is not calibration timing.
 
 ## Source trace: controller to hardware weights
 - R2D2 input: histogram data and fitted 21-D theta posterior.
@@ -43,5 +51,6 @@ by itself establish calibration provenance or calibration-shot count.
 - Controller influence: R2D2 qubit gains and pair-weight scale modify candidate weights.
 - Safety: fallback FSM selects candidate or safe fallback weights.
 - Commit: scheduler passes selected weights to HAL hardware commit.
-- Separate calibration-output artifact: not identified.
-- Recalibration flag: triggers histogram smoothing/refitting; no shot-counted calibration routine identified.
+- Expected calibration output: fitted theta_21 noise parameters, confirmed by Tirtha.
+- A separate calibration-output artifact is not required according to Tirtha.
+- Recalibration flag: triggers histogram smoothing/refitting. The calibration shot count and calibration-specific elapsed time are not established by the available evidence.

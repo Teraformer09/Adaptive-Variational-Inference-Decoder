@@ -1,0 +1,48 @@
+===== CALIBRATION REFERENCES =====
+software/src/control/r2d2_lstm_controller.h:38:    bool recalibrate = false;
+software/src/control/r2d2_lstm_controller.h:59:    bool last_recalibrate;
+software/src/control/r2d2_lstm_controller.h:86:        last_recalibrate = false;
+software/src/control/r2d2_lstm_controller.h:248:        dec.recalibrate = inf.recalibrate;
+software/src/control/r2d2_lstm_controller.h:261:        last_recalibrate = dec.recalibrate;
+software/src/control/r2d2_lstm_controller.h:283:                     bool *recalibrate_out = nullptr,
+software/src/control/r2d2_lstm_controller.h:294:        if (recalibrate_out) *recalibrate_out = dec.recalibrate;
+software/src/inference/avid_daemon.cpp:1214:        bool subepoch_fast_adapt   = (!is_window_boundary &&
+software/src/inference/avid_daemon.cpp:1219:        if (is_window_boundary || subepoch_fast_adapt) {
+software/src/inference/avid_daemon.cpp:1220:            if (subepoch_fast_adapt) {
+software/src/inference/avid_daemon.cpp:1294:            bool action_recalibrate = false;
+software/src/inference/avid_daemon.cpp:1307:                    (subepoch_fast_adapt ? 0.65 : 0.04) +
+software/src/inference/avid_daemon.cpp:1322:                    &action_recalibrate,
+software/src/inference/avid_daemon.cpp:1331:                    if (!has_smooth_hist || action_recalibrate || subepoch_fast_adapt ||
+software/src/inference/avid_daemon.cpp:1490:            if (!subepoch_fast_adapt) {
+deployment/cpp/r2d2_runtime.cpp:26:    bool recalibrate;
+deployment/cpp/r2d2_runtime.cpp:35:    {"FAST_RECALIBRATE_K5",      1.25, 5, 0.00, true,  false},
+deployment/cpp/r2d2_runtime.cpp:154:    out.recalibrate = kActionTable[best_action].recalibrate;
+deployment/cpp/r2d2_runtime.h:16:    bool recalibrate = false;
+tests/test_layer3_posterior_interface.py:25:    evaluate_uncertainty_calibration,
+tests/test_layer3_posterior_interface.py:62:def test_layer3_sequential_posterior_packet_export_and_calibration() -> None:
+tests/test_layer3_posterior_interface.py:83:    cal = evaluate_uncertainty_calibration(theta_z, pkt.posterior_mean_21, pkt.posterior_var_21, "X")
+tests/test_layer3_posterior_interface.py:161:def test_temporal_encoder_keeps_missing_basis_history_and_flushes_on_recalibration():
+tests/test_layer3_posterior_interface.py:174:    reset = encoder.update(one, two, 4, 6, recalibrate=True)
+tests/test_layer3_posterior_interface.py:207:def test_dual_basis_uses_independent_histories_and_recalibrates_both():
+tests/test_layer3_posterior_interface.py:221:    recalibrated = estimator.step_from_histograms(hx, hz_calm, 256, 256, recalibrate=True)
+tests/test_layer3_posterior_interface.py:225:    assert recalibrated.epoch_id == 2
+tests/test_layer3_posterior_interface.py:229:        np.testing.assert_allclose(getattr(recalibrated, field), getattr(fresh, field))
+tests/layer3/scripts/generate_traceability_report.py:94:            15: "test_confidence_calibration.py",
+tests/layer3/common/test_ids.yaml:1011:  test_name: Statistical calibration
+tests/layer3/common/test_ids.yaml:1014:  test_file: test_confidence_calibration.py
+tests/layer3/common/test_ids.yaml:1016:  description: Statistical calibration
+tests/layer3/common/test_ids.yaml:1040:    window `hist_x` sum equals `256` before epoch fit & resets cleanly to `0` after epoch (`subepoch_fast_adapt=false`)
+tests/layer3/common/test_ids.yaml:2325:  test_name: Confidence calibration
+tests/layer3/common/test_ids.yaml:2330:  description: Confidence calibration
+tests/layer3/common/test_ids.yaml:2334:  production_mapping: Estimator calibration report
+tests/layer3/set2_output_statistics/CMakeLists.txt:80:avid_register_set2_py_case(L3-STAT-015 statistical/test_confidence_calibration.py)
+tests/layer3/set2_output_statistics/statistical/test_confidence_calibration.py:2:"""Set 2E Asymptotic Fisher Confidence Interval Calibration: L3-STAT-015."""
+tests/layer3/set2_output_statistics/statistical/test_confidence_calibration.py:32:        args, "fisher_information_confidence_interval_calibration",
+tests/layer3/set2_output_statistics/README.md:12:- `statistical/` (`>= 30` independent seeds per experiment, reporting Bias, Variance, RMSE, 95% CI, quotient-orbit recovery, and aggregate failure-ratio LER): `test_stationary_recovery.py`, `test_drift_recovery.py`, `test_correlated_noise.py`, `test_burst_contamination.py`, `test_sample_size_sensitivity.py`, `test_seed_variance.py`, `test_prior_sensitivity.py`, `test_initialization_sensitivity.py`, `test_model_mismatch.py`, `test_false_trigger_rate.py`, `test_missed_trigger_rate.py`, `test_confidence_calibration.py`, `test_identifiable_parameter_recovery.py`, `test_logical_error_rate.py`, `test_reproducibility.py` (`L3-STAT-001..015`).
+tests/layer3/acceptance/test_traceability.yaml:948:  test_name: Statistical calibration
+tests/layer3/acceptance/test_traceability.yaml:950:  primary_owner: tests/layer3/set2_output_statistics/statistical/test_confidence_calibration.py
+tests/layer3/acceptance/test_traceability.yaml:975:    window `hist_x` sum equals `256` before epoch fit & resets cleanly to `0` after epoch (`subepoch_fast_adapt=false`)
+tests/layer3/acceptance/test_traceability.yaml:2242:  test_name: Confidence calibration
+tests/layer3/acceptance/test_traceability.yaml:2245:  production_target: Estimator calibration report
+
+===== SHOT COUNT AND ELAPSED TIME REFERENCES =====

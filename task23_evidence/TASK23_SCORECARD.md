@@ -41,19 +41,21 @@ This is not evidence of a physical hardware measurement run.
 - Action ID 4 was selected twice according to the histogram.
 - Final action ID 3 is DAMPED_PRIOR_K4.
 - The recalibration flag resets/replaces smoothed histograms.
-- No separate shot-counted calibration routine or calibration output artifact
-  has been identified.
+- Expected calibration output: fitted 21-D theta_21 noise parameters (confirmed by Tirtha).
+- Existing implementation provides this path; a separate artifact is not required.
+- Calibration shot count and calibration-specific elapsed time remain unconfirmed.
 
 ## 4. Required provenance fields
 
 | Required item | Evidence |
 |---|---|
-| Train/calibration/test split | NOT FOUND |
-| Calibration shot count | NOT FOUND |
-| Calibration elapsed time | NOT FOUND |
+| Train/calibration/test split | Not specified during current testing phase; confirmation pending |
+| Calibration shot count | Pending confirmation |
+| Calibration elapsed time | Not verified; calibration-specific clock/profiler measurement needs confirmation |
 | Held-out replay | PASS |
-| Calibration output reaching weight update | NOT ESTABLISHED |
-| R2D2/controller influence on weight update | SOURCE PATH ESTABLISHED |
+| Fitted estimate reaching R2D2 | VERIFIED: L3-FLOW-005, 21/21 bitwise match |
+| R2D2 influence on candidate weights and commit path | SOURCE PATH ESTABLISHED |
+| Separate calibration artifact | Not required according to Tirtha |
 | Fallback during held-out replay | 0 events |
 | Final FSM state | NORMAL_ADAPTIVE |
 
@@ -64,7 +66,6 @@ calibration shots.
 ## 5. Evidence files
 
 - heldout_replay.log
-- heldout_direct_run.log
 - heldout_metrics.json
 - heldout_metrics_pretty.json
 - training_provenance_search.txt
@@ -74,16 +75,20 @@ calibration shots.
 
 ## 6. Conclusion
 
-The held-out replay and adaptive weight-update path are demonstrated.
-The R2D2 controller influences candidate weights and the fallback/commit
-path completed without fallback events in the held-out run.
+The existing theta_21-to-R2D2-to-weight-update path is demonstrated.
+L3-FLOW-005 verifies fitted-estimate delivery into R2D2, and source
+tracing establishes R2D2 influence on candidate weights and the
+scheduler/HAL commit path. Tirtha confirms theta_21 is the expected
+calibration output; a separate artifact is not required.
 
-However, the requested calibration provenance is incomplete: the train,
-calibration and test split, calibration shot count, calibration elapsed
-time, and a distinct calibration output passed into the weight update
-are not established by the available repository evidence.
+L3-FLOW-015 is a smoke-test/path-validation result. It passes the
+recorded LER comparison and reports zero fallback events, but does not
+establish a complete held-out experimental evaluation. The formal data
+split, calibration shot count, and calibration-specific elapsed time
+remain unconfirmed.
 
-Task 23 is therefore PARTIALLY VERIFIED, not fully verified.
+Task 23 is therefore PARTIALLY VERIFIED pending clarification of
+testing-phase provenance and calibration timing.
 
 ## Additional verification — L3-FLOW-005
 
@@ -95,4 +100,25 @@ Task 23 is therefore PARTIALLY VERIFIED, not fully verified.
 - Test duration: 0.01 sec
 - Evidence log: `task23_evidence/flow_005_r2d2_delivery.log`
 - What it verifies: fitted 21-parameter noise-model theta is passed to the R2D2 controller, with bit-for-bit equality checked by the test.
-- Interpretation: controller input delivery is verified. This does not establish a separate calibration output, calibration-shot count, or calibration runtime.
+- Interpretation: controller input delivery is verified. Tirtha confirms theta_21 is the expected calibration output. Calibration-shot count and calibration-specific runtime remain unverified.
+
+## 7. Physical-backend access audit
+
+- The current Codespaces environment has `/dev/mem`, but the active user
+  cannot read or write it.
+- `wrd_open()` attempts `open("/dev/mem", O_RDWR | O_SYNC)`.
+- If that open fails, the driver sets `is_emulated = 1` and initializes
+  the in-memory `sim_regs` register bank.
+- If memory mapping fails, the driver follows the same emulation fallback.
+- `avid_hal_open()` dispatches the physical backend to this driver and
+  does not itself reject the emulation fallback.
+- The metrics backend label reflects the selected backend enum; it does
+  not establish that physical MMIO was successfully mapped.
+- The held-out metrics identify the syndrome source as
+  `deterministic_simulation_generator`.
+
+Conclusion: physical hardware execution is not demonstrated. The current
+Codespaces environment is expected to use emulated registers when this
+physical-backend path is opened. The historical FLOW-015 metrics do not
+record `is_emulated`, so the exact register mode of that historical run
+cannot be established retrospectively.
