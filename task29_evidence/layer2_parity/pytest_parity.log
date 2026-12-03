@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /home/codespace/.python/current/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspaces/AVID_Task23_V2
+configfile: pytest.ini
+plugins: platformdirs-4.14.0, anyio-4.15.1
+collecting ... collected 2 items
+
+tests/parity/test_layer2_cpp_python_parity.py::test_dep01_v2_82d_cpp_python_numerical_parity_and_latency PASSED
+tests/parity/test_layer2_cpp_python_parity.py::test_dep02_checkpoint_version_distinction_and_v1_reproducibility PASSED
+
+============================== 2 passed in 6.16s ===============================

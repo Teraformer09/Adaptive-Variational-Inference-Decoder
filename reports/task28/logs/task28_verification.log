@@ -1,0 +1,91 @@
+AVID TASK 28 — 28 NOVEMBER 2026
+VERIFICATION AND REPRODUCIBILITY EVIDENCE
+
+Repository:
+Adaptive-Variational-Inference-Decoder
+
+Previously recorded source commit:
+c2f82705e9c5b74eca39747f36c5aab075a1189f
+
+1. BUILD VERIFICATION
+Command:
+bash scripts/build_all.sh
+
+Result:
+[Verilator Build] Compiling SystemVerilog RTL (aa_qec_top) with Verilator (--assert enabled)...
+[Verilator Build] Built Native Verilated binaries.
+[Build All] Emulator 1 (QEMU), Emulator 2 (Verilator), and C++ Co-Sim Bridge ready.
+
+Status: PASS
+
+2. STAGE 5 MEASUREMENT VALIDATION
+Duration: 250 seconds
+Seed: 42
+Result:
+[PASS] Stage 5 validated 2500 synchronized samples over 250.0s (windows=['0', '1', '2']).
+
+Status: PASS
+
+3. SEVEN-STAGE EVALUATION
+Result:
+[PASS] All 7 stages executed and validated successfully.
+
+Status: PASS
+
+4. FIRST PYTEST SUITE
+Result:
+15 passed in 26.83s
+
+Status: PASS
+
+5. SECOND PYTEST SUITE
+Command:
+pytest -q simulation/tests/ tests/
+
+Result:
+204 passed in 49.75s
+
+Status: PASS
+
+Total pytest tests passed: 219
+
+6. M1 STANDALONE VERILATOR RTL TEST
+Source:
+runs/avid_v1_integration_20261128_154040_s2026/verilator/m1_standalone.log
+
+Result:
+[Verilator M1] Standalone RTL test passed (verilator_c++_rtl):
+K=1..5 core={7,12,17,22,27}
+axis={12,17,22,27,32}
+K=3 -> 17 core / 22 AXI cycles
+ref_mismatches=0
+
+Status: PASS
+
+7. ARCHITECTURE AND REPOSITORY VALIDATORS
+Previously reported:
+validate_architecture.py: PASS
+validate_repository.py: PASS
+verify_provenance.py: PASS
+verify_requirements.py: PASS
+
+Provenance run ID reported:
+avid_v1_integration_20261128_154040_s2026
+
+8. BURST DISTURBANCE LOG
+File:
+runs/avid_v1_integration_20261128_154040_s2026/verilator/burst_disturbance_verilator_bridge.log
+
+The displayed tail command returned no output.
+Log content and test status are not yet established.
+
+Status: NOT VERIFIED
+
+9. EVIDENCE SCOPE
+The above records document successful software builds, automated tests,
+Seven-Stage evaluation, and a standalone Verilator RTL test.
+
+They do not establish physical FPGA-board measurements or independently
+reproduce every scientific performance claim.
+
+End of Task 28 evidence record.

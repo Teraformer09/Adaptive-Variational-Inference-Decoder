@@ -1,0 +1,10 @@
+commit=f1cf5d5f98bd11ee795db7be51c0c6ff387c3cda
+branch=
+g++=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+pytest=pytest 9.2.0
+
+28d826f8a84b5dec3487c60c3730f8f7bef8e3ca7998b42fec8db25a0e2214cb  tests/parity/cpp_layer2_parity_runner.cpp
+4f3c9ce5b3d98c1a8442c8331d25b6c42e0587b7efc0e5ecb414ed0f2692a5f3  tests/parity/test_layer2_cpp_python_parity.py
+79db73a3fe1e9f9a2fc04905ac18632bc8b1d50f76cf95d64b37cc2662adf3f5  deployment/cpp/model_loader.cpp
+b4fe5a66ddeef9af90a8e3d04fec23acdf24811e70977f295d9131ed10e128c5  deployment/cpp/r2d2_runtime.cpp
+d07332a8934b5f8f730b1080ea365d1015c2ed4118ee85cc020b8001cb7eeedd  deployment/cpp/observation_adapter.cpp

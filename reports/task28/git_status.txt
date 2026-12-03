@@ -1,0 +1,46 @@
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/distribution_validation/distribution_validation.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/sampling_synchronization/synchronization_validation.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage3_generator_validation/stage3_spatial_validation_report.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/stage5_measurement_validation_report.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/stage5_measurement_validation_report.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage6_dataset_validation/stage6_dataset_validation_report.json
+ M Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage7_statistical_validation/stage7_validation_report.json
+ M datasets/seven_stage_v1/manifests/seven_stage_v1_manifest.json
+ M datasets/seven_stage_v1/test/test_traj_00_s30000.npz
+ M datasets/seven_stage_v1/test/test_traj_01_s30017.npz
+ M datasets/seven_stage_v1/test/test_traj_03_s30051.npz
+ M datasets/seven_stage_v1/train/train_traj_00_s10000.npz
+ M datasets/seven_stage_v1/val/val_traj_01_s20017.npz
+ M reports/latest_manifest.json
+ M reports/latest_report.json
+ M reports/task24/task24_weight_update_trace.md
+ M verification/sachin/testcase/one_round_case.py
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/assignment_manifest.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/measurement_ground_truth.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/measurement_parameters.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/observed_syndromes.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/statistical_metrics.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/trajectory_manifest.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_measurement_validation/validation_report.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/assignment_manifest.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/measurement_ground_truth.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/measurement_parameters.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/observed_syndromes.npz
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/statistical_metrics.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/trajectory_manifest.json
+?? Benchmark-Eval/V1_Seven_Stage_Noise_Validation/stage5_syndrome_validation/validation_report.json
+?? avid-0x4-check.log
+?? avid-layer1-nov21-replay-rerun.log
+?? avid-v1-run.log
+?? avid/
+?? reports/fixture_trace/
+?? reports/task27/causal_stream_runner.py.backup
+?? reports/task27/d5_decode_function.txt
+?? reports/task27/qemu_rtl_metrics_20261128.md
+?? reports/task28/
+?? research_tests
+?? runs/avid_v1_integration_20261120_161619_s2026/
+?? runs/avid_v1_integration_20261120_174549_s2026/
+?? runs/avid_v1_integration_20261128_152604_s2026/
+?? runs/avid_v1_integration_20261128_154040_s2026/
+?? verification/sachin/testcase/one_round_case.py.bak
