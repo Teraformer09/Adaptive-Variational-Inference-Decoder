@@ -18,6 +18,7 @@
 #include <cstdlib>
 #include <cmath>
 #include <cctype>
+#include <chrono>
 #include <algorithm>
 #include <fstream>
 #include <set>
@@ -999,6 +1000,10 @@ int main(int argc, char *argv[]) {
     int      last_lbfgs_iters   = 0;
     double   sum_est_us         = 0.0;
     double   max_est_us         = 0.0;
+    double   sum_calibration_fit_us = 0.0;
+    double   max_calibration_fit_us = 0.0;
+    uint64_t sum_calibration_input_rounds = 0;
+    uint32_t calibration_fit_epochs = 0;
     double   sum_orbit_rmse     = 0.0;
     double   sum_param21_rmse   = 0.0;
     int      adaptation_delay_epochs = -1;
@@ -1236,6 +1241,8 @@ int main(int argc, char *argv[]) {
 
             LBFGSFitDiagnostics diag_z = {0};
             LBFGSFitDiagnostics diag_x = {0};
+            double epoch_calibration_fit_us = 0.0;
+            bool calibration_fit_ran = false;
 
             /* Authentic data-corruption fault injection for fallback_safety_trigger (Fixes M15):
              * Corrupt the input syndrome histogram and model parameters so the estimator & quantizer
@@ -1279,8 +1286,12 @@ int main(int argc, char *argv[]) {
                 last_marginal_nll = g_model_z.compute_legacy_marginal_nll_from_histogram(hist_x);
             } else {
                 /* Dual-basis Exact 16-State Joint-DP L-BFGS on BOTH hist_x and hist_z */
+                auto calibration_start = std::chrono::steady_clock::now();
                 last_nll = g_solver.fit_histogram(g_model_z, hist_x, lbfgs_max_iters, &diag_z);
                 g_solver.fit_histogram(g_model_x, hist_z, std::min(12, lbfgs_max_iters), &diag_x);
+                epoch_calibration_fit_us += std::chrono::duration<double, std::micro>(
+                    std::chrono::steady_clock::now() - calibration_start).count();
+                calibration_fit_ran = true;
                 last_marginal_nll = diag_z.legacy_marginal_nll;
                 last_grad_inf     = diag_z.final_grad_inf_norm;
                 last_lbfgs_iters  = diag_z.iterations_executed;
@@ -1347,8 +1358,11 @@ int main(int argc, char *argv[]) {
                             eval_hx[s] = (uint32_t)std::max(0L, std::lround(smooth_hist_x_f[s]));
                             eval_hz[s] = (uint32_t)std::max(0L, std::lround(smooth_hist_z_f[s]));
                         }
+                        auto smoothing_fit_start = std::chrono::steady_clock::now();
                         last_nll = g_solver.fit_histogram(g_model_z, eval_hx, std::min(22, lbfgs_max_iters), &diag_z);
                         g_solver.fit_histogram(g_model_x, eval_hz, std::min(12, lbfgs_max_iters), &diag_x);
+                        epoch_calibration_fit_us += std::chrono::duration<double, std::micro>(
+                            std::chrono::steady_clock::now() - smoothing_fit_start).count();
                         last_marginal_nll = diag_z.legacy_marginal_nll;
                         last_grad_inf     = diag_z.final_grad_inf_norm;
                         last_lbfgs_iters  = diag_z.iterations_executed;
@@ -1379,6 +1393,13 @@ int main(int argc, char *argv[]) {
             bool deadline_ok = avid_profiler_end(&g_prof_est);
             sum_est_us += g_prof_est.last_elapsed_us;
             if (g_prof_est.last_elapsed_us > max_est_us) max_est_us = g_prof_est.last_elapsed_us;
+            if (calibration_fit_ran) {
+                sum_calibration_fit_us += epoch_calibration_fit_us;
+                if (epoch_calibration_fit_us > max_calibration_fit_us)
+                    max_calibration_fit_us = epoch_calibration_fit_us;
+                sum_calibration_input_rounds += acc_rounds;
+                calibration_fit_epochs++;
+            }
 
             /* Record parameter & orbit recovery accuracy against exact 21-D ground truth */
             sum_orbit_rmse   += g_model_z.compute_orbit_rmse(true_theta_z);
@@ -1534,6 +1555,10 @@ int main(int argc, char *argv[]) {
             double avg_bp_cyc   = (decoded_rounds > 0) ? ((double)sum_bp_cycles / (double)decoded_rounds) : 17.0;
             double avg_axis_cyc = (decoded_rounds > 0) ? ((double)sum_axis_cycles / (double)decoded_rounds) : 22.0;
             double avg_est_us   = (epochs > 0) ? (sum_est_us / (double)epochs) : 0.0;
+            double avg_calibration_fit_us = calibration_fit_epochs > 0 ?
+                sum_calibration_fit_us / calibration_fit_epochs : 0.0;
+            double avg_calibration_input_rounds = calibration_fit_epochs > 0 ?
+                (double)sum_calibration_input_rounds / calibration_fit_epochs : 0.0;
             double avg_orb_rmse = (epochs > 0) ? (sum_orbit_rmse / (double)epochs) : 0.0;
             double avg_p21_rmse = (epochs > 0) ? (sum_param21_rmse / (double)epochs) : 0.0;
 
@@ -1624,6 +1649,10 @@ int main(int argc, char *argv[]) {
                 "  \"adaptation_delay_epochs\": %d,\n"
                 "  \"adaptation_delay_rounds\": %d,\n"
                 "  \"fast_burst_subepoch_adaptations\": %d,\n"
+                "  \"calibration_fit_epochs\": %u,\n"
+                "  \"mean_calibration_fit_us\": %.2f,\n"
+                "  \"max_calibration_fit_us\": %.2f,\n"
+                "  \"mean_calibration_input_rounds\": %.2f,\n"
                 "  \"mean_estimator_us\": %.2f,\n"
                 "  \"max_estimator_us\": %.2f,\n"
                 "  \"slow_loop_cpu_utilization_10ms_pct\": %.3f,\n"
@@ -1718,6 +1747,10 @@ int main(int argc, char *argv[]) {
                 (adaptation_delay_epochs >= 0) ? adaptation_delay_epochs : 0,
                 (adaptation_delay_epochs >= 0) ? (adaptation_delay_epochs * window_rounds) : 0,
                 fast_burst_subepoch_adaptations,
+                calibration_fit_epochs,
+                avg_calibration_fit_us,
+                max_calibration_fit_us,
+                avg_calibration_input_rounds,
                 avg_est_us,
                 max_est_us,
                 cpu_util_10ms_pct,

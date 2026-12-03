@@ -43,7 +43,7 @@ This is not evidence of a physical hardware measurement run.
 - The recalibration flag resets/replaces smoothed histograms.
 - Expected calibration output: fitted 21-D theta_21 noise parameters (confirmed by Tirtha).
 - Existing implementation provides this path; a separate artifact is not required.
-- Calibration shot count and calibration-specific elapsed time remain unconfirmed.
+- Calibration shot count remains unconfirmed. Dual-basis L-BFGS calibration-fit timing is measured in the fresh runtime evidence below.
 
 ## 4. Required provenance fields
 
@@ -51,7 +51,7 @@ This is not evidence of a physical hardware measurement run.
 |---|---|
 | Train/calibration/test split | Not specified during current testing phase; confirmation pending |
 | Calibration shot count | Pending confirmation |
-| Calibration elapsed time | Not verified; calibration-specific clock/profiler measurement needs confirmation |
+| Calibration-fit elapsed time (dual-basis L-BFGS only) | VERIFIED: mean 168.30 us; max 327.48 us; 9 fit epochs |
 | Held-out replay | PASS |
 | Fitted estimate reaching R2D2 | VERIFIED: L3-FLOW-005, 21/21 bitwise match |
 | R2D2 influence on candidate weights and commit path | SOURCE PATH ESTABLISHED |
@@ -63,6 +63,19 @@ Do not substitute estimator timing for calibration timing.
 Do not count Fisher confidence-interval Monte Carlo trials as deployment
 calibration shots.
 
+## 4A. Fresh calibration-fit runtime measurement
+
+- Evidence: `task23_evidence/heldout_runtime_metrics.json`
+- Updated daemon build: PASS (`avid_daemon_under_test`)
+- Direct held-out replay: exit status 0
+- Calibration fit epochs: 9
+- Mean calibration fit time: 168.30 us
+- Maximum calibration fit time: 327.48 us
+- Mean calibration input rounds: 234.67
+- These timings cover the dual-basis L-BFGS fit calls, not the full
+  estimator/controller/weight-update cycle.
+- Input rounds are not asserted to be calibration shots.
+
 ## 5. Evidence files
 
 - heldout_replay.log
@@ -72,6 +85,7 @@ calibration shots.
 - r2d2_training_search.txt
 - recalibration_to_weight_source.txt
 - flow_005_r2d2_delivery.log
+- heldout_runtime_metrics.json
 
 ## 6. Conclusion
 
@@ -83,12 +97,10 @@ calibration output; a separate artifact is not required.
 
 L3-FLOW-015 is a smoke-test/path-validation result. It passes the
 recorded LER comparison and reports zero fallback events, but does not
-establish a complete held-out experimental evaluation. The formal data
-split, calibration shot count, and calibration-specific elapsed time
-remain unconfirmed.
+establish a complete held-out experimental evaluation. The formal data split and calibration shot count remain unconfirmed.
+A fresh daemon runtime measurement records dual-basis L-BFGS calibration-fit timing: mean 168.30 us and maximum 327.48 us across 9 fit epochs.
 
-Task 23 is therefore PARTIALLY VERIFIED pending clarification of
-testing-phase provenance and calibration timing.
+Task 23 is therefore PARTIALLY VERIFIED. Calibration-fit timing and the held-out replay path are measured, but the formal data split and calibration shot count remain unconfirmed.
 
 ## Additional verification — L3-FLOW-005
 
@@ -100,7 +112,7 @@ testing-phase provenance and calibration timing.
 - Test duration: 0.01 sec
 - Evidence log: `task23_evidence/flow_005_r2d2_delivery.log`
 - What it verifies: fitted 21-parameter noise-model theta is passed to the R2D2 controller, with bit-for-bit equality checked by the test.
-- Interpretation: controller input delivery is verified. Tirtha confirms theta_21 is the expected calibration output. Calibration-shot count and calibration-specific runtime remain unverified.
+- Interpretation: controller input delivery is verified. Tirtha confirms theta_21 is the expected calibration output. Calibration-shot count remains unverified. Calibration-fit runtime is measured separately; full estimator/controller/weight-update timing is not established by this measurement.
 
 ## 7. Physical-backend access audit
 
@@ -122,3 +134,16 @@ Codespaces environment is expected to use emulated registers when this
 physical-backend path is opened. The historical FLOW-015 metrics do not
 record `is_emulated`, so the exact register mode of that historical run
 cannot be established retrospectively.
+
+## Additional verification — fallback FSM unit tests
+
+- Build target: set5_test_fsm_transitions
+- Build result: PASS
+- L3-MATH-056: PASS — fallback bank-selection invariants verified.
+- L3-MATH-059: PASS — 2 HOLD_LAST_GOOD transitions followed by escalation to SAFE_STATIC_PRIOR; 53 fallback triggers verified.
+- Source commit: bf499ac
+- CTest result: 2/2 passed.
+
+These tests verify fallback FSM behavior independently. They do not
+indicate that fallback was triggered during the held-out replay;
+the recorded FLOW-015 metrics report zero fallback events.
