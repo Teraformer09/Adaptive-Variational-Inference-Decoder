@@ -708,6 +708,7 @@ int main(int argc, char *argv[]) {
     int         calibration_shots    = 0;
     int         calibration_labels   = 0;   /* ADDED (Sachin) */
     long long   calibration_seed     = -1;  /* ADDED (Sachin) */
+    double      calibration_label_flip = 0.0; /* ADDED (Sachin): label readout error rate, analysis only */
     uint32_t    osd_mode            = 1u;
     uint64_t    seed                = 42ULL;
     int         total_rounds        = 1024;
@@ -948,6 +949,13 @@ int main(int argc, char *argv[]) {
                 return 2;
             }
             calibration_seed = static_cast<decltype(calibration_seed)>(v);
+        } else if (std::strcmp(argv[i], "--calibration-label-flip") == 0) {
+            double v = 0.0;
+            if (i + 1 >= argc || !parse_strict_f64(argv[++i], &v) || v < 0.0 || v > 0.5) {
+                std::fprintf(stderr, "[avid_daemon] Invalid --calibration-label-flip value (0..0.5)\n");
+                return 2;
+            }
+            calibration_label_flip = v;
         } else if (std::strcmp(argv[i], "--burst-start") == 0) {
             if (i + 1 >= argc) {
                 std::fprintf(stderr, "[avid_daemon] Missing value for --burst-start\n");
@@ -1136,6 +1144,7 @@ int main(int argc, char *argv[]) {
         avid_profiler_begin(&lab_prof);
         const uint64_t lab_seed_base = (calibration_seed >= 0) ? static_cast<uint64_t>(calibration_seed) : (seed + 0x1000000ULL);
         uint64_t lab_rng = ((lab_seed_base * 0x9E3779B97F4A7C15ULL) ^ 0xC2B2AE3D27D4EB4FULL) | 1ULL;
+        uint64_t lab_flip_rng = ((lab_seed_base * 0xD1B54A32D192ED03ULL) ^ 0x8CB92BA72F3D8DD7ULL) | 1ULL;
         NoiseModel::ParamVec lab_tz;
         NoiseModel::ParamVec lab_tx;
         bool lab_b = false;
@@ -1161,7 +1170,10 @@ int main(int argc, char *argv[]) {
                 }
             }
             lab_n[ls & 0xFu]++;
-            if (is_logical_z_error_d3(ez, decode_static_b0_z_d3(ls))) lab_k[ls & 0xFu]++;
+            bool lab_fail = is_logical_z_error_d3(ez, decode_static_b0_z_d3(ls));
+            /* ADDED: label readout error on its own stream, so flip = 0 leaves every other draw unchanged */
+            if (calibration_label_flip > 0.0 && rand_uniform01(&lab_flip_rng) < calibration_label_flip) lab_fail = !lab_fail;
+            if (lab_fail) lab_k[ls & 0xFu]++;
         }
         for (int g = 1; g < 16; ++g) {
             if (lab_n[g] <= 0) continue;
@@ -1170,6 +1182,7 @@ int main(int argc, char *argv[]) {
             if (hi < 0.5) lab_veto |= (1u << g);
             lab_nk += std::to_string(g) + ":" + std::to_string(lab_n[g]) + ":" + std::to_string(lab_k[g]) + ";";
         }
+        if (calibration_label_flip > 0.0) lab_nk = "flip=" + std::to_string(calibration_label_flip) + ";" + lab_nk;
         g_model_z.pair_rule_veto_mask_ = static_cast<uint16_t>(lab_veto);
         avid_profiler_end(&lab_prof);
         lab_elapsed_us = lab_prof.last_elapsed_us;

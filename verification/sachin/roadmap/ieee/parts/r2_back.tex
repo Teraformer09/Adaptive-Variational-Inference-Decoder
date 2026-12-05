@@ -1,0 +1,203 @@
+\section{Discussion}\label{sec:disc}
+\textbf{What the gain is.} The headline gain of AVID on correlated hotspots (about 50\%) is real on independent noise, consistent with the repository's own numbers, and reproduces in the V1, V2 and latest builds, the F10 closed loop and native RTL; so the benchmark is not an artifact of the team's generator. But the evidence shows that it is the consequence of a modelling assumption, namely that excess syndrome mass at an aliased syndrome belongs to a pair, and not of what the estimator learns: with the same fit, an exact pair-aware decision tracks the static decoder, and the estimator-only mode (marginal L-BFGS) gives no gain. The assumption is correct for the repository's scenarios and wrong for a single-qubit cause with the same histogram, where the error rises by about a factor of three for the projection controller and for both trained RL policies.
+
+\textbf{Where adaptation helps.} Adaptation helps against drift and long bursts, not against short events. With a 1.5~ms commit delay a burst must last about 5{,}000 rounds, and the 10~ms loop needs bursts of 28 to 44~ms; for bursts of 5 to 10~ms it is harmful in the model because the new table arrives after the burst. Events of 60~$\mu$s must be handled by a fast path (a static table, or the 16-round detector). The V1 emulation looked good because it committed with zero delay, and the latest build's stock scheduler silently drops every commit once the delay exceeds the window. The claim of burst adaptation depends on a delay assumption that must be stated and measured on hardware.
+
+\textbf{Fixing the ambiguity.} A rule that chooses a single table for all causes cannot beat static decoding in the worst case, so any fix needs new information. The repository's calibration mode adds more syndromes, not new information, and it does not help the single-hot case. A few hundred labeled calibration readouts (about 6\% of a window at $d=3$) do: at code capacity, at circuit level with readout errors, and on held-out aliases inside the executable. Inside the daemon the remaining gap to static comes from the trained policy's other actions. The cost is calibration experiments that interrupt operation; whether they can be run on the target hardware, and how often, is an architectural question. If real hotspots couple the $X$ and $Z$ error rates, the second syndrome basis could resolve the ambiguity without calibration (roughly 1{,}000 rounds at coupling $r\ge0.25$ in my model); this is a hypothesis to be measured.
+
+\textbf{Distance and scale.} The exact alias is a feature of the small code, but the cost of the pair assumption persists at distance~5 (1\% to 10\% of the logical error for a hot single qubit), and the estimator needs several times more data per window because the histogram is sparse. A sparsity prior is a cheap way to reduce this requirement, although its strength was chosen on the test set and the gain is optimistic.
+
+\textbf{What the evidence supports.} A conditional, falsifiable claim: adaptation helps under sustained correlated-pair noise with bursts long compared with the commit delay; it harms under single-qubit hotspots unless labeled calibration is used; and the trained policies have not been shown to add value over the estimator-only controller.
+
+\section{Recommendations}\label{sec:rec}
+\begin{enumerate}
+\item State the pair assumption explicitly in the paper as a modelling assumption, not as something the estimator learns.
+\item Add benchmark scenarios with the same histogram and a single-qubit cause (the exactly matched \code{alias\_single\_hot\_matched} and \code{heldout\_alias\_single\_08} are ready), and report the distance of the data from the assumption.
+\item Report adaptation results as a function of commit delay, and measure the real window-to-live delay on the target hardware before claiming burst adaptation.
+\item Replace the zero-delay emulation by an explicit delay parameter, and fix the causal scheduler so that delays longer than the window commit.
+\item Check the replay path's ground truth (V1: bits 32 to 49 against the sequence number; V2 and latest: static output as truth) and add a truth sidecar before reporting replay results.
+\item Test whether the RL controller has any benefit over \code{joint\_dp\_proj} on scenarios outside its training distribution, including a single-qubit hotspot, and report the training distribution.
+\item Run held-out tests on held-out seeds (3000--3099, more than one seed), add a calibration partition to the split manager, and draw calibration data from a stream that is not the evaluated regime itself.
+\item Use logical labels in calibration if the alias is to be resolved, and compare my label rule with the calibration estimator of~\cite{dhaya} on the same seeds.
+\item Define the ``36/36 suites'' count precisely, and run the C\texttt{++} test suite in the reported environment.
+\item Agree a physical timebase across the team, and run a $d=5$ circuit-level study before any fault-tolerance claim.
+\end{enumerate}
+
+\section{Limitations and Threats to Validity}\label{sec:lim}
+The distance-3 analysis uses one-round, code-capacity noise with ideal readout; the circuit-level part is phenomenological (measurement errors only, no hook errors) with $R=4$, and each decoder is told the true $q$. In the independent model the projection is a Python port and decoding uses an ideal minimum-weight decision in place of the RTL BP and OSD-0, so RTL results could differ at some syndromes; the daemon runs confirm the main effects on the executables. V1 daemon results come from the repository's C\texttt{++} mirror; the latest build shows the mirror and native RTL agree run by run. The tracking model treats the commit delay as a parameter, assumes a 1~$\mu$s round time, uses one burst type plus the stated variants, and gives the estimator no knowledge of when a burst starts. The code-capacity labeled-calibration test uses noise-free labels and the alias family around one burst, and was not combined with the tracking model. The coupled-hotspot analysis is a model, not a measurement. At distance~5 the study is code-capacity with independent Bernoulli events, one hotspot strength, few repeats, different qubit sets in the $d=3$ and $d=5$ columns, decision tables fitted from multinomial samples rather than Stim samples, and the sparsity strength $\mu$ selected from three values on the same test set. The RL checkpoints were not retrained, and the claim audit covered only whole-run numbers. Table~\ref{tab:ledger} summarizes the limitations and what they mean for the claims.
+
+\begin{table}[!htbp]
+\centering
+\caption{Limitation ledger.}
+\label{tab:ledger}
+\scriptsize
+\begin{tabular}{@{}lL{3.7cm}L{3.3cm}@{}}
+\toprule
+ID & Limitation & Meaning for the claims \\
+\midrule
+L1 & Code capacity and phenomenological noise only; no device data & no circuit-level or hardware claim \\
+L2 & The independent model decodes with an ideal minimum-weight table, not the RTL BP+OSD-0 & confirmed on the team executables \\
+L3 & Daemon and RTL are $d=3$ only; $d=5$ uses my own model, without intervals & exploratory \\
+L4 & Labels are simulated (independent flips up to 20\% tested post-hoc); the label rule is mine, not the estimator of~\cite{dhaya} & shows what labels can do \\
+L5 & 1 round $=1~\mu$s is assumed; cycle counts are simulation & delay results scale with the timebase \\
+L6 & FIFO scheduler runs are post-hoc & stock scheduler result stands as found \\
+L7 & Held-out singles, seeds 3000--3049: static 4.1 SE below exact & mode-vs-mode and labels on/off unaffected; ratios vs static inflated (+248\% vs about +235\% on seeds 3050--3099) \\
+L8 & Leakage audit is a code reading & no dynamic taint test \\
+L9 & $d=5$ sparsity strength chosen on the test set & that gain is optimistic \\
+L10 & Prevalence of single-qubit hotspots is unknown & the trap is a failure mode, not a rate \\
+L11 & One person wrote and ran the independent scripts & a second rerun is pending \\
+L12 & Stim-sampled independent-model results move slightly on a rerun with a newer Stim & conclusions unchanged; Appendix~\ref{app:verify} \\
+L13 & R3, R4 and the V1/V2 single-hot fixtures are not exactly matched & exact match given by $x=1$ and the latest-build scenarios \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Negative and inconclusive results are part of the record: the estimator alone gives no gain; neither trained policy beats the simpler controller; no setting helps 60~$\mu$s bursts; the second basis adds nothing under independent noise; the repository's calibration does not help the single-hot case; one daemon-versus-model gap (5.01\% against 5.72\%) is unexplained; and the repository's ``36/36 suites'' count could not be reproduced.
+
+\section{Conclusion}
+An independent verification of AVID across its V1, V2 and latest builds shows that its gain on correlated noise is real but conditional: it comes from the pair rule in the projection, and the same rule raises the logical error rate about threefold when a single-qubit fault produces the same syndrome histogram, for every controller including the trained policies. Adaptation is limited by the commit delay: with a 1.5~ms delay a burst must last thousands of rounds to be useful, and the latest build's scheduler does not adapt at all when the delay exceeds the window. The repository's syndrome-only calibration cannot resolve the alias; a few hundred labeled calibration readouts do, at code capacity, at circuit level and on held-out aliases inside the executable, though not all the way to static for the trained policy, and with 1024 labels it tolerates 20\% wrong labels. At distance~5 the exact alias disappears but the assumption still costs a few percent and the estimator needs more data. Future work: measure the real commit delay and the coupling between $X$ and $Z$ hotspots on hardware, compare the label rule with the calibration estimator of~\cite{dhaya}, combine the calibration fix with the tracking model, and run a $d=5$ circuit-level study.
+
+\appendices
+\section{Work Record}\label{app:record}
+The work was done in three phases on successive builds (Fig.~\ref{fig:flow}). Phase~1 (to 25 Nov) is the independent analysis and the V1 checks; Phase~2 (to 2 Dec) repeats the key tests on the V2 build and the F10 closed loop, packages Phase~1 for the team and answers the verifier's calibration questions; Phase~3 (2--5 Dec) is the pre-registered closure on the latest build, the re-verification and the label-noise test.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=left, text width=7.4cm, minimum height=0.8cm, fill=blue!4, inner sep=3pt}, ar/.style={-{Stealth[length=4pt]}, thick}]
+\node[box] (a) {\textbf{Phase 1: independent analysis and V1.} Stim model, alias family, rank 9, tracking model, circuit level, labeled calibration, second basis, claim audit, $d=5$, C\texttt{++} and V1 daemon checks.};
+\node[box, below=0.35cm of a] (b) {\textbf{Phase 2: V2, F10, package, review and calibration.} V2 daemon on a Verilator bridge, F10 closed-loop rerun, verification package and review fixes (pull request 1), Task 23 code findings, Task 25 calibration on/off.};
+\node[box, below=0.35cm of b] (c) {\textbf{Phase 3: latest-build closure.} Pre-registration, nine modes, held-out labeled calibration (G3), burst and delay sweeps, scheduler defect, native RTL, leakage audit (pull request 15).};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c);
+\end{tikzpicture}
+\caption{The three phases of the work. Each phase confirms the previous one on a newer build.}
+\label{fig:flow}
+\end{figure}
+
+\textbf{Builds and commits.} V1: \code{AVID\_EPJ\_Patches} 54da68d. V2: layer branches layer1 809c359, layer2 f1cf5d5, layer3 b49d0ea, layer4 190b206, layer5 70b4db3. Latest: \code{AVID\_EPJ\_Patches} 3e75ef7 with analysis-only options on branch \code{sachin-roadmap-closure}.
+
+\textbf{Pull requests and project tasks.} Pull request~1 (verification package) was merged as 527f882 after one review round (fixes in 480c8ac); its main review point is handled in Sec.~\ref{sec:m-fixtures}. Upstream commit 8985ddd (1 Dec) later removed \code{verification/sachin/} from \code{AVID\_EPJ\_Patches}; everything is now also in \code{verification/sachin/roadmap/} (Appendix~\ref{app:repro}). Pull request~15 (latest-build closure) was merged; pull request~20 adds this report, the re-verification and the label-noise test. Task~23 (questions on the calibration interface, split, timing and held-out case, raised on pull request~13) is answered in Sec.~\ref{sec:p2-t25} and \ref{sec:p2-t23}; an exact held-out replay still needs the case ID, seeds, split, weights and commit from the implementation and calibration owners. Task~25 (static versus adaptive versus calibrated) is answered in Sec.~\ref{sec:p2-v2} and \ref{sec:p2-t25}: no calibrated mode existed on b49d0ea but one does on 3e75ef7; the missing RTL flow was a checkout issue (layer4 and layer5 carry the RTL); trajectories are matched (identical static counts); assignment of a fix goes through the project chair.
+
+\textbf{Status against the project plan.}\label{sec:plan}
+\begin{table}[!htbp]
+\centering
+\caption{Plan items assigned to the independent challenge.}
+\label{tab:plan}
+\scriptsize
+\begin{tabular}{@{}L{2.5cm}L{1.3cm}L{3.7cm}@{}}
+\toprule
+Plan item & Status & Evidence \\
+\midrule
+C0 static baseline & done & matched static, exact optimum \\
+C1 hot correlated pair & done & Stim, V1, V2, latest, F10 \\
+C2 indistinguishable single & done & alias family, matched daemon scenarios \\
+C3 drift and duration & done & model, daemon sweeps, scheduler defect \\
+C4 label budget & done & 0--1024 labels, held-out, label noise \\
+C5 readout and $d=5$ & partial & circuit level, readout, $d=5$ code capacity \\
+C6 RTL safety & partial & native Verilator; commit invariants not traced \\
+C7 policy ablation & done & V1 and latest, nine modes \\
+G1 leakage & done & code-level audit \\
+G2 data vs prior & done & rank 9, prior decides the alias \\
+G3 held-out calibration & pass & pre-registered, with limits \\
+G4 causal timing & partial & timebase not agreed \\
+Task 23 questions & answered & code findings; replay case needs IDs \\
+Task 25 gap review & done & V2 scorecard; calibration on/off \\
+Fixture trace, replay audit & done & round 208; replay truth \\
+Verification package & done & pull requests 1 and 15 (merged), 20 \\
+Sign-off & pending & this appendix \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:plan} maps each plan item to the evidence.
+
+
+\textbf{Unresolved issues and sign-off.}\label{sec:open}
+\begin{enumerate}
+\item The stock causal scheduler never commits when the delay exceeds the window; a fix is needed in the decoder, not only my FIFO option.
+\item Replay cannot score against the true error in any build; a truth sidecar is needed.
+\item The physical timebase and the real commit delay are not agreed or measured.
+\item An exact held-out replay needs the held-out case ID, seeds, split, updated weights and commit from the implementation and calibration owners.
+\item My label rule has not been compared with the calibration estimator of~\cite{dhaya} on the same seeds.
+\item The training distribution of the RL policies is not reported, and neither policy has been shown to beat \code{joint\_dp\_proj}.
+\item RTL commit-time invariants (C6) were not traced.
+\item The 5.01\% against 5.72\% daemon-versus-model gap is unexplained.
+\item The static rate on held-out seeds 3000--3049 for \code{heldout\_alias\_single\_08} is 4.1 SE below the exact value. Chance is unlikely (two-sided probability about $4\times10^{-5}$) and the cause was not found. A rerun on seeds 3050--3099 is unbiased and gives about +235\% instead of +248\%.
+\item The ``36/36 suites'' count is not mapped onto files.
+\item No $d=5$ circuit-level study and no hardware data.
+\item The Phase~1 scripts should be rerun by a second person (L11).
+\end{enumerate}
+
+\textbf{Validator statement.} Every result in this report was run, or read from code, as labelled in Appendix~\ref{app:claims}, by me or by the AI assistant working under my direction (see the Acknowledgment), and every number is regenerated by the scripts and raw data listed in Appendix~\ref{app:repro}. Within the stated limits, I find the AVID gain on correlated-pair noise reproduced, the single-qubit alias harm reproduced in every build, and gate G3 passed under the pre-registered rule. Sign-off by the implementation owner, the calibration owner and the verifier is pending and is not claimed here.
+
+
+\section{Claim-to-Evidence Record}\label{app:claims}
+\begin{table*}[!t]
+\centering
+\caption{Claim-to-evidence record. S1--S17: Phases 1--2 (earlier runs, re-verified in Appendix~\ref{app:verify}); S18--S25: Phase 3.}
+\label{tab:claims}
+\scriptsize
+\begin{tabular}{@{}lL{5.4cm}L{7.4cm}L{2.6cm}@{}}
+\toprule
+ID & Claim & Key number & Status \\
+\midrule
+\tabClaims
+\bottomrule
+\end{tabular}
+\end{table*}
+Table~\ref{tab:claims} lists all claims S1--S25 with their status. The full record with commands, commits and raw-output paths is \code{verification/sachin/roadmap/}\allowbreak\code{results/earlier/}\allowbreak\code{claims\_S1\_S24.csv}.
+
+\section{Verification of This Report}\label{app:verify}
+Before release, every number in the report was traced to a source file (562 distinct numbers after the last revision; all found in the result files or in the derivation table of \code{reverify/RESULTS.md}, apart from notation such as seed ranges and sets, a diagram spacing and a bibliography page range), and the evidence was re-derived as far as possible on a second machine (macOS, Stim 1.16, PyMatching 2.4). Table~\ref{tab:verify} gives the outcome.
+
+\begin{table*}[!t]
+\centering
+\caption{Re-verification of all three phases. ``Exact'' means identical to the last printed digit or bit for bit.}
+\label{tab:verify}
+\scriptsize
+\begin{tabular}{@{}L{4.1cm}L{4.9cm}L{6.6cm}@{}}
+\toprule
+Item & How it was checked & Outcome \\
+\midrule
+Phase 3 tables, summary, all report macros & \code{analyze\_roadmap.py} and \code{gen\_numbers.py} rerun on raw JSONL & exact (files identical) \\
+Native RTL vs C\texttt{++} fallback & \code{cmp\_native.py} rerun on raw runs; build provenance read & 890/890 identical; provenance records Verilator 5.054 \\
+Task 25 calibration on/off (Table~\ref{tab:t25}) & \code{analyze.py} rerun on stored runs & exact (identical output) \\
+V2 scorecard (Table~\ref{tab:v2}) & recomputed from \code{v2\_runs.json} & means exact; CI edges within 0.8 points (bootstrap draw); static counts identical 20/20 \\
+F10 (Table~\ref{tab:f10}) & read from output JSON & exact; 23/24 and 21/24 seeds better confirmed \\
+Repository claim audit (Table~\ref{tab:audit}) & read from \code{v1\_scientific\_}\allowbreak\code{master\_summary.json} at 54da68d & exact \\
+Checks: DP vs brute force, the team's ambiguity table, rank 9, PyMatching, infinite-data fit & \code{check\_ambiguity\_table.py}, \code{check\_stim.py}, \code{check\_decoders.py} rerun & exact ($9\times10^{-14}$; table; 9; 0/4800; 0.023/0.030); $\chi^2$ $p$ 0.09--0.79 and gradient $6.4\times10^{-10}$ (new Stim samples) \\
+Cross-check (Table~\ref{tab:res}), trap curve & \code{run\_b.py}, \code{run\_trap.py} rerun with fresh Stim samples & every table entry within 0.0075 points (all identical at 2 decimals); trap curve exact \\
+Tracking (Tables~\ref{tab:cells}--\ref{tab:sweep}) & \code{run\_a1/a2.py}, \code{run\_sweep.py} rerun & exact ($\rho$ cells and break-even lengths) \\
+Circuit level (Table~\ref{tab:circ}) & \code{run\_c.py} rerun & within sampling noise; largest move 2.0 points on the naive estimator in the alias swap (known $\pm1.8$ seed spread) \\
+Labeled calibration (Tables~\ref{tab:fixa}--\ref{tab:fixc}) & \code{run\_fix.py}, \code{run\_fix\_circuit.py} rerun & within sampling noise: worst case at 256 labels 0.78 (report 0.79), at 1024 0.25 (0.22); circuit single case at 1024 labels 12.75/13.34 (12.78/13.37) \\
+Second basis (Table~\ref{tab:xz}) & \code{run\_xz.py} rerun & exact \\
+$d=5$ (Tables~\ref{tab:d5s}--\ref{tab:variants}) & \code{d5\_structure.py}, \code{d5\_rank.py}, \code{run\_d5.py}, \code{run\_d5\_variants.py} rerun & exact (ranks 9/13/41, 6 of 9, 0 of 25; recoveries; variants); gap 1.0--9.6\%, median 6.3\% from scan data \\
+C\texttt{++} projection, 3{,}000 vectors & new harness on unchanged V1 sources & 0/3{,}000 differ (max 0); projection changes LLRs in 2{,}594 of a new random draw (2{,}671 in the original draw) \\
+C\texttt{++} estimator, 160 windows (Table~\ref{tab:cpp}) & same harness, 20/22/300 iterations & exact; 160/160 tables identical \\
+V1 daemon (Tables~\ref{tab:daemon}, \ref{tab:actions}) & daemon and bridge rebuilt at 54da68d with the scenario patch; 100 runs & 100/100 runs bit-identical; action counts exact \\
+V1 drift and burst runs (Table~\ref{tab:burst}) & 40 drift and 120 burst runs repeated; model columns recomputed & exact (2{,}664/1{,}722/1{,}719/1{,}599; all daemon and model columns) \\
+Replay A/B (Table~\ref{tab:stimbin}) & packet builder rewritten with the repository codec; V1 daemon replays & effect reproduced: sequence numbers give 96.9\% (original 96.9\%), zeros give 0 failures (static as truth), true errors give 361, equal to the independent count; the original ``almost all zeros'' file (371) could not be rebuilt, so the table now shows the rerun \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Corrections made.} (i)~The V1 static LER on the hot pair is 8.8747\%, so it is reported as 8.87\%, not 8.88\% (Table~\ref{tab:daemon}, claim S4); the V1 intervals are normal-approximation intervals ($\pm1.96$ SE). (ii)~The earlier statement that the exact pair-aware decision keeps $\rho$ between $-0.22$ and 0 for every burst was too strong; the data show $\rho\le0.001$ everywhere and $-0.25\le\rho\le0$ for bursts of 10{,}000 rounds or more (Sec.~\ref{sec:r-track}). (iii)~The check table now gives both the original and rerun $\chi^2$ and gradient values. (iv)~The replay table now shows the rerun with three files, including a true-error control. (v)~On seeds 3000--3049 the held-out single-hot static rate is 4.1 SE below the exact optimum, which inflated its ratios against static (+248\%); a rerun on seeds 3050--3099 gives about +235\%, with the calibration effect unchanged (Sec.~\ref{sec:r-latest}). (vi)~Holm $p$-values at the bootstrap floor are reported as $p<0.001$. No conclusion changes.
+
+\section{Reproduction}\label{app:repro}
+{\raggedright
+\textbf{Phase 1.} \code{pip install stim pymatching numpy scipy pandas matplotlib}; in \code{verification/sachin/roadmap/phase1/}: \code{check\_ambiguity\_table.py}, \code{check\_stim.py}, \code{check\_decoders.py}, \code{run\_b.py}, \code{run\_trap.py}, \code{make\_figs.py}; tracking \code{run\_a1.py}, \code{run\_a2.py}; distance~5 \code{d5\_structure.py}, \code{d5\_fit.py}, \code{run\_d5\_*.py}. Stim sampler seeds 1000+scenario index, 40 estimation seeds, trap-curve seeds 77/5/99. Fixture: \code{testcase/one\_round\_case.py <repo> 208} at 54da68d. V1 daemon: \code{daemon\_scenario\_patch.diff}, seeds 2026--2035, window 256, 4096 rounds. The full script set, result CSVs and run logs are in \code{verification/sachin/roadmap/phase1/} on branch \code{sachin-roadmap-closure} (pull request~20). The original package from pull request~1 was removed from \code{AVID\_EPJ\_Patches} by upstream commit 8985ddd (1 Dec 2026); it remains at the pinned merge commit 527f882 (\url{https://github.com/Teraformer09/Adaptive-Variational-Inference-Decoder/tree/527f882/verification/sachin}), which holds only the cross-check and trap-curve scripts.\par
+\textbf{Phase 2.} All in \code{verification/sachin/roadmap/phase2/}. V2: \code{v2\_daemon/run\_v2\_batch.py} with \code{alias\_single\_hot\_d28f339.patch} on the layer3 branch and the layer4 Verilator bridge; results \code{v2\_runs.json}. F10: \code{f10/f10\_runner.py} on layer5. Task~25: \code{task25\_calibration/run\_cal\_batch.py} and \code{analyze.py} on 3e75ef7.\par
+\textbf{Phase 3.} Branch \code{sachin-roadmap-closure} (pull requests~15 and~20): build the daemon and bridge with cmake (native bridge via \code{emulator/verilator/build.sh}), run \code{scripts/run\_matrix.py} on each job list, then \code{scripts/analyze\_roadmap.py}; this report is built by \code{ieee/gen\_numbers.py} and Tectonic from \code{ieee/complete\_report.tex}.\par}
+
+\section*{Acknowledgment}
+I thank the AVID implementation, calibration and verification owners and the project chair for access to the code, project documents and review. \textbf{Use of AI tools:} an AI assistant (Claude, Anthropic) was used throughout this work under my direction, to write and run analysis and re-verification scripts, to build and run the daemon experiments, and to draft and typeset this report. I set the questions and experiments and take responsibility for the content.
+
+\begin{thebibliography}{10}
+\bibitem{fowler} A.~G.~Fowler, M.~Mariantoni, J.~M.~Martinis and A.~N.~Cleland, ``Surface codes: Towards practical large-scale quantum computation,'' \emph{Phys. Rev. A}, vol.~86, 032324, 2012.
+\bibitem{dennis} E.~Dennis, A.~Kitaev, A.~Landahl and J.~Preskill, ``Topological quantum memory,'' \emph{J. Math. Phys.}, vol.~43, p.~4452, 2002.
+\bibitem{stim} C.~Gidney, ``Stim: a fast stabilizer circuit simulator,'' \emph{Quantum}, vol.~5, p.~497, 2021.
+\bibitem{pymatching} O.~Higgott and C.~Gidney, ``Sparse Blossom: correcting a million errors per core second with minimum-weight matching,'' \emph{Quantum}, vol.~9, p.~1600, 2025.
+\bibitem{lbfgs} D.~C.~Liu and J.~Nocedal, ``On the limited memory BFGS method for large scale optimization,'' \emph{Math. Programming}, vol.~45, pp.~503--528, 1989.
+\bibitem{verilator} Verilator documentation, \url{https://verilator.org/guide/latest/overview.html}.
+\bibitem{avid} AVID repository, Teraformer09/Adaptive-Variational-Inference-Decoder, branch \code{AVID\_EPJ\_Patches}, and project documents (Baseline V0 specification, logical-class analysis, thesis architecture and roadmap).
+\bibitem{dhaya} Dhaya, ``Logical coset oracle and calibration for the AVID decoder,'' project report, 29 Nov. 2026.
+\bibitem{plan} ``AVID integrated implementation and manuscript roadmap,'' project plan, 20--30 Nov. 2026.
+\end{thebibliography}

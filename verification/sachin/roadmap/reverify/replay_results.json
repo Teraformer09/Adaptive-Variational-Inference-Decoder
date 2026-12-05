@@ -1,0 +1,1 @@
+{"A_seq": {"raw_avid_z_failures": 3970, "raw_static_b0_failures": 3970, "decoded_rtl_transactions": 4096}, "B_zero": {"raw_avid_z_failures": 0, "raw_static_b0_failures": 0, "decoded_rtl_transactions": 4096}, "C_truth": {"raw_avid_z_failures": 361, "raw_static_b0_failures": 361, "decoded_rtl_transactions": 4096}}

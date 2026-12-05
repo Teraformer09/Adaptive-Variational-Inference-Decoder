@@ -1,0 +1,26 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,array,multirow,xcolor,tikz,url,float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usetikzlibrary{arrows.meta,positioning}
+\extrafloats{150}
+\input{numbers.tex}
+\graphicspath{{fig/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setcounter{totalnumber}{6}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+
+\begin{document}
+\input{parts/r0_front.tex}
+\input{parts/r1_results.tex}
+\input{parts/r2_back.tex}
+\end{document}

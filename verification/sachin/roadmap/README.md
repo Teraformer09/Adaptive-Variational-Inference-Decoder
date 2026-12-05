@@ -21,7 +21,7 @@ Paired bootstrap 95% CIs over seeds (5000 resamples). LER = logical error rate p
 
 **C2 / C7, all nine controller modes (R1, 3150 runs, 50 seeds per scenario).**
 - Hot pair: every adaptive mode roughly halves LER. correlated_noise: static 8.93%, joint_dp_proj 4.50% (-49.6% [-50.4, -48.8]), avid_r2d2 4.45% (-50.2%), Bayes-optimal 4.05%. heldout_multi_pair_12_67: static 15.35%, joint_dp_proj -52.6%, avid_r2d2 -53.5%, parameter oracle -62.8%, Bayes-optimal 5.17%.
-- Hot single, exactly matched histogram: every adaptive mode makes things much worse on every seed. alias_single_hot_matched: static 3.33%, joint_dp_proj 10.02% (+200.5% [+193.3, +207.9]), avid_r2d2 10.15% (+204.5%), 0/50 seeds better. Held-out heldout_alias_single_08: static 4.34%, joint_dp_proj +248.3%, avid_r2d2 +250.1%.
+- Hot single, exactly matched histogram: every adaptive mode makes things much worse on every seed. alias_single_hot_matched: static 3.33%, joint_dp_proj 10.02% (+200.5% [+193.3, +207.9]), avid_r2d2 10.15% (+204.5%), 0/50 seeds better. Held-out heldout_alias_single_08: static 4.34%, joint_dp_proj +248.3%, avid_r2d2 +250.1%. Seeds 3000-3049 drew an easy sample (static 4.1 SE below the exact 4.53%), which inflates these ratios; on seeds 3050-3099 (data/r6.jsonl.gz, data/r6_summary.json) static is 4.49% and joint_dp_proj is +235.3% [+228.2, +242.3], avid_r2d2 +238.0%, with the 256-label effect unchanged (-65.5% and -40.1% vs labels off).
 - Policy value (C7): avid_r2d2 is within about one point of joint_dp_proj everywhere; on the hot pair it is -50.2% vs -49.6%; no scenario shows a clear R2D2 advantage over the estimator-only modes. b2_pid and b3_covariance behave like joint_dp_proj.
 - Out-of-model noise (C5 within the daemon): readout flips -31.0% (joint_dp_proj), 3-qubit streak -13.4%; avid_r2d2 similar.
 - Checks: `heuristic` (same code path as joint_dp_proj) is identical per run; static failure counts are identical across all nine modes for every scenario and seed (matched trajectories). `tuned_static` equals static exactly because its uniform prior gives the same decisions.
@@ -67,3 +67,9 @@ python3 -I verification/sachin/roadmap/scripts/run_matrix.py verification/sachin
 cd verification/sachin/roadmap && python3 -I scripts/analyze_roadmap.py data scripts > results/tables.md
 ```
 Same for jobs_r2, jobs_r3, jobs_r3f, jobs_native. The daemon needs a short socket path, so run from the repository root (the runner uses `run/`).
+
+## Added 5 Dec 2026
+- `ieee/complete_report.tex` (parts in `ieee/parts/`, PDF `ieee/complete_report.pdf`): complete IEEE report covering Phase 1 (independent analysis and V1), Phase 2 (V2, F10, PR 1, Tasks 23 and 25) and Phase 3 (this closure). Numbers and generated tables come from `ieee/gen_numbers.py`; build with `tectonic complete_report.tex`.
+- `reverify/`: re-verification of all three phases (Appendix B of the report): rerun results in `reverify/RESULTS.md`, C++ harness, V1 rerun runner and data, replay packet builder.
+- R5 label noise (post-hoc, not pre-registered): `--calibration-label-flip p` flips each calibration label with probability p on a separate RNG stream (p = 0 identical to R2, 800/800). Jobs `data/jobs_r5.json`, raw `data/r5.jsonl.gz`, analysis `scripts/analyze_r5.py data > results/r5_label_noise.md`.
+- Corrections: V1 static pair LER 8.87 (not 8.88); exact pair-aware rho statement narrowed; replay table replaced by a three-file rerun with a true-error control. Claim S25 added.

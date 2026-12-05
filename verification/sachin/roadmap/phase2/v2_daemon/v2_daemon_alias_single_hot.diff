@@ -1,0 +1,24 @@
+diff --git a/software/src/inference/avid_daemon.cpp b/software/src/inference/avid_daemon.cpp
+index 004fd70..0d8780f 100644
+--- a/software/src/inference/avid_daemon.cpp
++++ b/software/src/inference/avid_daemon.cpp
+@@ -270,6 +270,11 @@ static void populate_ground_truth_theta(
+         true_theta_z(4) = 0.055;
+         true_theta_z(9 + 3) = 0.075; /* pair (4,5) */
+         in_burst = true;
++    } else if (std::strcmp(scenario, "alias_single_hot") == 0) {
++        /* ADDED (independent validation): 0x4 excess caused by single-qubit fault Z3 instead of the (4,5) pair; NOT histogram-matched to correlated_noise (0x4 odd-parity rate 9.18% vs 9.84%) */
++        true_theta_z(4) = 0.055;
++        true_theta_z(3) = 0.075;
++        in_burst = true;
+     } else if (std::strcmp(scenario, "slowly_drifting_noise") == 0) {
+         const double phase = (double)round_idx / (double)std::max(1, total_rounds);
+         true_theta_z(4) = 0.015 + 0.065 * phase;
+@@ -372,6 +377,7 @@ static bool is_allowed_yaml_scenario(const std::string &sc) {
+         "stationary_noise",
+         "slowly_drifting_noise",
+         "correlated_noise",
++        "alias_single_hot",
+         "correlated_pauli_events",
+         "burst_disturbance",
+         "delayed_weight_commit",

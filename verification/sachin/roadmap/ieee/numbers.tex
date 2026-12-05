@@ -1,0 +1,122 @@
+\newcommand{\nRunsRone}{3150}
+\newcommand{\nRunsRtwo}{4200}
+\newcommand{\nRunsRthree}{900}
+\newcommand{\nRunsRthreeF}{600}
+\newcommand{\nRunsNative}{890}
+\newcommand{\nNativeSame}{890}
+\newcommand{\nRunsFailed}{0}
+\newcommand{\nPairJdp}{$-$49.6\% [$-$50.4, $-$48.8]}
+\newcommand{\nPairRtwo}{$-$50.2\% [$-$51.2, $-$49.2]}
+\newcommand{\nHoPairJdp}{$-$52.6\% [$-$54.3, $-$50.7]}
+\newcommand{\nSingJdp}{+200.5\% [+193.3, +207.9]}
+\newcommand{\nSingRtwo}{+204.5\% [+196.9, +212.4]}
+\newcommand{\nHoSingJdp}{+248.3\% [+241.0, +256.1]}
+\newcommand{\nHoSingRtwo}{+250.1\% [+240.4, +259.7]}
+\newcommand{\nPairJdpRel}{$-$49.6\%}
+\newcommand{\nPairRtwoRel}{$-$50.2\%}
+\newcommand{\nReadJdp}{$-$31.0\%}
+\newcommand{\nStreakJdp}{$-$13.4\%}
+\newcommand{\nGthreeSingJdp}{$-$66.6\% [$-$68.3, $-$64.6]}
+\newcommand{\nGthreeSingRtwo}{$-$40.8\% [$-$43.0, $-$38.6]}
+\newcommand{\nGthreePairJdp}{$-$12.6\% [$-$15.1, $-$10.0]}
+\newcommand{\nGthreePairRtwo}{$-$10.1\% [$-$12.5, $-$7.7]}
+\newcommand{\nGthreeSingJdpAbs}{66.6\%}
+\newcommand{\nGthreeSingRtwoAbs}{40.8\%}
+\newcommand{\nLabJdpVsStatic}{+16.3\%}
+\newcommand{\nLabJdpVsStaticK}{+7.0\%}
+\newcommand{\nLabRtwoVsStatic}{+107.2\%}
+\newcommand{\nUnlabPair}{$-$7.8\%}
+\newcommand{\nUnlabSing}{+4.6\%}
+\newcommand{\nFtenOff}{$-$17.19\% [$-$20.99, $-$13.21]}
+\newcommand{\nFtenFresh}{$-$12.24\% [$-$16.09, $-$8.69]}
+\newcommand{\nFtenMem}{$-$16.42\% [$-$20.75, $-$11.97]}
+\newcommand{\nFtenStatic}{6.71\%}
+\newcommand{\nFtenAvid}{5.56\%}
+\newcommand{\nFtenOracle}{4.29\%}
+\newcommand{\nDelayFiveMs}{$-$34.7\% [$-$38.1, $-$31.2]}
+\newcommand{\nDelayTwentyMs}{$-$48.4\% [$-$49.7, $-$47.1]}
+\newcommand{\nOrcPair}{4.05\%}
+\newcommand{\nOrcSing}{3.25\%}
+\newcommand{\tabRone}{%
+Hot pair (4,5) & 8.93 & 4.05 & $-$49.6\% [$-$50.4, $-$48.8] & $-$50.2\% [$-$51.2, $-$49.2] & $-$50.5\% [$-$51.3, $-$49.6] & $-$12.4\% [$-$14.0, $-$10.7] \\
+Held-out pairs & 15.35 & 5.17 & $-$52.6\% [$-$54.3, $-$50.7] & $-$53.5\% [$-$55.5, $-$51.5] & $-$62.8\% [$-$63.4, $-$62.2] & $-$21.3\% [$-$23.2, $-$19.5] \\
+Hot single Z3$^\dagger$ & 3.33 & 3.25 & +200.5\% [+193.3, +207.9] & +204.5\% [+196.9, +212.4] & +0.0\% [+0.0, +0.0] & +79.5\% [+71.9, +87.3] \\
+Held-out singles Z0,Z8$^\dagger$ & 4.34 & 4.53 & +248.3\% [+241.0, +256.1] & +250.1\% [+240.4, +259.7] & +0.0\% [+0.0, +0.0] & +206.6\% [+200.0, +213.3] \\
+Readout flips & 12.83 & -- & $-$31.0\% [$-$32.0, $-$30.1] & $-$30.7\% [$-$31.8, $-$29.7] & $-$32.1\% [$-$32.9, $-$31.3] & $-$3.4\% [$-$4.5, $-$2.3] \\
+3-qubit streak & 13.20 & -- & $-$13.4\% [$-$14.3, $-$12.4] & $-$14.0\% [$-$15.0, $-$13.0] & $-$15.7\% [$-$16.5, $-$14.9] & $-$8.4\% [$-$9.3, $-$7.5] \\}
+\newcommand{\tabBudget}{%
+0 (off) & 15.11 & 15.19 & 7.28 & 7.14 & 0 \\
+64 & 10.54 & 12.36 & 6.99 & 6.89 & 50 \\
+128 & 6.89 & 10.01 & 6.82 & 6.74 & 78 \\
+256 & 5.05 & 8.99 & 6.37 & 6.42 & 100 \\
+512 & 4.73 & 8.74 & 6.22 & 6.28 & 100 \\
+1024 & 4.64 & 8.67 & 6.19 & 6.25 & 100 \\
+256 unl. & 15.81 & 15.50 & 6.72 & 6.96 & -- \\}
+\newcommand{\tabGthree}{%
+Singles Z0,Z8, joint\_dp\_proj & $-$66.6\% [$-$68.3, $-$64.6] & $<$0.001 & adj.\ CI $<0$ & yes \\
+Singles Z0,Z8, avid\_r2d2 & $-$40.8\% [$-$43.0, $-$38.6] & $<$0.001 & adj.\ CI $<0$ & yes \\
+Pairs (1,2),(6,7), joint\_dp\_proj & $-$12.6\% [$-$15.1, $-$10.0] & $<$0.001 & CI $<+2\%$ & yes \\
+Pairs (1,2),(6,7), avid\_r2d2 & $-$10.1\% [$-$12.5, $-$7.7] & $<$0.001 & CI $<+2\%$ & yes \\}
+\newcommand{\tabDelay}{%
+0.06 & $-$8.7\% [$-$26.9, +0.0] & +0.0\% [+0.0, +0.0] & +0.0\% [+0.0, +0.0] \\
+0.6 & $-$9.3\% [$-$16.4, $-$3.8] & $-$1.1\% [$-$4.5, +1.0] & +0.0\% [+0.0, +0.0] \\
+5 & $-$48.0\% [$-$50.5, $-$45.6] & $-$34.7\% [$-$38.1, $-$31.2] & $-$0.8\% [$-$2.1, +0.2] \\
+20 & $-$51.7\% [$-$52.9, $-$50.3] & $-$48.4\% [$-$49.7, $-$47.1] & $-$39.0\% [$-$40.1, $-$37.9] \\
+50 & $-$52.7\% [$-$53.2, $-$52.0] & $-$51.3\% [$-$51.8, $-$50.8] & $-$47.6\% [$-$48.1, $-$47.1] \\}
+\newcommand{\tabFten}{%
+Official & 6.71 & 6.65 & 5.56 & 4.29 & $-$17.19\% [$-$20.99, $-$13.21] \\
+Fresh & 6.71 & 6.66 & 5.89 & 4.43 & $-$12.24\% [$-$16.09, $-$8.69] \\}
+\newcommand{\tabClaims}{%
+S1 & With a hot correlated pair, the AVID projection cuts logical error roughly in half on independent noise & R1: -53.6\% (W=4096); -49.4\% at W=256 (95\% CI -53.4 to -44.2) & reproduced independently \\
+S2 & A hot single qubit at the aliased syndrome makes the projection worse & R3 (not histogram-matched to R1): +202\% (W=4096), +192\% at W=256. Exactly matched trap curve end point (x=1, W=4096): +216\%, 3.2x the optimum & reproduced independently \\
+S3 & The 16-bin histogram cannot separate the pair from the single (rank 9 of 21) & Jacobian rank 9; MAP splits 0x4 excess by the prior & consistent with L3 SVD rank 9 reported by the implementation owner (not rerun by me) \\
+S4 & Repo V1 daemon (trained RL and joint\_dp\_proj) shows the same gain and the same harm & pair: 8.87 $\rightarrow$ 4.43 / 4.38; single: 3.28 $\rightarrow$ 9.38 / 9.60 (\%) & reproduced on V1 \\
+S5 & Latest V2 build (layer3 daemon, native Verilator bridge) shows the same trap & pair: 8.87 $\rightarrow$ 4.58; single: 3.28 $\rightarrow$ 9.27 (\%, $\pm$0.21 to 0.32) & reproduced on V2 (projection only) \\
+S6 & Trained V1 RL controller is not distinguishable from joint\_dp\_proj; it never picks an action that switches the pair rule off & 4.38 vs 4.43; 9.60 vs 9.38; 0 of 346 decisions with pair scale 0 & reproduced on V1 \\
+S7 & With 1.5 ms commit delay a burst must last about 5,000 rounds for half the gap & rho=0.5 at $\sim$5,000 rounds (W=256, D=1500); nothing helps at 60 us & model result, delay is a parameter \\
+S8 & Daemon at zero delay agrees with my timeline model & within 0.2 pts in 3 of 4 cells; one real gap (short burst, W=256: 5.01 vs 5.72) & partly explained \\
+S9 & Trap survives four-round circuit noise; a measurement-unaware estimator breaks & single: 11.75 $\rightarrow$ 28.9 (q=0) and 29.1 (q=0.02); naive baseline 15.28 vs static 10.18 & reproduced independently \\
+S10 & A few hundred labeled calibration rounds remove the ambiguity & worst-case excess 7.09 $\rightarrow$ 0.79 pts at 256 labels of 4096; 0.22 at 1,024 & own test, not yet held-out \\
+S11 & Fix survives circuit-level noise with labeled calibration experiments & single case 29.1 $\rightarrow$ 12.78 (q=0.01), 13.37 (q=0.02) at 1,024 labeled experiments & own test \\
+S12 & Z-check syndromes add nothing under independent X/Z noise; may help if hotspots couple the bases & rank 9 either way; coupled model decides correctly >99.7\% at r$\geq$0.25, W=1024 & model only \\
+S13 & At d=5 the exact alias vanishes but the pair assumption still costs 1-10\% LER for a hot single; estimator needs $\sim$4x data & gap 1.0-9.6\% (median 6.3\%); recovery 0.79 at N=4096 vs 0.71 at N=1024 (d=3); sparsity prior 0.38 $\rightarrow$ 0.73 at N=1024 & code-capacity only \\
+S14 & My Python port of the projection equals the repo C++ & 0 of 3,000 vectors differ; repo 20-iter estimator gives same decision-table error as converged fit on 160 windows & reproduced on V1 \\
+S15 & Replay ground truth is not the true error & V1: bits 32-49 hold sequence number (rerun 5 Dec: 3,970 failures with sequence numbers vs 361 with true errors and 0 with zeros, identical syndromes); V2: truth set to static LUT output (avid\_daemon.cpp $\sim$line 1086) & observed, needs confirmation \\
+S16 & Repo test and claim audit & 204 pytest passed in 112 s; -31.2\% to -45.9\% reproduces from summary JSON; 36/36 count not mappable & partial \\
+S17 & One shared fixture traced end to end & test\_traj\_00\_s30000, round 208, packet 0x000000d000000104, s\_x=0x4, true error Z3, correction qubit 3, 17 cycles & single fixture \\
+S18 & On an exactly histogram-matched hot single, every adaptive daemon mode raises LER by about 3x vs static & alias\_single\_hot\_matched: joint\_dp\_proj +200.5\% [+193.3,+207.9], avid\_r2d2 +204.5\%, 0/50 seeds better; held-out heldout\_alias\_single\_08: +248\% / +250\% on seeds 3000-3049, where static is 4.1 SE below exact; +235\% / +238\% on seeds 3050-3099 (static unbiased) & run here \\
+S19 & R2D2 V2 policy adds no clear value over estimator-only modes in the daemon (C7) & hot pair: avid\_r2d2 -50.2\% vs joint\_dp\_proj -49.6\%; all scenarios within $\sim$1 point & run here \\
+S20 & Labeled calibration (my rule, 256 labels) cuts the held-out single-hot harm; G3 pre-registered rule passes & heldout\_alias\_single\_08: joint\_dp\_proj -66.6\% [-68.3,-64.6], avid\_r2d2 -40.8\% [-43.0,-38.6] vs labels off; held-out pair -12.6\% / -10.1\% (no harm) & run here \\
+S21 & Stock causal scheduler never commits when commit delay > window & delay 1500 or 5000 rounds: weight\_bank\_commits = 1, adaptive = static exactly, all 400 such runs & run here \\
+S22 & With a FIFO scheduler, a 1.5 ms delay needs bursts of several ms to help (post-hoc) & 1.5 ms delay: 0.6 ms burst not tracked, 5 ms -34.7\%, 20 ms -48.4\%; 60 us never tracked (1 round = 1 us assumed) & run here (post-hoc) \\
+S23 & Native Verilator RTL gives identical daemon results to the C++ fallback & 890/890 runs identical failure counts; RTL tb K=3 17/22 cycles, 0 mismatches & run here \\
+S24 & No truth reaches ordinary decoding in the daemon; replay cannot score & only b4\_oracle uses truth; -{}-stim-bin truth = static LUT output & read from code \\
+S25 & Labeled calibration rule tolerates label readout errors (post-hoc) & held-out singles, joint\_dp\_proj vs labels off: 256 labels -66.6\% (0\%) $\rightarrow$ -54.0\% (10\%) $\rightarrow$ -36.7\% (20\% flips); 1024 labels -67.3\% at 20\%; hot pair syndromes never vetoed; flip 0 identical to R2 800/800 & run here (post-hoc) \\}
+\newcommand{\tabRfive}{%
+0\% & $-$66.6\% & $-$69.3\% & $-$40.8\% & $-$12.6\% & 98/100 & 0 \\
+1\% & $-$66.5\% & $-$69.2\% & $-$40.8\% & $-$12.7\% & 98/100 & 0 \\
+2\% & $-$65.0\% & $-$69.1\% & $-$39.9\% & $-$12.7\% & 94/100 & 0 \\
+5\% & $-$61.2\% & $-$69.0\% & $-$38.2\% & $-$10.8\% & 84/100 & 0 \\
+10\% & $-$54.0\% & $-$69.0\% & $-$34.2\% & $-$8.6\% & 64/100 & 0 \\
+20\% & $-$36.7\% & $-$67.3\% & $-$23.5\% & $-$5.2\% & 32/98 & 0 \\}
+\newcommand{\nRunsRfive}{4800}
+\newcommand{\nRfiveNoop}{800/800}
+\newcommand{\nRfiveSingTen}{$-$54.0\% [$-$58.9, $-$48.9]}
+\newcommand{\nRfiveSingTwenty}{$-$36.7\% [$-$43.3, $-$30.2]}
+\newcommand{\nRfiveSingKTwenty}{$-$67.3\% [$-$68.9, $-$65.2]}
+\newcommand{\nRfivePairTwenty}{$-$5.2\% [$-$8.0, $-$2.7]}
+\newcommand{\nSixStatic}{4.49\%}
+\newcommand{\nSixJdp}{+235.3\% [+228.2, +242.3]}
+\newcommand{\nSixRtwo}{+238.0\% [+229.7, +245.8]}
+\newcommand{\nSixLabJdp}{$-$65.5\% [$-$67.3, $-$63.2]}
+\newcommand{\nSixLabRtwo}{$-$40.1\% [$-$42.1, $-$38.1]}
+\newcommand{\nSixLabJdpStatic}{+15.8\%}
+\newcommand{\nSixLabJdpKStatic}{+6.6\%}
+\newcommand{\nSixLabRtwoStatic}{+102.3\%}
+\newcommand{\nSixLabRtwoKStatic}{+95.8\%}
+\newcommand{\nHoSingJdpBayes}{+233.8\%}
+\newcommand{\nHoSingStatic}{4.34\%}
+\newcommand{\nHoSingBayes}{4.53\%}
+\newcommand{\nFifoTwentyExact}{$-$48.36\% [$-$49.66, $-$47.06]}
+\newcommand{\nFifoTwentyStatic}{8.82\%}
+\newcommand{\nFifoTwentyMode}{4.55\%}

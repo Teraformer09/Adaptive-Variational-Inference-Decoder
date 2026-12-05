@@ -1,0 +1,766 @@
+\section{RQ1: Where Does the Gain Come From?}\label{sec:rq1}\label{sec:p1r}\label{sec:p1m}
+\textbf{Answer.} The gain on a hot correlated pair is real (about $-50\%$), but it comes from the pair rule in the projection, not from the estimate: the 16-bin histogram has rank 9 of 21 and cannot separate a hot pair from a hot single, and when a single-qubit fault produces the same histogram every adaptive controller is about three times worse than static. The team's C\texttt{++} code, the V1, V2 and latest daemons, both trained RL policies and the F10 closed loop all behave this way.
+
+\subsection{Method: independent cross-check and alias family}\label{sec:m-cross}
+A Stim~\cite{stim} circuit prepares $|+\rangle^{\otimes9}$, applies the $Z$ and correlated $ZZ$ events with the stated rates, and measures the four $X$-checks and the logical operator $X_0X_3X_6$; the team's generator is never used. Windows of $W$ rounds are sampled, 40 seeds per setting. The scenarios are (Table~\ref{tab:res}): the repository's correlated and burst-level rates with a hot qubit~4 and a hot pair $Z_4Z_5$ (R1, R2), the same scenarios with the pair replaced by a hot single fault $Z_3$ that produces the same syndrome 0x4 (R3, R4), a stationary baseline (R0), and the two simulations of the team's logical-ambiguity analysis~\cite{dhaya} (D2, D3).
+
+To isolate the cause, I built a one-parameter \emph{alias family}: $x\in[0,1]$ is the share of the excess at 0x4 that comes from qubit~3 instead of the pair. Every $x$ has an identical histogram (maximum difference $10^{-16}$); only the physical cause moves. R3 and R4 are close to, but not exactly, histogram-matched to R1 and R2 (Sec.~\ref{sec:m-fixtures}); the exactly matched case is the alias family at $x=1$.
+
+\subsection{Independent result}\label{sec:r-cross}
+Table~\ref{tab:res} and Fig.~\ref{fig:scen} show the exact LER at $W=4096$ (the projection results are identical at $W=1024$ and 16384). At the repository's window size ($W=256$) the picture is the same with more spread: R1 $-49.4\%$ (95\% CI $-53.4$ to $-44.2$), R3 $+192\%$ ($+177$ to $+202$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact LER (\%), mean over 40 estimation windows ($W=4096$). R1 and R2 have a hot pair, R3 and R4 a hot single qubit with nearly the same histogram. D2 and D3 are the two simulations of the team's ambiguity analysis~\cite{dhaya}.}
+\label{tab:res}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scenario & B0 & MAP+proj. & vs B0 & MAP+exact & Opt. \\
+\midrule
+D2 team sim.~2 ($Z_4Z_5$) & 11.82 & 5.92 & $-49.9\%$ & 11.85 & 5.71 \\
+R1 repo correlated & 8.83 & 4.10 & $-53.6\%$ & 8.82 & 4.05 \\
+R2 repo burst level & 9.61 & 4.12 & $-57.1\%$ & 9.60 & 4.08 \\
+\midrule
+D3 team sim.~3 ($Z_3$) & 5.99 & 11.88 & $+98.6\%$ & 5.90 & 5.71 \\
+R3 alias swap ($Z_3$ hot) & 3.21 & 9.71 & $+202.2\%$ & 3.20 & 3.20 \\
+R4 alias swap, burst & 3.48 & 10.63 & $+205.2\%$ & 3.47 & 3.47 \\
+\midrule
+R0 stationary & 2.54 & 2.54 & $0.0\%$ & 2.53 & 2.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_scenarios.png}
+\caption{LER by decoder. Left of the dotted line the excess mass is a pair, right of it a single-qubit fault.}
+\label{fig:scen}
+\end{figure*}
+
+With a hot pair, the projection removes about half of the logical errors ($-49.9\%$ to $-57.1\%$) and almost reaches the optimum. With a near-identical histogram caused by a single-qubit fault it raises the error by 99\% to 205\%, up to $3.2\times$ the optimum; on the exactly matched alias family the end point ($x=1$) is $+216\%$. On the stationary baseline (R0) it does no harm.
+
+\textbf{Why it happens.} The estimator sees only the 16-bin histogram and the Jacobian has rank~9. In the infinite-data limit on R1 the MAP fit returns a $Z_4Z_5$ rate of 0.023 and a $Z_3$ rate of 0.030, against true values of 0.075 and 0.012: the excess at 0x4 is split by the prior, not by the data. Consequently MAP + exact pair-aware decoding tracks the static decoder in every scenario, and the gain does not come from the estimate. It comes from the pair rule built into the projection (the \code{pair\_evidence} test and the \code{+0x20} margin). Applied to the true rates, the projection does no harm (R3: 3.21\%), so the damage is caused by estimation ambiguity plus that rule.
+
+Fig.~\ref{fig:trap} shows this directly. Every point on the $x$-axis has the same histogram; only the true cause moves from the pair ($x=0$) to the single fault ($x=1$). The decision that minimizes the LER flips at $x\approx0.45$, where $P(\ell=0\mid s=\text{0x4})=0.5$. The projection never changes its decision, so it is near-optimal for $x<0.45$ and up to $3.2\times$ worse than optimal at $x=1$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig_trap_curve.png}
+\caption{Identical syndrome histogram at every $x$, different physical cause. The projection commits to the pair explanation.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{The team's C\texttt{++} estimator and projection}\label{sec:m-repo}\label{sec:r-repo}
+The repository's projection and L-BFGS estimator (\code{noise\_model.cpp}, \code{lbfgs\_optimizer.cpp}, \code{lbfgs\_solver.cpp}) were compiled unchanged with a small harness. For 3{,}000 random 21-parameter vectors (singles 0.002 to 0.12, pairs 0.001 to 0.12) the C\texttt{++} \code{to\_q7\_8\_llr} and \code{to\_pair\_projected\_q7\_8\_llr} outputs were compared with the Python port. For 160 sampled windows ($W=4096$; 40 each for baseline, the repository burst, the single-qubit swap and a strong pair burst), the repository's \code{HistogramLBFGSSolver::fit\_histogram} was run from the prior with 20 iterations (the daemon default), 22 and 300 iterations, and projected with the C\texttt{++} code.
+
+0 of 3{,}000 vectors differ in either output (maximum difference 0 in Q7.8 units), and the projection changes the LLRs in 2{,}671 of them, so the comparison exercises the projection logic and not just the marginal LLRs. The repository's own estimator gives the same decision-table error as the converged fit (Table~\ref{tab:cpp}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean exact LER (\%) of the decision table from each estimator over 160 windows; the 300-iteration C\texttt{++} table equals mine in 160 of 160 windows.}
+\label{tab:cpp}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & my fit & C\texttt{++} 20 it. & 22 it. & 300 it. \\
+\midrule
+baseline & 2.54 & 2.54 & 2.54 & 2.54 \\
+repo burst (pair) & 4.10 & 4.10 & 4.10 & 4.10 \\
+single-qubit swap & 9.71 & 9.71 & 9.71 & 9.71 \\
+strong pair burst & 4.21 & 4.21 & 4.21 & 4.21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fitted parameters differ in weakly identified directions (largest difference in an effective single-qubit probability 0.002 for baseline, 0.045 to 0.078 for the bursts) but the decisions do not. The repository's own code reproduces the 9.71\% failure on the single-qubit swap.
+
+
+\subsection{V1 daemon and trained RL policy}\label{sec:r-v1}
+\textbf{Setup.} The V1 daemon (\code{avid\_daemon}, commit 54da68d) was built unchanged. Its simulation backend needs a co-simulation bridge; as Verilator was not available at the time, the repository's \code{cosim\_bridge\_main.cpp} was built with its C\texttt{++} mirror of the RTL, so all V1 daemon results come from that mirror. In a patched copy I added one scenario, \code{alias\_single\_hot} (five lines): qubit~4 at 5.5\% as in \code{correlated\_noise}, but the excess at 0x4 comes from $Z_3$ at 7.5\% instead of the pair $(4,5)$ at 7.5\%. The histogram is close to, not exactly equal to, that of \code{correlated\_noise} (an exactly identical histogram needs about 8.2\% on $Z_3$). Each run uses 4096 rounds, window 256, seeds 2026 to 2035 and five controllers: static, marginal L-BFGS, joint DP with projection (\code{joint\_dp\_proj}), AVID with the trained RL checkpoint (\code{avid\_r2d2}), and an oracle that knows the true rates.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_daemon.png}
+\caption{Left: LER of the V1 repository daemon, 10 seeds, 95\% intervals. Right: actions chosen by the trained RL policy, summed over all seeds and both scenarios.}
+\label{fig:daemon}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{V1 daemon LER (\%), mean over 10 seeds with normal-approximation 95\% intervals ($\pm1.96$ SE).}
+\label{tab:daemon}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scenario & static & marginal L-BFGS & joint DP + proj. & AVID + RL & oracle \\
+\midrule
+pair hot & $8.87\pm0.26$ & $8.92\pm0.34$ & $4.43\pm0.13$ & $4.38\pm0.14$ & $4.39\pm0.14$ \\
+single hot & $3.28\pm0.25$ & $4.37\pm0.44$ & $9.38\pm0.33$ & $9.60\pm0.40$ & $3.28\pm0.25$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Result.} Both projection controllers halve the error when a pair is hot (8.87\% to 4.43\% and 4.38\%) and reach the oracle (4.39\%); the estimator alone (marginal L-BFGS, 8.92\%) gives no gain (Table~\ref{tab:daemon}, Fig.~\ref{fig:daemon}). When the excess comes from a single qubit the same controllers raise the error from 3.28\% to 9.38\% and 9.60\%, a factor of about 2.9. The trained RL controller is indistinguishable from \code{joint\_dp\_proj} (4.38\% against 4.43\% and 9.60\% against 9.38\%, well inside the seed intervals). The 17-cycle path (68~ns at 250~MHz) holds for the $K=3$ controllers; the RL policy mostly selects the $K=4$ action \code{DAMPED\_PRIOR\_K4} (76\% of decisions), with a mean BP core latency of 22.5 to 23.0 cycles (about 90 to 92~ns).
+
+\begin{table}[!htbp]
+\centering
+\caption{Action histogram of the trained V1 RL policy (names and pair weight scales from \code{r2d2\_runtime.cpp}).}
+\label{tab:actions}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Action (pair weight scale) & Pair hot & Single hot & Total \\
+\midrule
+STATIC\_PRIOR\_K3 (0.00) & 0 & 0 & 0 \\
+ADAPTIVE\_PAIR\_K4 (1.15) & 4 & 6 & 10 \\
+AGGRESSIVE\_PAIR\_K5 (1.35) & 12 & 29 & 41 \\
+DAMPED\_PRIOR\_K4 (1.05) & 139 & 124 & 263 \\
+FAST\_RECALIBRATE\_K5 (1.25) & 16 & 16 & 32 \\
+CONSERVATIVE\_FALLBACK\_K3 (0.00) & 0 & 0 & 0 \\
+\midrule
+Decisions & 171 & 175 & 346 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two actions that switch the pair rule off (scale 0.00) are never chosen, and every chosen action keeps a pair scale of at least 1.05 (Table~\ref{tab:actions}). The action mix barely changes between scenarios (\code{DAMPED\_PRIOR\_K4} in 81\% of decisions when a pair is hot, 71\% when a single qubit is hot). The hypothesis that an RL controller seeing the same histograms cannot resolve the ambiguity is therefore confirmed for the trained checkpoint. The policy was not retrained.
+
+
+\subsection{V2 daemon through a Verilator bridge}\label{sec:p2-v2}
+\textbf{Method.} The V2 layer3 daemon (b49d0ea) with the \code{alias\_single\_hot} scenario patch (local commit d28f339, \code{alias\_single\_hot\_d28f339.patch}) was run through a native Verilator 5.020 bridge built from the layer4 RTL (layer3 has no \code{.sv} files, layer4 has 7, layer5 has 12). Static and \code{joint\_dp\_proj}, seeds 2026--2035, 4096 rounds, window 256; paired bootstrap over seeds (5000 resamples).
+
+\textbf{Results.} Table~\ref{tab:v2} gives the matched scorecard. The V2 build reproduces the V1 pattern: $-48.4\%$ on the hot pair and $+182.4\%$ on the hot single. Static failure counts are identical across controllers for all 20 scenario--seed pairs, which supports matched trajectories (it does not prove RNG independence, and it does not cover the replay path).
+
+\begin{table}[!htbp]
+\centering
+\caption{V2 daemon (b49d0ea) via native Verilator bridge, 10 seeds: LER and change against static with paired 95\% CI.}
+\label{tab:v2}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lL{1.6cm}cccc@{}}
+\toprule
+Scenario & Mode & Static & Mode & Change & 95\% CI \\
+\midrule
+hot pair & joint\_dp\_proj & 0.0887 & 0.0458 & $-48.4\%$ & [$-49.7$, $-47.1$] \\
+hot single & joint\_dp\_proj & 0.0328 & 0.0927 & $+182.4\%$ & [$+165.0$, $+202.9$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Configurations not run.} Two configurations could not be run on this build: the trained V2 policy (\code{avid\_r2d2}) and a calibrated mode. The b49d0ea daemon loads only the V1 checkpoint format (157{,}984 bytes); the V2 82-D policy file is 310{,}720 bytes and runs only in the layer5 closed loop. The daemon modes on b49d0ea are \code{avid\_r2d2}, \code{static}, \code{tuned\_static}, \code{marginal\_lbfgs}, \code{joint\_dp\_proj}, \code{heuristic}, \code{b2\_pid}, \code{b3\_covariance} and \code{b4\_oracle}, with no calibrated mode and no calibration flags. Both became runnable on the latest build (Sec.~\ref{sec:r-latest}, \ref{sec:rq4}). The identical static counts also answer the verifier's question whether trajectories are matched across controllers (Appendix~\ref{app:record}).
+
+\subsection{Latest daemon: all nine controller modes}\label{sec:r-latest}
+On the latest build (3e75ef7) with the exactly matched single-hot scenarios of Sec.~\ref{sec:p3}, every adaptive mode is worse than static on all 50 seeds of both single-hot scenarios, and every adaptive mode roughly halves the error on both pair scenarios (Fig.~\ref{fig:r1}, Table~\ref{tab:r1}). The V2 82-D policy (\code{avid\_r2d2}) gives \nPairRtwoRel{} against \nPairJdpRel{} for \code{joint\_dp\_proj} on the hot pair and stays within about one point everywhere, so the policy ablation (C7) shows no clear value over the estimator-only modes. Out-of-model readout flips and a 3-qubit streak still favour adaptation (\nReadJdp{} and \nStreakJdp{}). Static failure counts are identical across all nine modes for every scenario and seed.
+
+\textbf{Held-out singles: static below the Bayes optimum.} On seeds 3000--3049 the static LER of \code{heldout\_alias\_single\_08} is \nHoSingStatic{}, below the exact Bayes optimum of \nHoSingBayes{}, which cannot hold on average. It is 4.1 standard errors low; a deviation this large has a two-sided probability of about $4\times10^{-5}$ (roughly 1 in 24{,}000) by chance alone, so chance is an unlikely explanation, but the cause was not found. The rerun block below is unbiased. Paired comparisons between modes (and labels on versus off) share the same trajectories and are not affected, but ratios against static are: against the exact optimum, \code{joint\_dp\_proj} is \nHoSingJdpBayes{} worse rather than the +248\% of Table~\ref{tab:r1}. I reran this scenario on seeds 3050--3099 (450 runs, none failed). There static is \nSixStatic{} ($z=-0.8$ against the exact value), \code{joint\_dp\_proj} is \nSixJdp{} against static and \code{avid\_r2d2} \nSixRtwo{}. The 256-label effect is unchanged (\nSixLabJdp{} for \code{joint\_dp\_proj} and \nSixLabRtwo{} for \code{avid\_r2d2} against labels off, compared with $-66.6\%$ and $-40.8\%$ on seeds 3000--3049). The held-out single-hot harm is therefore about +235\%, and +248\% should not be quoted.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig1_r1.png}
+\caption{Latest build: LER change against static, 50 seeds per scenario; intervals in Table~\ref{tab:r1}.}
+\label{fig:r1}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Latest build (3e75ef7), 50 seeds: static and Bayes-optimal LER (\%) and change against static with paired 95\% CI. $^\dagger$Exactly the same histogram as the pair scenario above it. b4\_oracle copies the true parameters but still applies the pair rule. Held-out singles: static on these seeds is 4.1 SE below the exact optimum, so the ratios in that row are inflated; see the text (about +235\% on seeds 3050--3099).}
+\label{tab:r1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scenario & Static & Bayes & joint\_dp\_proj & avid\_r2d2 & b4\_oracle & marginal\_lbfgs \\
+\midrule
+\tabRone
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{F10 closed loop}\label{sec:p2-f10}
+\textbf{Method.} The Layer~5 F10 harness (full path L1 stimulus to L3 estimator to C\texttt{++}17 L2 policy to Verilator RTL, V2 82-D policy) was extracted unchanged and rerun on the official seeds 2030--2053 and on fresh seeds 2060--2083, 24 paired trajectories each.
+
+\textbf{Results.} The reported gain reproduces on the official seeds (\nFtenOff{}, 23 of 24 seeds better than static) and is smaller on fresh seeds (\nFtenFresh{}, 21 of 24 better; Table~\ref{tab:f10}). Against a memoryless baseline the gain is \nFtenMem{}. F10 runs favourable correlated regimes and its held-out regime on test-partition seeds, so this is a favourable-regime reproduction, not a held-out replay.
+
+\begin{table}[!htbp]
+\centering
+\caption{F10 closed loop, 24 paired trajectories per seed set (official 2030--2053, fresh 2060--2083). Mean LER (\%) and AVID change against static.}
+\label{tab:f10}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Seeds & Static & Memoryless & AVID V2 & Oracle & AVID vs static \\
+\midrule
+\tabFten
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{RQ2: How Long Must a Burst Last?}\label{sec:rq2}
+\textbf{Answer.} The new table goes live a window plus a commit delay after the burst starts. With a 1.5~ms delay a burst must last about 5{,}000 rounds before adaptation recovers half the gap to optimal, and 60~$\mu$s events are never tracked. The V1 daemon agrees with the model at zero delay; the latest daemon's stock scheduler never commits at all once the delay exceeds the window.
+
+\subsection{Method: tracking model}\label{sec:m-track}
+The slow loop commits a new table $D$ rounds after the end of a window of $W$ rounds. A burst shorter than $W+D$ is over before the controller reacts.
+
+\textbf{Decision reliability.} For each window $W\in\{16,\dots,10000\}$ and burst fraction $f\in[0,1]$, 200 windows are drawn from the mixture histogram, fitted with the same MAP estimator, passed through the projection port and turned into a decision table; each table's exact LER under burst and baseline noise is computed.
+
+\textbf{Timeline.} Epochs end every $W$ rounds, the table estimated from the last $W$ rounds goes live $D$ rounds later, the burst starts at a random phase and lasts $T_b$ rounds, and $\rho$ is computed over a horizon that includes the stale rounds after the burst. 500 trials per cell, 95\% bootstrap intervals (half-width at most 0.03). One round is taken as 1~$\mu$s, so $W=10000$ is the 10~ms production loop and $D=1500$ and $6000$ are 1.5 and 6~ms. The burst is the repository's (qubit~4 at 5.5\%, pair $(4,5)$ at 7.5\%).
+
+\textbf{Robustness.} The analysis is repeated for a weak burst (3\%, 4\%), a strong one (9\%, 12\%), the burst moved to qubit~1 with pair $(0,1)$ and to qubit~7 with pair $(7,8)$, a pair-only burst, and a ramp shape in which the burst fraction rises and falls linearly over $T_b$. There are 150 fitted tables per (scenario, $W$, fraction) and 300 timeline trials per cell. A single-qubit-only burst (qubit~3 at 7.5\%) is excluded from the $\rho$ analysis because static decoding is already within 0.04 points of optimal, so $\rho$ is undefined.
+
+\subsection{Model results}\label{sec:r-track}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_tracking.png}
+\caption{Recovered share $\rho$ versus burst duration for five windows and three commit delays. Dotted lines mark 60~$\mu$s, the repository's 1{,}084-round test burst and 10~ms.}
+\label{fig:track}
+\end{figure*}
+
+\textbf{Decision reliability.} A window dominated by the burst gives a good decision with probability $\ge0.98$ for $W\ge512$ at $f\ge0.9$, but short windows are unreliable: at $f=1$ the probability is 0.53 for $W=16$, 0.72 for $W=64$ and 0.95 for $W=256$. A window with $f=0.5$ is a coin flip at long $W$ (0.88 at $W=10000$, 0.40 at $W=256$), and baseline-only windows sometimes trigger a false burst response at small $W$ (0.18 at $W=16$).
+
+\begin{table}[!htbp]
+\centering
+\caption{Recovered share $\rho$ for selected cells. The very negative values at 60 rounds divide a tiny absolute loss by a tiny available gap.}
+\label{tab:cells}
+\scriptsize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$W$ & $D$ & $\rho$, 60 rounds & $\rho$, 1{,}000 & $\rho$, 10{,}000 \\
+\midrule
+64 & 0 & $-0.42$ & 0.58 & 0.66 \\
+64 & 1500 & $-0.56$ & $-0.28$ & 0.52 \\
+256 & 0 & $-0.17$ & 0.61 & 0.90 \\
+256 & 1500 & $-0.17$ & $-0.28$ & 0.72 \\
+1024 & 1500 & $-0.19$ & $-0.31$ & 0.66 \\
+1024 & 6000 & $-0.19$ & $-0.30$ & 0.09 \\
+10000 & 0 & $-1.81$ & $-0.11$ & $-0.13$ \\
+10000 & 1500 & $-1.80$ & $-0.11$ & $-0.22$ \\
+10000 & 6000 & $-1.80$ & $-0.11$ & $-0.32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Burst duration (rounds) needed to recover half the gap ($\rho=0.5$).}
+\label{tab:be}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$W$ & $D=0$ & $D=1500$ & $D=6000$ \\
+\midrule
+64 & 469 & 9{,}304 & 38{,}300 \\
+256 & 782 & 4{,}975 & 18{,}193 \\
+1024 & 2{,}975 & 7{,}036 & 18{,}827 \\
+4096 & 10{,}941 & 15{,}426 & 28{,}670 \\
+10000 & 28{,}497 & 32{,}947 & 44{,}338 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The best window per burst length is $W=64$ at 250 to 500 rounds, $W=256$ at 1{,}000 to 10{,}000 and $W=1024$ beyond for $D=0$ (Tables~\ref{tab:cells}--\ref{tab:be}). For $D=1500$ nothing helps below 5{,}000 rounds and $W=256$ reaches $\rho=0.50$ at 5{,}000; for $D=6000$ nothing helps below 10{,}000 rounds and $W=256$ reaches 0.55 at 20{,}000. For 60~$\mu$s bursts no configuration has $\rho>0$. The absolute harm at 60 rounds is small (the available gap is under three expected logical errors); the point is that there is nothing to gain.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_sweep.png}
+\caption{Burst duration needed to recover half the gap, best window per bar. Dotted line: 10~ms. A cross means half the gap is never reached.}
+\label{fig:sweep}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Burst duration (rounds) for $\rho=0.5$ with the best window per cell (step bursts).}
+\label{tab:sweep}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & $D=0$ & $D=1500$ & $D=6000$ \\
+\midrule
+repository burst & 465 & 4{,}862 & 17{,}667 \\
+weak & 21{,}575 & 30{,}943 & 49{,}256 \\
+strong & 213 & 4{,}375 & 15{,}637 \\
+moved to qubit 1 / pair (0,1) & 615 & 5{,}296 & 18{,}995 \\
+moved to qubit 7 / pair (7,8) & 881 & 5{,}781 & 19{,}267 \\
+pair only & 529 & 6{,}867 & 21{,}957 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Robustness.} Burst location does not matter (the three locations agree within a factor of 2 at $D=0$ and within 20\% at $D=1500$; Table~\ref{tab:sweep}, Fig.~\ref{fig:sweep}). Strength matters a lot: a weak burst needs 21{,}575 rounds even with no delay and 49{,}256 with a 6~ms delay, whereas a strong one needs 213 rounds with no delay. Ramped bursts are harder: the repository burst needs 3{,}235 rounds at $D=0$ and 16{,}189 at $D=1500$, and the weak and pair-only ramps never reach half the gap in the tested range. An exact pair-aware decision from the same MAP fit does not adapt at all: for windows of 1{,}024 rounds or more its $\rho$ never exceeds 0.001 in any scenario, and for bursts of 10{,}000 rounds or more it stays between $-0.25$ and 0 (it is more negative for short bursts, where the available gap is tiny), which confirms Sec.~\ref{sec:r-cross}.
+
+\subsection{V1 daemon against the model}\label{sec:r-burst}
+The V1 daemon applies a new table at the next epoch with no commit delay, so only $D=0$ can be compared. I compare the in-burst logical error of the daemon with the timeline model using the daemon's own burst timing: \code{burst\_disturbance} has the burst on rounds 1024 to 3072 of 4096 (qubit~4 at 7.5\%, pair $(4,5)$ at 8.5\%); \code{short\_burst\_60us\_vs\_10ms} runs from round $W-60$ to $5W$, truncated at 4096, which is 1{,}084 rounds at $W=256$ and 3{,}132 rounds at $W=1024$. Ten seeds per controller and window.
+
+\begin{table*}[!t]
+\centering
+\caption{In-burst LER (\%) of the V1 daemon against the timeline model. ``fast'' is the mean number of sub-epoch fast adaptations per run of the RL controller.}
+\label{tab:burst}
+\footnotesize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Scenario & $W$ & Burst rounds & Model $D{=}0$ & Model $D{=}1500$ & Daemon DP & Daemon RL & Fast \\
+\midrule
+burst dist. & 256 & 2048 & 4.91 & 8.84 & 4.82 & 4.64 & 2.4 \\
+burst dist. & 1024 & 2048 & 6.86 & 9.60 & 6.63 & 4.68 & 2.4 \\
+short burst & 256 & 1084 & 5.72 & 9.60 & 5.01 & 4.61 & 2.1 \\
+short burst & 1024 & 3132 & 6.02 & 8.64 & 5.84 & 4.61 & 1.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+In three of four cells the daemon's \code{joint\_dp\_proj} agrees with the $D=0$ model within 0.2 points (Table~\ref{tab:burst}). In the fourth (short burst, $W=256$) the daemon is 0.7 points better (5.01 against 5.72); it makes no fast adaptations there, so the fast detector does not explain it, and the cause was not found. The RL controller reaches 4.6\% to 4.7\% in every cell, nearly independent of the window, because it alone has the 16-round fast detector (1.2 to 2.4 sub-epoch adaptations per run) that triggers an update before the window ends; the daemon applies that update instantly. At $D=1500$ the model gives 8.6\% to 9.6\% in these cells, close to the static 9.60\%, so the daemon's good numbers rest on the no-delay assumption. In \code{slowly\_drifting\_noise} (window 256, 10 seeds, 40{,}960 rounds) static decoding makes 2{,}664 failures (6.50\%), \code{joint\_dp\_proj} 1{,}722 (4.20\%, $-35.4\%$), the RL controller 1{,}719 (4.20\%, $-35.5\%$) and the oracle 1{,}599 (3.90\%, $-40.0\%$).
+
+\subsection{Commit delay in the latest daemon}\label{sec:r-delay}
+The stock causal scheduler (\code{causal\_scheduler.cpp}) keeps one pending commit, and each new schedule moves its due round forward. With a commit delay longer than the window no adaptive commit ever lands: in all 400 runs with delays of 1500 or 5000 rounds the weight bank was committed once, at boot, and AVID equalled static exactly. With the FIFO scheduler option (post-hoc), each update lands at its own window end plus the delay (Fig.~\ref{fig:delay}, Table~\ref{tab:delay}). A 60~$\mu$s burst is never tracked; with a 1.5~ms delay a 5~ms burst gains \nDelayFiveMs{} and a 20~ms burst \nDelayTwentyMs{}\footnote{Exactly \nFifoTwentyExact{} (static \nFifoTwentyStatic{}, AVID \nFifoTwentyMode{}). It agrees at one decimal with the V2 hot-pair result of Table~\ref{tab:v2} (8.87\% to 4.58\%), a different build and experiment; both were checked against their raw runs.}, consistent with the timeline model of Sec.~\ref{sec:r-track}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{fig3_r3f.png}
+\caption{Latest build with FIFO scheduler: burst-window LER change against static, \code{joint\_dp\_proj}, $W=256$, 10 seeds.}
+\label{fig:delay}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Burst-window LER change against static (FIFO scheduler, $W=256$). Burst in ms at 1 round $=1~\mu$s.}
+\label{tab:delay}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Burst & Delay 256 rounds & Delay 1.5 ms & Delay 5 ms \\
+\midrule
+\tabDelay
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{RQ3: Do the Conclusions Survive Measurement Errors?}\label{sec:rq3}
+\textbf{Answer.} Yes. Over four rounds with noisy readout the pair gain and the single-qubit trap both persist, provided the estimator models the readout flips; an estimator that ignores them triggers the pair rule on baseline noise.
+
+\subsection{Method: four-round circuit}\label{sec:m-circ}
+The circuit prepares $|+\rangle^{\otimes9}$, applies $R=4$ rounds of the 21 independent $Z$/$ZZ$ mechanisms, each followed by a noisy readout of the four $X$-checks (outcome flipped with probability $q$), then one perfect readout. Detection events are differences of consecutive rounds. PyMatching decodes on a space-time graph: per round nine data edges with weights from the per-qubit LLRs, plus time edges of weight $\ln((1-q)/q)$ for measurement errors. The static, AVID-projection and true-rate MWPM decoders are compared with $W=4096$ detection events, 20 estimator seeds and 100{,}000 shared evaluation shots (evaluation error about $\pm0.2$ to $\pm0.3$ points).
+
+Two estimators are compared. The \emph{naive} one applies the repository's likelihood to the histogram of detection events. A measurement flip on check $c$ produces detection events in two consecutive rounds, so each event vector is the data syndrome XOR independent flips with probability $q_e=2q(1-q)$ per check. The \emph{aware} one scales the Walsh--Hadamard coefficients by $(1-2q_e)^{|u|}$; it matches the sampled histogram to $7\times10^{-4}$ at $q=0.02$ (400{,}000 events).
+
+\subsection{Results}\label{sec:r-circ}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_circuit.png}
+\caption{Four-round LER against measurement error rate. Bars are 95\% intervals across estimator seeds; shared-shot error is not included.}
+\label{fig:circ}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-round LER (\%) at selected readout error rates $q$ (values for $q=0.005$ and 0.01 are in Fig.~\ref{fig:circ}).}
+\label{tab:circ}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & static & MWPM true & AVID naive & AVID aware \\
+\midrule
+baseline, $q=0$ & 9.32 & 9.32 & 9.32 & (same) \\
+baseline, $q=0.02$ & 10.18 & 10.18 & 15.28 & 10.34 \\
+repo burst, $q=0$ & 26.69 & 26.69 & 14.45 & (same) \\
+repo burst, $q=0.02$ & 27.13 & 26.35 & 24.58 & 15.17 \\
+alias swap, $q=0$ & 11.75 & 11.75 & 28.91 & (same) \\
+alias swap, $q=0.02$ & 13.53 & 13.26 & 18.38 & 29.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{The gain survives.} In the repository burst the projection cuts the four-round error from 26.7\% to 14.5\% with ideal readout and to 15.2\% at $q=0.02$ with the aware estimator. True-rate MWPM does not help (26.7\%), because it cannot represent a correlated pair.
+\item \textbf{The alias trap survives.} When the same excess comes from a single qubit, the projection raises the error from 11.75\% to 28.9\% at $q=0$ and to 29.1\% at $q=0.02$, a factor of about 2.2 to 2.5.
+\item \textbf{Measurement errors break the naive estimator.} At $q=0.02$ it raises the baseline (no burst) error to 15.28\% against 10.18\% for static, consistent with contaminated histograms triggering the pair rule. The aware estimator gives 10.34\%.
+\item The naive estimator looks better in the alias swap (18.4\% against 29.1\% at $q=0.02$) for the wrong reason: it varies by $\pm1.8$ points between seeds, so the contamination moves the decision unpredictably rather than making it robust.
+\end{itemize}
+
+\section{RQ4: What Removes the Ambiguity?}\label{sec:rq4}
+\textbf{Answer.} Logical labels. A few hundred labeled calibration rounds remove the ambiguity at code capacity and at circuit level. The repository's calibration uses syndromes only and does not help the single-qubit case. Inside the latest daemon a per-syndrome label rule passes a pre-registered held-out test and tolerates independent label errors, although the trained policy stays above static.
+
+\subsection{Method: labeled-calibration estimator}\label{sec:m-fix}
+\textbf{Why new information is required.} Along the alias family the static decoder loses up to 4.77 points of logical error to the optimum and the AVID projection up to 7.09. A rule that picks one table for the whole family cannot do better than static in the worst case, so the choice is between never using the pair rule (safe, no gain) and always using it (gain for pairs, damage for singles). A fix must observe something that differs between the two causes.
+
+\textbf{The estimator.} The two causes differ in the logical bit: $Z_3$ flips it, $Z_4Z_5$ does not. In normal operation the logical bit is not observed, but in short calibration experiments (prepare a known logical state, run a round, read the logical out) it is. The change is to the estimator only: unlabeled rounds contribute the 16-bin syndrome histogram; $n$ labeled rounds contribute the 32-bin joint count of $(s,\ell)$; the same prior-regularized MAP fit runs on the combined likelihood; the decision is the exact pair-aware table from $\hat\theta$, with no heuristic projection. The 32-bin model equals the validated 16-state dynamic program to $2\times10^{-16}$, the gradient matches finite differences to $1\times10^{-9}$, and the Jacobian rank rises from 9 to 13. With zero labels the method reduces to MAP + exact pair-aware, which tracks static.
+
+\textbf{Tests.} The $x$ family is used with $W=4096$ (and 1024 as a second check), the first $n$ rounds carrying their true logical bit, 100 seeds per cell. The circuit-level version uses the circuit of Sec.~\ref{sec:m-circ} with $q=0.01$ and $0.02$; the labels come from $n$ separate one-round calibration experiments (prepare, one noisy readout, perfect final readout, true logical bit recorded) added to the 4096 unlabeled detection events. In a labeled experiment the observed events are the syndrome XOR one readout flip per check, unlabeled mid-layer events carry two flips, and the 32-bin likelihood is scaled accordingly. The labeled-experiment model matches 600{,}000 Stim experiments at $q=0.02$ ($\chi^2=41.6$ on 31 degrees of freedom, $p=0.10$).
+
+\subsection{Results at code capacity and circuit level}\label{sec:r-fix}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_fix.png}
+\caption{Left: LER across the alias family for $W=4096$. Right: worst-case excess error over the optimum against the number of labeled rounds.}
+\label{fig:fix}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{LER (\%) with $n$ labeled rounds out of 4096.}
+\label{tab:fixa}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& static & proj. & $n{=}64$ & $n{=}256$ & $n{=}1024$ & opt. \\
+\midrule
+$x=0$ (pair) & 8.83 & 4.10 & 5.05 & 4.52 & 4.12 & 4.05 \\
+$x=0.5$ (boundary) & 6.29 & 7.23 & 7.36 & 6.93 & 6.50 & 6.28 \\
+$x=1$ (single $Z_3$) & 3.27 & 10.34 & 4.00 & 3.67 & 3.34 & 3.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Worst-case excess LER over the optimum, in percentage points, over all seven $x$ (static: 4.77, projection: 7.09). The 0-label row is the labeled estimator with no labels, i.e.\ MAP with the exact pair-aware decision, which is 4.76, slightly below static.}
+\label{tab:fixb}
+\scriptsize
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Labeled rounds & $W=4096$ & $W=1024$ \\
+\midrule
+0 & 4.76 & 4.76 \\
+16 & 2.14 & 1.86 \\
+32 & 1.59 & 1.59 \\
+64 & 1.71 & 1.23 \\
+128 & 1.15 & 1.21 \\
+256 & 0.79 & 0.87 \\
+512 & 0.48 & 0.53 \\
+1024 & 0.22 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 256 labeled rounds (6\% of a 4096-round window) the worst case drops from 7.09 (projection) and 4.77 (static) to 0.79 points; with 1{,}024 (25\%) it is 0.22 (Tables~\ref{tab:fixa}--\ref{tab:fixb}, Fig.~\ref{fig:fix}). The failure at $x=1$ disappears (3.67\% at $n=256$ against 10.34\% for the projection) and the pair case keeps most of its gain (4.52\% against 8.83\% static). At small label counts the method is worse than static near the boundary ($x=0.4$ to 0.6, up to 1.4 points above optimal at $n=64$), because a noisy fit also changes decisions at other syndromes; the stakes there are small. The result is almost independent of the window (0.87 at 256 labels for $W=1024$), so the number of labels is what matters.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_fix_circuit.png}
+\caption{Four-round LER against the number of labeled calibration experiments. Dashed lines: static decoder at the same $q$.}
+\label{fig:fixc}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-round LER (\%) with the aware estimator and $n$ labeled one-round experiments.}
+\label{tab:fixc}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Scenario & $q$ & static & 0 & 64 & 256 & 1024 \\
+\midrule
+baseline & 0.01 & 10.04 & 10.04 & 10.23 & 9.99 & 10.03 \\
+baseline & 0.02 & 10.18 & 10.29 & 10.93 & 10.47 & 10.30 \\
+repo burst (pair) & 0.01 & 27.34 & 15.07 & 15.48 & 15.15 & 15.05 \\
+repo burst (pair) & 0.02 & 27.13 & 15.16 & 15.47 & 15.16 & 15.17 \\
+alias swap (single) & 0.01 & 12.99 & 29.19 & 19.38 & 14.72 & 12.78 \\
+alias swap (single) & 0.02 & 13.53 & 29.09 & 17.94 & 14.55 & 13.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Circuit level.} In the single-qubit case the error falls from 29.1\% (no labels) to 12.78\% at 1{,}024 labeled experiments for $q=0.01$ and to 13.37\% for $q=0.02$, equal to the static decoder within the evaluation error (Table~\ref{tab:fixc}, Fig.~\ref{fig:fixc}). The pair gain is kept (15.05\% to 15.17\% against 27.1\% to 27.3\% for static). 256 labels are a reasonable minimum: the single-qubit case is then 1.0 to 1.7 points above static; at 64 labels it is 4.4 to 6.4 points above, and the baseline loses up to 0.75 points. The fix is not free: labeled rounds need a known logical state and a logical readout, so they are calibration experiments that interrupt normal operation.
+
+\subsection{The repository's syndrome-only calibration}\label{sec:p2-t25}
+\textbf{How it works} (read from the code at 3e75ef7):
+\begin{itemize}
+\item \code{CalibrationEngine.calibrate()} in \code{layer3/inference/calibration.py} returns a \code{CalibrationRecord} (shot count, elapsed time, 21-parameter posterior mean and variance, status, input hash); \code{project\_calibrated\_candidate\_weights()} validates it and calls \code{project\_q78\_weights\_d3}. The daemon has \code{-{}-calibration-mode on|off|auto} and \code{-{}-calibration-shots N}.
+\item The daemon calibration pass draws $N$ rounds from the \emph{evaluated scenario's own true parameters} at round~0 with a separate RNG, fits the syndrome histogram and sets the prior and the initial Q7.8 weights. Both calibration paths use syndromes only, with no logical labels, so by the rank-9 result they cannot separate a hot pair from a hot single.
+\end{itemize}
+\textbf{Method.} The daemon built from upstream 3e75ef7 (C\texttt{++} fallback bridge, since Verilator was not yet installed on this machine) plus the \code{alias\_single\_hot} patch, with the V2 82-D checkpoint loaded (\code{used\_v2\_controller} true, 82 inputs). Configurations per seed: static; \code{joint\_dp\_proj} and \code{avid\_r2d2}, each with calibration off and on (256 shots). Seeds 2026--2035 for \code{correlated\_noise}, \code{alias\_single\_hot} and \code{heldout\_multi\_pair\_12\_67}, and 3000--3099 for \code{heldout\_multi\_pair\_12\_67}; 4096 rounds, window 256; 500 runs, 0 failures. Calibration-off values match the earlier V2 runs (3.28 and 9.27; 8.87 and 4.58).
+
+\begin{table*}[!t]
+\centering
+\caption{Repository calibration (unlabeled, 256 shots) on versus off, daemon at 3e75ef7. LER (\%) and change with calibration on, paired 95\% CI.}
+\label{tab:t25}
+\footnotesize
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Scenario & Seeds & Static & jdp off & jdp on & r2d2 off & r2d2 on & On vs off (jdp) & On vs off (r2d2) \\
+\midrule
+alias\_single\_hot & 2026--35 & 3.28 & 9.27 & 9.86 & 9.59 & 9.71 & $+6.3\%$ [$+5.3$, $+7.7$] & $+1.3\%$ [$-1.1$, $+3.7$] \\
+correlated\_noise & 2026--35 & 8.87 & 4.58 & 4.15 & 4.38 & 4.19 & $-9.3\%$ [$-12.2$, $-6.5$] & $-4.5\%$ [$-7.7$, $-1.3$] \\
+heldout\_multi\_pair\_12\_67 & 2026--35 & 15.36 & 6.53 & 5.98 & 6.88 & 6.56 & $-8.4\%$ [$-10.7$, $-5.5$] & $-4.7\%$ [$-9.7$, $-0.7$] \\
+heldout\_multi\_pair\_12\_67 & 3000--3099 & 15.36 & 7.13 & 6.59 & 7.10 & 6.91 & $-7.6\%$ [$-8.7$, $-6.4$] & $-2.6\%$ [$-4.3$, $-1.0$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Results.} Calibration helps both pair scenarios and does not help the single (Table~\ref{tab:t25}). On the 100 held-out seeds every configuration beats static on 100 of 100 seeds ($-53.6\%$ to $-57.1\%$). On \code{alias\_single\_hot} no configuration beats static on any seed: $+182.4\%$ with calibration off and $+200.4\%$ with it on for \code{joint\_dp\_proj}, and $+192.2\%$ and $+196.0\%$ for \code{avid\_r2d2}. All 260 calibration records report success with 256 shots and a mean of 105 to 112~$\mu$s. These runs have two limits that the held-out test below removes: the calibration data come from the evaluated regime itself, and the single-hot fixture is only approximately matched.
+
+\subsection{Held-out test inside the latest daemon (gate G3)}\label{sec:r-g3}
+The pre-registered held-out test passes (Table~\ref{tab:g3}): 256 labels cut the held-out single-hot LER and also improve the held-out pairs. Calibration does not reach static, however. On seeds 3050--3099, where static is unbiased (Sec.~\ref{sec:r-latest}), \code{joint\_dp\_proj} stays \nSixLabJdpStatic{} above static with 256 labels and \nSixLabJdpKStatic{} with 1024, and \code{avid\_r2d2} stays \nSixLabRtwoStatic{} and \nSixLabRtwoKStatic{} above. The corresponding figures on seeds 3000--3049 (\nLabJdpVsStatic{}, \nLabJdpVsStaticK{} and \nLabRtwoVsStatic{}) are inflated by the low static rate there. The gap remains because the veto removes only the pair rule and not the policy's other actions (Fig.~\ref{fig:r2}, Table~\ref{tab:budget}). The repository's own unlabeled calibration mode helps pairs (\nUnlabPair{}) and slightly worsens singles (\nUnlabSing{}), as in Sec.~\ref{sec:p2-t25}. Cost: 256 labeled rounds, 0.256~ms at the assumed timebase, and the logical readouts they require.
+
+\begin{table}[!htbp]
+\centering
+\caption{Gate G3: 256 labels against labels off, held-out scenarios, 50 seeds. Holm $p$ comes from 5000 bootstrap resamples, whose smallest attainable $p$ is $1/5001$ before Holm adjustment, so all four are reported as $p<0.001$.}
+\label{tab:g3}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.6cm}cccc@{}}
+\toprule
+Comparison & Change [95\% CI] & Holm $p$ & Rule & Met \\
+\midrule
+\tabGthree
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig2_r2.png}
+\caption{Latest build: LER against labeled calibration shots, development and held-out single-hot scenarios.}
+\label{fig:r2}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Label budget on held-out scenarios: mean LER (\%) and share of seeds (\%) where the hot syndrome is vetoed.}
+\label{tab:budget}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Singles Z0,Z8} & \multicolumn{2}{c}{Pairs (1,2),(6,7)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Labels $N$ & jdp & r2d2 & jdp & r2d2 & Veto \\
+\midrule
+\tabBudget
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Label noise (post-hoc)}\label{sec:r-labnoise}
+Real logical readout is imperfect, so after the pre-registered runs I tested the label rule with label errors. A new option \code{-{}-calibration-label-flip}~$p$ flips each calibration label with probability $p$ on its own random stream, so $p=0$ leaves every other draw unchanged (\nRfiveNoop{} runs identical to R2). I ran $p\in\{0,1,2,5,10,20\}\%$ with 256 and 1024 labels, \code{joint\_dp\_proj} and \code{avid\_r2d2}, on both held-out scenarios and both development scenarios, 50 seeds each (\nRunsRfive{} runs, none failed). Table~\ref{tab:r5} gives the held-out results against labels off.
+
+\begin{table}[!htbp]
+\centering
+\caption{Label noise: LER change against labels off on held-out scenarios (50 seeds), and share of seeds (\%) where the rule vetoes the hot syndromes 0x1 and 0x8. Post-hoc.}
+\label{tab:r5}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Singles Z0,Z8} & Pairs & \multicolumn{2}{c}{Veto (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Flip & jdp 256 & jdp 1024 & r2d2 256 & jdp 256 & singles 256/1024 & pairs \\
+\midrule
+\tabRfive
+\bottomrule
+\end{tabular}
+\end{table}
+
+Up to 2\% label errors change almost nothing. With 256 labels the gain on held-out singles shrinks as the error rate grows (\nRfiveSingTen{} at 10\%, \nRfiveSingTwenty{} at 20\%), because the Wilson bound then often fails to clear 0.5 and the veto is withheld (it stays safe rather than wrong). With 1024 labels the rule is almost insensitive (\nRfiveSingKTwenty{} at 20\%). The hot pair syndromes are never vetoed at any error rate, and the held-out pair gain remains (\nRfivePairTwenty{} at 20\%, 256 labels). The G3 pass rule would still be met at every tested error rate. These runs were not pre-registered, and the flips are independent; correlated readout errors were not tested.
+
+\section{RQ5: Can the Second Syndrome Basis Help?}\label{sec:rq5}
+\textbf{Answer.} Not under the repository's noise model, where X and Z errors are independent: the joint histogram has the same rank. If real hotspots coupled the two bases, the Z-check histogram could separate pair from single; that is a hypothesis.
+
+\subsection{Method}\label{sec:m-xz}
+The daemon also records the $Z$-check syndrome. Under the repository's noise model $X$- and $Z$-type errors are independent, so the joint syndrome distribution is a product; I computed the rank of $\partial P/\partial\theta_Z$ for the $X$-check histogram alone and for the joint 256-bin histogram. As a hypothesis, I also modelled a coupled hotspot (for example through $Y$ errors): the $X$-rate of each hot element rises by $r$ times its $Z$ excess ($r=0$ is the independent case). The $X$-type counterparts of the pair and the single have different $Z$-check signatures ($X_4X_5$ gives 0x3, $X_3$ gives 0x5). The pair-versus-single decision is made from the $Z$-check histogram with a profile likelihood-ratio test (threshold $\ln20$, coupling unknown and profiled over 0 to 1.5); if it decides pair the projection is used, otherwise the static table. 2000 trials per cell.
+
+\subsection{Results}\label{sec:r-xz}
+Under the independent-basis model the rank of $\partial P/\partial\theta_Z$ is 9 for the $X$-check histogram alone and 9 for the joint 256-bin histogram, so the second basis adds no information about the ambiguity. Under the coupled-hotspot hypothesis it can help (Table~\ref{tab:xz}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Pair-versus-single decision from the $Z$-check histogram. A wrong decision happens in less than 1\% of trials in every row; undecided trials fall back to static.}
+\label{tab:xz}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $W$ & P(pair$|$pair) & P(single$|$single) & LER pair & LER single \\
+\midrule
+0 & 256 & 0.002 & 0.005 & 8.82 & 3.29 \\
+0 & 1024 & 0.004 & 0.005 & 8.81 & 3.32 \\
+0 & 4096 & 0.004 & 0.007 & 8.81 & 3.29 \\
+\midrule
+0.1 & 256 & 0.161 & 0.152 & 8.07 & 3.29 \\
+0.1 & 1024 & 0.655 & 0.608 & 5.73 & 3.29 \\
+0.1 & 4096 & 0.999 & 0.996 & 4.11 & 3.27 \\
+\midrule
+0.25 & 256 & 0.698 & 0.667 & 5.53 & 3.27 \\
+0.25 & 1024 & 0.999 & 0.997 & 4.10 & 3.27 \\
+0.25 & 4096 & 1.000 & 1.000 & 4.10 & 3.27 \\
+\midrule
+0.5 & 256 & 0.988 & 0.973 & 4.16 & 3.27 \\
+0.5 & 1024 & 1.000 & 1.000 & 4.10 & 3.27 \\
+0.5 & 4096 & 1.000 & 1.000 & 4.10 & 3.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With no coupling the test never decides and the result is the static decoder. With $r\ge0.25$ and 1{,}024 rounds it decides correctly in more than 99.7\% of trials and reaches both optima (4.10\% for the pair, 3.27\% for the single). This is a model of what would be possible, not a measurement: nothing here shows that real hotspots couple the bases.
+
+\section{RQ6: What Changes at Distance 5?}\label{sec:rq6}
+\textbf{Answer.} No single shares its syndrome with a pair, so the exact alias is a property of the small code. A pair-only model still costs 1--10\% of the logical error for a hot single, the full estimator needs about four times more data than at $d=3$, and a sparsity prior helps at small windows.
+
+\subsection{Method}\label{sec:m-d5}
+I wrote a generator for the rotated surface code of any distance and checked it against the repository layout at $d=3$ (identical $X$-check supports). At both distances $H_XH_Z^T=0$ over $\mathbb F_2$, the logical operators commute with the opposite check type and anticommute with each other, and the code has one logical qubit. The Walsh--Hadamard likelihood matches brute-force enumeration to $4\times10^{-14}$ at $d=3$ and its gradient matches finite differences at $d=5$. The mechanism set is all single-qubit faults and all nearest-neighbour pairs (25 and 65 mechanisms).
+
+\textbf{Test.} A hot single qubit (7.5\%, baseline singles 1.2\% and pairs 0.4\%) is placed on each of the 25 qubits in turn. Estimates are fitted to multinomial samples of $N$ rounds (8 repeats per qubit), and the recovery of the resulting table is computed. A pair-only fit (singles fixed at the prior) represents the pair assumption.
+
+\textbf{Estimator variants.} All priors are expressed in nats so their strength does not scale with $N$. \textbf{V0}: the current Gaussian prior toward the baseline, $2.5\sum_k\big((\theta_k-\bar\theta_k)/0.01\big)^2$. \textbf{V1}: adds a smoothed absolute-value penalty on the excess, $\mu\sum_k\sqrt{z_k^2+0.04}$ with $z_k=(\theta_k-\bar\theta_k)/0.01$, plus a weaker Gaussian term (encoding the belief that only a few elements are hot). \textbf{V2}: all singles free but one common scale for all pairs (26 parameters). \textbf{V3}: only the low-order Walsh coefficients of the histogram (weight at most 2 or 3). Test set: eight hot single qubits (10, 14, 19, 6, 18, 15, 20, 24 at 7.5\%) and three hot pairs ($(12,13)$, $(10,15)$, $(7,12)$ at 8.5\%), 6 repeats each; recovery is pooled (total gain over total gap).
+
+\subsection{Results}\label{sec:r-d5}
+\begin{table}[!htbp]
+\centering
+\caption{Identifiability at $d=3$ and $d=5$ (Jacobian at a generic parameter vector).}
+\label{tab:d5s}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& $d=3$ & $d=5$ \\
+\midrule
+Data qubits / X-checks & 9 / 4 & 25 / 12 \\
+Mechanisms (singles + NN pairs) & 21 & 65 \\
+Histogram bins & 16 & 4{,}096 \\
+Rank of the histogram map & 9 & 41 \\
+Singles sharing a syndrome with a pair & 6 of 9 & 0 of 25 \\
+Collision groups mixing a single and a pair & 4 of 7 & 0 of 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rank 41 equals the 42 distinct signatures minus the normalization (at $d=3$: 10 distinct signatures, rank 9; Table~\ref{tab:d5s}). The 21 remaining collision groups at $d=5$ are 4 single-single groups, 17 pair-pair groups and no mixed group; four pairs ($Z_4Z_9$, $Z_5Z_{10}$, $Z_{14}Z_{19}$, $Z_{15}Z_{20}$) have zero syndrome. The exact alias is therefore a property of the small code, where boundary qubits share signatures with pairs.
+
+\textbf{Does the pair assumption still cost anything?} With infinite data (exact histogram) the static LER ranges over 0.98\% to 1.16\% and the oracle over 0.94\% to 1.05\%, a relative gap of 1.0\% to 9.6\% (median 6.3\%, largest on the edge columns). The full 65-parameter fit recovers 1.00 on every qubit; a pair-only fit recovers between $-0.12$ and 0.05. With sampled windows the full fit needs more data than at $d=3$ (Table~\ref{tab:dn}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean recovery for a hot single qubit (8 repeats per qubit). The $d=3$ columns use the six qubits with a non-trivial gap; the $d=5$ full fit uses prior weight 0.05.}
+\label{tab:dn}
+\scriptsize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$d=3$} & \multicolumn{2}{c}{$d=5$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$N$ & full fit & pair-only & full fit & pair-only \\
+\midrule
+256 & 0.41 & $-0.11$ & -- & -- \\
+1024 & 0.71 & $-0.09$ & 0.34 & $-0.28$ \\
+4096 & 0.96 & $-0.07$ & 0.79 & $-0.08$ \\
+16384 & 0.99 & $-0.06$ & 0.97 & $-0.08$ \\
+65536 & -- & -- & 1.00 & $-0.05$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $d=5$ the full fit needs about four times as many rounds as at $d=3$ for the same recovery (0.79 at $N=4096$ against 0.71 at $N=1024$ at $d=3$), because 4096 bins are sparse. A stronger prior removes the runs that end worse than static but slows the recovery (Table~\ref{tab:dprior}). For a hot pair at $d=5$ the full fit recovers most of the gap from $N=4096$ (0.96 pooled).
+
+\begin{table}[!htbp]
+\centering
+\caption{Mean recovery of the $d=5$ full fit for three Gaussian prior weights. The 5.0 rows for $N\ge4096$ come from a rerun with a different random seed. The pair-only fit stays between $-0.28$ and 0 in every cell.}
+\label{tab:dprior}
+\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & weight 0.05 & weight 0.5 & weight 5.0 \\
+\midrule
+1024 & 0.34 & 0.19 & 0.02 \\
+4096 & 0.79 & 0.53 & 0.08 \\
+16384 & 0.97 & 0.79 & 0.25 \\
+65536 & 1.00 & 0.95 & 0.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_d5.png}
+\caption{Left: recovery against data per window. Right: estimator variants at $d=5$.}
+\label{fig:d5}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\caption{Pooled recovery at $d=5$ for the estimator variants.}
+\label{tab:variants}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$N=1024$} & \multicolumn{2}{c}{$N=4096$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Variant & single & pair & single & pair \\
+\midrule
+V0 Gaussian (current) & 0.38 & 0.78 & 0.85 & 0.96 \\
+V1 sparsity, $\mu=1$ & 0.58 & 0.80 & 0.89 & 0.98 \\
+V1 sparsity, $\mu=3$ & 0.73 & 0.91 & 0.92 & 0.99 \\
+V1 sparsity, $\mu=10$ & 0.65 & 0.92 & 0.94 & 0.99 \\
+V2 singles + 1 pair scale & 0.78 & 0.02 & 0.93 & 0.15 \\
+V3 Walsh weight $\le2$ & $-0.01$ & 0.68 & 0.55 & 0.97 \\
+V3 Walsh weight $\le3$ & 0.23 & 0.68 & 0.81 & 0.96 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Estimator variants.} The sparsity prior helps most: at $N=1024$ the hot-single recovery rises from 0.38 to 0.73 ($\mu=3$) without hurting the hot-pair case (0.78 to 0.91; Table~\ref{tab:variants}, Fig.~\ref{fig:d5}). The reduced model V2 is good on singles and fails on pairs (0.02) because it is misspecified for pair hotspots, which illustrates the same assumption problem as the repository's rule in the other direction. The compressed fit V3 is worse than the full fit at both $N$: the low-order statistics lose information that the sparse histogram still carries.
+
+\section{RQ7: Are the Evaluation Paths Sound?}\label{sec:rq7}
+\textbf{Answer.} Partly. Truth does not leak into ordinary decoding and the RTL matches its C\texttt{++} model, but replay cannot score against the true error in any build, the repository's held-out test is held out by regime name only, and one published count could not be mapped onto the files.
+
+\subsection{Replay scoring}\label{sec:r-replay}
+In \code{-{}-stim-bin} replay the V1 daemon reads ground-truth error bits from bits 32 to 49 of each packet, where the packet codec (\code{avid\_pack\_packet\_u64}) writes the sequence number. I sampled 4096 rounds of \code{correlated\_noise} errors (936 with a non-trivial syndrome) and wrote three packet files with the repository's own codec, identical in the low 32 bits (syndrome, flags, epoch) and different only in bits 32 to 63: file A carries the sequence numbers as the codec writes them, file B carries zeros, and file C carries the true $Z$ error (a control). Each was replayed with the static controller (4096 rounds, window 256, seed 2026). The true static failure count was computed independently in Python.
+
+\begin{table}[!htbp]
+\centering
+\caption{Same syndromes, same decoder, different bits above bit 31 (V1 replay).}
+\label{tab:stimbin}
+\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& A: sequence nos. & B: zeros & C: true errors \\
+\midrule
+Failures out of 4096 & 3{,}970 & 0 & 361 \\
+LER & 96.9\% & 0.0\% & 8.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The failure count depends on bits that are not syndrome (Table~\ref{tab:stimbin}). Only file C, which carries the true errors, gives the true count (361, equal to the independent count); a file written by the codec reports 96.9\%, so replayed results are not measured against the true errors. File B shows the second path: when those bits are zero, the daemon uses the static decoder's own correction as the truth, so the static baseline is correct by construction (0 failures). In V2 and the latest build this second path is the only one (replay truth is \code{decode\_static\_b0\_z\_d3(sx)}), so replay LERs are not logical error rates in any build.
+
+
+\subsection{Held-out tests and data splits}\label{sec:p2-t23}
+\begin{itemize}
+\item The split manager has train 1000--1099, validation 1500--1599, test 2026--2099 and \code{heldout\_mixtures} 3000--3099, with no calibration partition; isolation relies on a separate stream (seed${}+900000$ in the campaign) and a separate daemon RNG.
+\item The held-out test L3-FLOW-015 runs \code{heldout\_multi\_pair\_12\_67} with \code{-{}-seed 2026}, a test-range seed, and one seed only. Seeds change only the random draws, not the regime, so it is held out by regime name only. A real replay should use seeds 3000--3099 and more than one seed.
+\end{itemize}
+The held-out results in this report therefore use seeds 3000--3099 and alias pairs never used for design (Sec.~\ref{sec:m-fixtures}).
+
+\subsection{RTL equivalence and leakage}\label{sec:r-rtl}
+Verilator 5.054 built the seven repository RTL files natively; the testbench gives core cycles 7/12/17/22/27 for $K=1..5$ ($K=3$: 17 core, 22 AXI) with no reference mismatches, and the bridge transaction test passes. \nNativeSame{} of \nRunsNative{} daemon runs on the native bridge give identical failure counts to the C\texttt{++} fallback, so every fallback number in this report also holds for the RTL. The leakage audit found truth used only to generate syndromes, to score, for metrics, in the named oracle mode and in the calibration simulations; the RL policy receives only syndrome-derived inputs (histograms, estimate, NLL, burst score, posterior variance, TVD); replay truth is the static decoder's own output; and labels enter only inside the declared calibration split. Commit-time invariants on the RTL weight bank were not traced.
+
+\subsection{Audit of published claims}\label{sec:m-audit}\label{sec:r-audit}
+I ran the repository's Python test suite (\code{pytest}, \code{-{}-import-mode=importlib}) and recomputed the reported error-reduction range from \code{v1\_scientific\_master\_summary.json} (whole-run values, 10 seeds, 1{,}536 rounds per seed, paired $t$-test). One shared fixture was traced end to end with the repository's bit-exact BP reference: trajectory \code{test\_traj\_00\_s30000}, round 208.
+The repository's Python test suite passes (204 passed in 112~s). The C\texttt{++} \code{test\_baseline\_suite} was not rerun; the repository's CI log reports it passing together with 12 of 12 simulation tests. The reported ``$-31.2\%$ to $-45.9\%$'' reduction reproduces from the summary file (Table~\ref{tab:audit}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Reduction of AVID with the RL controller against static, recomputed from the repository's summary file.}
+\label{tab:audit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scenario & Static & AVID+RL & Reduction & Paired $t$ $p$ \\
+\midrule
+correlated\_noise & 0.08867 & 0.04798 & 45.9\% & $8.9\times10^{-7}$ \\
+slowly\_drifting\_noise & 0.06322 & 0.04245 & 32.9\% & $4.9\times10^{-6}$ \\
+burst\_disturbance & 0.06048 & 0.04160 & 31.2\% & $1.0\times10^{-6}$ \\
+short\_burst\_60us\_vs\_10ms & 0.07676 & 0.04277 & 44.3\% & $1.2\times10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only whole-run numbers were checked; the burst-window definitions and the Wilson, McNemar and Wilcoxon tests were not redone. The claim of ``36/36 executable pytest suites'' could not be mapped onto the files (26 \code{test\_*.py} under \code{tests/}, 32 under \code{simulation/}). The repository reports 3009 failures for the RL controller against 3114 for \code{joint\_dp\_proj} over seven scenarios (3.4\%); these held-out seeds were not rerun, and in my runs the two controllers differ by 0.05 and 0.22 points on two scenarios and by 0.1 points of reduction on the drift scenario, all inside the seed spread. None of the repository's benchmark scenarios has a single-qubit hotspot.
+
+\textbf{Shared fixture.} Trajectory \code{test\_traj\_00\_s30000}, round 208, packet \code{0x000000d000000104}: $s_X=$0x4 from a true $Z_3$ error; the repository's bit-exact BP reference corrects qubit~3 in 17 cycles. This is the fixture shared with the verifier for cross-checking.
+

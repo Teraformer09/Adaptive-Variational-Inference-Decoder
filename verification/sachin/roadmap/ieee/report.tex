@@ -1,0 +1,370 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,array,multirow,xcolor,tikz,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usetikzlibrary{arrows.meta,positioning}
+\input{numbers.tex}
+\graphicspath{{fig/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Independent Validation of the AVID Adaptive Decoder: Alias Traps, Labeled Calibration and Slow-Loop Limits}
+\author{\IEEEauthorblockN{Sachin Kurup}\\\IEEEauthorblockA{2 December 2026}}
+\maketitle
+
+\begin{abstract}
+The Adaptive Variational Inference Decoder (AVID) re-estimates surface-code noise from a window of syndrome rounds and adapts the weights of a fixed-point belief-propagation decoder. As the independent challenger in the AVID integrated plan, I tested whether that adaptation still helps once syndrome aliases, calibration cost and slow-loop delay are included. I built an independent Stim/PyMatching model with an exact logical-error reference and then ran matched experiments through the team's own executables: the V1 and V2 daemons, the Layer~5 F10 closed loop and the latest build with native Verilator RTL. On correlated-pair hotspots adaptation roughly halves the logical error rate (\nPairJdp{}), and the F10 headline result reproduces (\nFtenOff{}). On single-qubit hotspots with exactly the same syndrome histogram, every adaptive controller is about three times worse than static decoding (\nSingJdp{}), because the 16-bin histogram has rank~9 and the pair rule decides the alias. A pre-registered labeled-calibration test on held-out alias models passes, cutting the held-out loss by \nGthreeSingJdpAbs{}, but the trained policy stays about twice as bad as static. I also found that the stock scheduler never commits when the commit delay exceeds the estimation window, so realistic millisecond delays silently reduce AVID to static, and that replay mode cannot score against truth. All results are simulation-derived at distance~3 unless stated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+quantum error correction, surface code, adaptive decoding, belief propagation, syndrome aliasing, calibration, independent validation
+\end{IEEEkeywords}
+
+\section{Introduction}
+The AVID system separates a deterministic FPGA belief-propagation decoder from a slower loop that estimates the noise and adapts the decoder weights. The integrated project plan~\cite{plan} asks one question: does adaptation still help once logical aliases, calibration cost and slow-loop delay are included? My role was the independent challenge: to build adversarial fixtures, run them through the actual decoder, test the calibration hypothesis on held-out data, sweep delay and burst length, extend to readout noise and $d=5$ where possible, and audit statistics, leakage and replay.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item An independent $d=3$ model with an exact joint distribution, checked against $2^{21}$ enumeration, and a Python port of the AVID projection that matches the repository C\texttt{++} on 3{,}000 of 3{,}000 vectors (Sec.~\ref{sec:model}).
+\item The alias trap, shown with a family of noise models with identical histograms and with exactly matched daemon scenarios (Sec.~\ref{sec:trap}, \ref{sec:exec}).
+\item Reproduction through every AVID build, a nine-mode policy ablation, and an independent rerun of the F10 result (Sec.~\ref{sec:exec}--\ref{sec:f10}).
+\item A labeled-calibration budget, first on my own data and then as a pre-registered held-out test inside the daemon (Sec.~\ref{sec:cal}).
+\item Delay and burst limits, including a scheduler defect that drops every commit when the delay exceeds the window (Sec.~\ref{sec:delay}).
+\item Circuit-level, readout and $d=5$ extensions, native RTL equivalence and a leakage audit (Sec.~\ref{sec:ext}--\ref{sec:audit}).
+\end{itemize}
+All numbers are from simulation and RTL co-simulation, not measured silicon. Fig.~\ref{fig:flow} shows how the work fits together.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, box/.style={draw, rounded corners=2pt, align=center, minimum width=2.45cm, minimum height=0.75cm, fill=blue!4}, ar/.style={-{Stealth[length=4pt]}, thick}]
+\node[box] (a) {1. Independent model\\exact $P(s,\ell)$, Stim};
+\node[box, right=0.35cm of a] (b) {2. Alias trap\\matched histograms};
+\node[box, below=0.45cm of a] (c) {3. AVID executables\\V1, V2, F10, 3e75ef7};
+\node[box, right=0.35cm of c] (d) {4. Policy ablation\\nine modes};
+\node[box, below=0.45cm of c] (e) {5. Labeled calibration\\held-out, pre-registered};
+\node[box, right=0.35cm of e] (f) {6. Delay and bursts\\scheduler defect};
+\node[box, below=0.45cm of e] (g) {7. RTL equivalence\\native Verilator};
+\node[box, right=0.35cm of g] (h) {8. Audits\\leakage, replay};
+\draw[ar] (a) -- (b); \draw[ar] (b) -- (c); \draw[ar] (c) -- (d); \draw[ar] (d) -- (e); \draw[ar] (e) -- (f); \draw[ar] (f) -- (g); \draw[ar] (g) -- (h);
+\end{tikzpicture}
+\caption{Flow of the work. Effects are first shown in independent code, then confirmed through the team's executables.}
+\label{fig:flow}
+\end{figure}
+
+\section{Problem Setting and Notation}
+\subsection{Code and noise model}
+I study the distance-3 rotated surface code~\cite{fowler} with 9 data qubits and 4 X-checks detecting Z errors, so a syndrome $s$ takes 16 values. There are 21 independent fault mechanisms: 9 single-qubit faults $Z_i$ and 12 nearest-neighbour pair faults $Z_iZ_j$. Mechanism $k$ fires with probability $\theta_k$; the background is $\theta=0.012$ for singles and $0.004$ for pairs, as in the repository daemon. The logical bit $\ell$ is the parity of the residual on the support $\{0,3,6\}$.
+
+\subsection{Aliases}
+A syndrome is ambiguous when mechanisms of opposite logical class produce it. A pair $(u,v)$ and a single $w$ with $\{u,v,w\}$ a logical row share a syndrome, and the static decoder always picks the single. Table~\ref{tab:alias} lists the three aliases used here; the full catalogue agrees with Dhaya's coset oracle~\cite{dhaya}.
+
+\begin{table}[t]
+\centering
+\caption{Aliases used in this work. Within a row the syndrome cannot tell the cause apart, but the correct logical decision is opposite.}
+\label{tab:alias}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Syndrome & Pair cause & Single cause & Used as \\
+\midrule
+0x4 & $Z_4Z_5$ & $Z_3$ & development \\
+0x1 & $Z_1Z_2$ & $Z_0$ & held-out \\
+0x8 & $Z_6Z_7$ & $Z_8$ & held-out \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scenarios}
+Table~\ref{tab:scen} lists the scenarios. The two single-hot scenarios are constructed so that the 16-bin syndrome distribution equals that of the corresponding pair scenario exactly (maximum difference $2.2\times10^{-16}$): for an aliased orbit only the product $\prod_k(1-2\theta_k)$ matters, so the single rate $a$ solves $(1-2a)(1-2\theta_{\text{pair,bg}})=(1-2\theta_{\text{single,bg}})(1-2\theta_{\text{pair}})$.
+
+\begin{table}[t]
+\centering
+\caption{Scenarios run in the latest daemon (3e75ef7).}
+\label{tab:scen}
+\scriptsize
+\begin{tabular}{@{}L{2.6cm}L{2.9cm}L{2.0cm}@{}}
+\toprule
+Scenario & Hot mechanisms & Role \\
+\midrule
+correlated\_noise & $Z_4$ 0.055, $Z_4Z_5$ 0.075 & team's hot pair \\
+alias\_single\_hot\_matched & $Z_4$ 0.055, $Z_3$ 0.0819 & same histogram, single \\
+heldout\_multi\_pair\_12\_67 & $Z_1Z_2$ 0.078, $Z_6Z_7$ 0.082 & team's held-out pair \\
+heldout\_alias\_single\_08 & $Z_0$ 0.0848, $Z_8$ 0.0887 & same histogram, held-out \\
+readout / 3-qubit streak & readout flips / streak & out of model \\
+burst\_len & hot pair inside a burst & delay sweep \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+\subsection{Independent model}\label{sec:model}
+The exact joint distribution is computed by sequential parity convolution over the 21 mechanisms,
+\begin{equation}
+P_k(s,\ell)=(1-\theta_k)P_{k-1}(s,\ell)+\theta_kP_{k-1}(s\oplus\sigma_k,\ell\oplus\lambda_k),
+\end{equation}
+starting from $P_0(0,0)=1$, where $\sigma_k$ and $\lambda_k$ are the syndrome and logical flip of mechanism $k$. It is checked against brute force over all $2^{21}$ fault subsets, and a Stim circuit~\cite{stim} gives an independent sampler. The best syndrome-only error rate is
+\begin{equation}
+\mathrm{LER}_{\text{Bayes}}=\sum_s\min_\ell P(s,\ell).
+\end{equation}
+Decoders compared: static minimum-weight prior, MAP estimate with the AVID pair projection, MAP with an exact pair-aware decision, PyMatching~\cite{pymatching} with true marginals, and the Bayes-optimal decision.
+
+\subsection{AVID executables}
+Table~\ref{tab:exec} lists the four builds. In the latest build I added analysis-only options, all off by default; with them off the patched daemon reproduces 950 earlier runs exactly.
+
+\begin{table}[t]
+\centering
+\caption{AVID builds used.}
+\label{tab:exec}
+\footnotesize
+\begin{tabular}{@{}L{2.3cm}L{2.9cm}L{2.3cm}@{}}
+\toprule
+Build & What was run & Bridge / RTL \\
+\midrule
+V1, 54da68d & daemon, pytest suite, BP reference & C\texttt{++} RTL mirror \\
+V2, layer3 b49d0ea & daemon + alias scenario & Verilator 5.020 \\
+V2, layer5 & F10 closed loop, 82-D policy & Verilator 5.020 \\
+Latest, 3e75ef7 & daemon + analysis options & C\texttt{++} fallback; Verilator 5.054 check \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Labeled calibration rule}
+Before evaluation, $N$ labeled shots are drawn on a separate random stream with their own seed range (4000+), disjoint from every evaluation seed. For each shot the label records whether the static single-qubit correction leaves a logical error. For each syndrome $g$ where the pair rule can act, with $k_g$ failures in $n_g$ shots, the pair rule is vetoed if the Wilson 95\% upper bound of $k_g/n_g$ is below $0.5$, meaning the labels say the single fault is the cause. Nothing else is tuned. Budgets $N\in\{0,64,128,256,512,1024\}$ were tested. This is my rule, not Dhaya's estimator~\cite{dhaya}.
+
+\subsection{Delay, circuit-level and $d=5$ studies}
+A timeline model of windowed estimation with commit delay $D$ (500 trials per cell) is compared with the daemon at zero delay, then the daemon is swept over burst length (60 to 50{,}000 rounds), delay (0 to 5{,}000 rounds) and window (256, 1024). Circuit level uses four noisy measurement rounds in Stim with 100{,}000 shots. The $d=5$ study uses exact code-capacity distributions. Time assumes 1~round $=1~\mu$s, which the team has not yet agreed.
+
+\subsection{Statistics and pre-registration}
+Every controller is compared on the same seeds and syndrome stream; static failure counts are identical across all nine modes for every scenario and seed. The effect size is the relative change in mean LER, paired by seed, with a 95\% percentile bootstrap interval (5000 resamples) and Holm correction for the four gate~G3 comparisons. For the closure runs, endpoints, seeds and pass rules were committed before any run. Runs: \nRunsRone{} (nine modes), \nRunsRtwo{} (calibration), \nRunsRthree{}+\nRunsRthreeF{} (bursts), \nRunsNative{} (native RTL); \nRunsFailed{} failed.
+
+\section{Results}
+\subsection{Independent cross-check and the alias trap}\label{sec:trap}
+In the independent model the AVID projection halves the logical error rate on a hot pair ($-53.6\%$ at window 4096; $-49.4\%$, 95\% CI $[-53.4,-44.2]$, at window 256). The 16-bin histogram has Jacobian rank~9 of 21, so the estimator splits the excess at 0x4 according to its prior, not the data. Moving the excess from the pair to $Z_3$ with the histogram fixed turns the gain into a loss of $+216\%$, 3.2 times the optimum (Fig.~\ref{fig:trap}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_trap_curve.png}
+\caption{Alias family with an identical 16-bin histogram at every $x$ (independent model, $W=4096$). The best decision flips at $x\approx0.45$; the projection never does.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{The same effect through the AVID executables}\label{sec:exec}
+The effect carries over to every build. V1 daemon (10 seeds): hot pair 8.88\% to 4.43\% (joint\_dp\_proj) and 4.38\% (trained RL), hot single 3.28\% to 9.38\% and 9.60\%. V2 daemon with Verilator bridge: hot pair 8.87\% to 4.58\%, hot single 3.28\% to 9.27\%. On the latest build all nine controller modes were run with exactly matched single-hot scenarios (Fig.~\ref{fig:r1}, Table~\ref{tab:r1}): every adaptive mode is worse than static on all 50 seeds of both single-hot scenarios.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig1_r1.png}
+\caption{LER change against static on the latest build, 50 seeds per scenario. Paired 95\% intervals are in Table~\ref{tab:r1}.}
+\label{fig:r1}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Latest build (3e75ef7), 50 seeds per scenario: static and Bayes-optimal LER (\%) and change against static with paired 95\% CI. $^\dagger$Exactly the same histogram as the row above. b4\_oracle copies the true parameters but still applies the pair rule; it is not the Bayes-optimal decision.}
+\label{tab:r1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Scenario & Static & Bayes & joint\_dp\_proj & avid\_r2d2 & b4\_oracle & marginal\_lbfgs \\
+\midrule
+\tabRone
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Policy ablation}
+The trained policy does not separate from the estimator-only modes. In V1 the RL controller gave 4.38\% against 4.43\% on the hot pair and 9.60\% against 9.38\% on the hot single, and in 346 decisions it never chose an action that switches the pair rule off. In the latest build avid\_r2d2 gives \nPairRtwoRel{} against \nPairJdpRel{} for joint\_dp\_proj on the hot pair and stays within about one point everywhere; b2\_pid and b3\_covariance behave the same.
+
+\subsection{Reproduction of the F10 result}\label{sec:f10}
+Running Tirtha's F10 closed loop (full L1 to RTL path, V2 82-D policy) independently reproduces the reported gain on the official seeds and shows a smaller gain on fresh seeds (Table~\ref{tab:f10}). This is a favourable-regime reproduction, not a held-out replay.
+
+\begin{table}[t]
+\centering
+\caption{F10 closed loop, 24 paired trajectories per seed set (official seeds 2030--2053, fresh seeds 2060--2083). Mean LER (\%) and AVID change against static.}
+\label{tab:f10}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Seeds & Static & Memoryless & AVID V2 & Oracle & AVID vs static \\
+\midrule
+\tabFten
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Labeled calibration and gate G3}\label{sec:cal}
+On my own data, labeling the first 256 of 4096 rounds cut the worst-case excess over the optimum from 7.09 to 0.79 points (0.22 with 1024 labels), and at circuit level 1024 labeled experiments brought the single case from 29.1\% to 12.8--13.4\%. The held-out test inside the daemon passes the pre-registered rule (Table~\ref{tab:g3}). Calibration does not reach static, however: on the held-out singles joint\_dp\_proj stays \nLabJdpVsStatic{} above static with 256 labels (\nLabJdpVsStaticK{} with 1024) and avid\_r2d2 stays \nLabRtwoVsStatic{} above, because the veto removes only the pair rule (Fig.~\ref{fig:r2}, Table~\ref{tab:budget}). Unlabeled calibration from the 3e75ef7 build helps pairs (\nUnlabPair{}) and slightly worsens singles (\nUnlabSing{}). Cost: 256 labeled rounds, 0.256~ms at the assumed timebase.
+
+\begin{table}[t]
+\centering
+\caption{Gate G3 primary comparisons: 256 labels against labels off, held-out scenarios, 50 seeds.}
+\label{tab:g3}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{2.6cm}cccc@{}}
+\toprule
+Comparison & Change [95\% CI] & Holm $p$ & Rule & Met \\
+\midrule
+\tabGthree
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig2_r2.png}
+\caption{LER against labeled calibration shots on the development and held-out single-hot scenarios.}
+\label{fig:r2}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Label budget on held-out scenarios: mean LER (\%) and share of seeds (\%) where the hot syndrome is vetoed.}
+\label{tab:budget}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Singles Z0,Z8} & \multicolumn{2}{c}{Pairs (1,2),(6,7)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Labels $N$ & jdp & r2d2 & jdp & r2d2 & Veto \\
+\midrule
+\tabBudget
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Commit delay and burst duration}\label{sec:delay}
+In the timeline model (Fig.~\ref{fig:track}), with a 1.5~ms delay and window 256 a burst must last about 5{,}000 rounds to recover half of the static-to-optimal gap, and nothing helps a 60~$\mu$s burst. At zero delay the daemon agrees with the model within 0.2 points in three of four cells.
+
+In the daemon, the stock causal scheduler keeps one pending commit, and each new schedule moves its due round forward. With a delay longer than the window, no adaptive commit ever lands: in all 400 runs with delays of 1500 or 5000 rounds the weight bank was committed once, at boot, and AVID equalled static exactly. With a FIFO option added for testing (post-hoc), each update lands at its own window end plus the delay (Fig.~\ref{fig:delay}, Table~\ref{tab:delay}): with a 1.5~ms delay a 5~ms burst gains \nDelayFiveMs{} and a 20~ms burst \nDelayTwentyMs{}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_tracking.png}
+\caption{Timeline model: share of the static-to-optimal gap recovered against burst duration for commit delays of 0, 1.5 and 6~ms.}
+\label{fig:track}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_r3f.png}
+\caption{Daemon with FIFO scheduler: burst-window LER change against static, joint\_dp\_proj, window 256, 10 seeds.}
+\label{fig:delay}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Burst-window LER change against static (FIFO scheduler, joint\_dp\_proj, window 256). Burst in ms at 1 round $=1~\mu$s.}
+\label{tab:delay}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Burst & Delay 256 rounds & Delay 1.5 ms & Delay 5 ms \\
+\midrule
+\tabDelay
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Circuit-level noise, readout and $d=5$}\label{sec:ext}
+Under four-round circuit noise the trap survives (single case 11.75\% to 28.9--29.1\%) and a measurement-unaware estimator is worse than static (15.28\% against 10.18\%). In the daemon, readout flips and a 3-qubit streak still favour adaptation (\nReadJdp{} and \nStreakJdp{}). Z-check syndromes add no rank under independent X/Z noise. At $d=5$ code capacity the exact alias disappears, but the pair assumption still costs 1.0--9.6\% LER for a hot single (median 6.3\%) and the estimator needs about four times more data.
+
+\subsection{RTL equivalence}
+Verilator~\cite{verilator} 5.054 built the seven repository RTL files natively. The testbench gives K$=1..5$ core cycles 7/12/17/22/27 (K$=3$: 17 core, 22 AXI) with no reference mismatches, and the bridge transaction test passes. \nNativeSame{} of \nRunsNative{} daemon runs on the native bridge give identical failure counts to the C\texttt{++} fallback. Cycle counts are simulation, not silicon timing.
+
+\subsection{Audits}\label{sec:audit}
+One shared fixture was traced end to end (trajectory test\_traj\_00\_s30000, round 208: syndrome 0x4 from a $Z_3$ error, corrected on qubit 3 in 17 cycles). In V1, replay reads truth from packet bits that hold the sequence number (3{,}968 against 371 failures on identical syndromes); in later builds replay truth is the static decoder's own output, so replay LERs are not logical error rates. 204 repository tests pass and the reported $-31.2\%$ to $-45.9\%$ gains reproduce from the summary data. A code-level leakage audit of the latest daemon found truth used only to generate syndromes, to score, for metrics, in the named oracle mode and in the calibration simulations; the R2D2 policy receives only syndrome-derived inputs.
+
+\section{Discussion}
+The positive result is real and reproducible: on correlated-pair hotspots adaptation halves the logical error rate in my model and in every AVID build. The negative result is as robust: the gain comes from the assumption that excess mass at an aliased syndrome belongs to a pair, which the histogram cannot test. When a single-qubit fault is the cause, every adaptive mode, including the trained policy, is about three times worse than static. Labeled calibration supplies the missing information and passes the held-out test, but removes only the pair rule. Adaptation also needs time: with millisecond delays only bursts lasting several milliseconds benefit, and the stock scheduler does not adapt at all once the delay exceeds the window. The evidence supports a conditional claim: adaptation helps under sustained correlated-pair noise with bursts long compared with the commit delay, harms under single-qubit hotspots unless labeled calibration is used, and the trained policy has not been shown to add value over the estimator.
+
+\section{Limitations}
+Table~\ref{tab:ledger} lists the limitations and what they mean for the claims.
+
+\begin{table}[t]
+\centering
+\caption{Limitation ledger.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabular}{@{}lL{3.6cm}L{3.2cm}@{}}
+\toprule
+ID & Limitation & Meaning for the claims \\
+\midrule
+L1 & Daemon and RTL are $d=3$ only & no decoder claim beyond $d=3$ \\
+L2 & $d=5$ and circuit-level results use my own model & not shown in the executable \\
+L3 & Labels are simulated; the label rule is mine, not Dhaya's & shows what labels can do, not that hardware supplies them \\
+L4 & Time assumes 1 round $=1~\mu$s & delay results scale with the agreed timebase \\
+L5 & FIFO scheduler and its burst runs are post-hoc & stock scheduler result stands as found \\
+L6 & b4\_oracle is a parameter oracle & compare with the Bayes value, not b4 \\
+L7 & Static LER on held-out singles, seeds 3000--3049, is 4.1 SE below exact & paired comparisons unaffected; other seed ranges agree \\
+L8 & Leakage audit is a code reading & no dynamic taint test \\
+L9 & Prevalence of single-qubit hotspots is unknown & the trap is a failure mode, not a rate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Status Against the Project Plan}
+\begin{table}[t]
+\centering
+\caption{Plan items assigned to the independent challenge.}
+\label{tab:plan}
+\footnotesize
+\begin{tabular}{@{}L{2.5cm}L{1.6cm}L{3.3cm}@{}}
+\toprule
+Plan item & Status & Evidence \\
+\midrule
+C0 static baseline & done & matched static, exact Bayes reference \\
+C1 hot pair & done & Stim, V1, V2, latest, F10 \\
+C2 hot single & done & matched histograms, held-out \\
+C3 drift and duration & done & model, daemon sweeps, scheduler defect \\
+C4 label budget & done & 0--1024 labels, held-out \\
+C5 readout and $d=5$ & partial & no $d=5$ circuit level \\
+C6 RTL safety & partial & native Verilator; commit invariants not traced \\
+C7 policy ablation & done & nine modes, V1 and latest \\
+G1 leakage & done & code-level audit \\
+G3 held-out calibration & pass & pre-registered, with limits \\
+G4 causal timing & partial & timebase not agreed \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:plan} maps each plan item to the evidence.
+
+\section{Conclusion}
+Every item assigned to the independent challenge now has evidence: positive and negative controls through the actual decoder, a held-out calibration test, delay and burst limits, native RTL equivalence and a leakage audit. The evidence supports a conditional, falsifiable claim rather than a general improvement, and identifies two implementation defects, scheduler commits and replay scoring, that limit what the current executable can show.
+
+\appendices
+\section{Claim-to-Evidence Record}
+\begin{table*}[!t]
+\centering
+\caption{Claim-to-evidence record. Status: run by me, model result, read from code, or post-hoc.}
+\label{tab:claims}
+\scriptsize
+\begin{tabular}{@{}lL{5.4cm}L{7.4cm}L{2.6cm}@{}}
+\toprule
+ID & Claim & Key number & Status \\
+\midrule
+\tabClaims
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproduction}
+{\raggedright
+Branch sachin-roadmap-closure (pull request 15) holds the analysis-only daemon options, the pre-registration, raw data, job lists and scripts. Build the daemon and bridge with cmake (native RTL bridge via \texttt{emulator/verilator/build.sh} with \texttt{AVID\_REQUIRE\_NATIVE\_VERILATOR=1}), run \texttt{scripts/run\_matrix.py} on each job list, then \texttt{scripts/analyze\_roadmap.py}; this report is built by \texttt{ieee/gen\_numbers.py} and Tectonic.\par}
+
+\begin{thebibliography}{9}
+\bibitem{fowler} A.~G.~Fowler, M.~Mariantoni, J.~M.~Martinis and A.~N.~Cleland, ``Surface codes: Towards practical large-scale quantum computation,'' \emph{Phys. Rev. A}, vol.~86, 032324, 2012.
+\bibitem{stim} C.~Gidney, ``Stim: a fast stabilizer circuit simulator,'' \emph{Quantum}, vol.~5, p.~497, 2021.
+\bibitem{pymatching} O.~Higgott and C.~Gidney, ``Sparse Blossom: correcting a million errors per core second with minimum-weight matching,'' \emph{Quantum}, vol.~9, p.~1600, 2025.
+\bibitem{verilator} Verilator documentation, \url{https://verilator.org/guide/latest/overview.html}.
+\bibitem{dhaya} Dhaya, ``Logical coset oracle and calibration for the AVID decoder,'' project report, 29 Nov. 2026.
+\bibitem{plan} ``AVID integrated implementation and manuscript roadmap,'' project plan, 20--30 Nov. 2026.
+\end{thebibliography}
+
+\end{document}

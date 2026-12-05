@@ -166,10 +166,6 @@ st += [PageBreak(), Paragraph("Limitations and caveats", H2)] + bullets([
     "Random-number check: for the held-out singles on seeds 3000-3049 the static LER is 4.1 standard errors below its exact value; other seed ranges and a 400,000-round run agree, and the histogram passes a chi-square test. Paired comparisons are unaffected.",
     "R3F and the FIFO scheduler are post-hoc. b4_oracle is a parameter oracle, not a decision oracle.",
     "Upstream commit 8985ddd (1 Dec) deleted the merged verification/sachin/ package from AVID_EPJ_Patches."])
-st += [Paragraph("Open items for the team", H2)] + bullets([
-    "Tirtha: the scheduler drops commits whenever delay > window (realistic delays never adapt); replay needs a truth sidecar; decide whether the verification package should be restored upstream.",
-    "Dhaya: compare her labeled-calibration estimator against this veto rule on the same seeds; the remaining gap to static after calibration (R2D2 +107%) needs an explanation.",
-    "Team: agree the timebase; decide whether the paper's adaptive claim is restricted to pair-hot regimes with bursts of several ms, as these results suggest."])
 st += [Paragraph("Claim-to-evidence (new rows)", H2)]
 rows = [["id", "claim", "evidence", "label"],
         ["S18", "Matched hot single: adaptive modes ~3x worse than static", "data/r1.jsonl.gz", "run here"],

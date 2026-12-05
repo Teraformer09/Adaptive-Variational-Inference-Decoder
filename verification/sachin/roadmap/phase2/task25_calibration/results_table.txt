@@ -1,0 +1,28 @@
+
+=== test seeds 2026-2035, 4096 rounds ===
+scenario                           n   static  jdp off   jdp on r2d2 off  r2d2 on  on-vs-off (jdp)  on-vs-off (r2d2)  [95% paired bootstrap CI]
+alias_single_hot                  10     3.28     9.27     9.86     9.59     9.71    +6.3% [+5.3,+7.7]    +1.3% [-1.1,+3.7]
+   jdp off   vs static:  +182.4% [+164.7,+202.4]   seeds better than static: 0/10
+   jdp on    vs static:  +200.4% [+183.3,+219.5]   seeds better than static: 0/10
+   r2d2 off  vs static:  +192.2% [+175.6,+210.6]   seeds better than static: 0/10
+   r2d2 on   vs static:  +196.0% [+179.1,+215.1]   seeds better than static: 0/10
+correlated_noise                  10     8.87     4.58     4.15     4.38     4.19    -9.3% [-12.2,-6.5]    -4.5% [-7.7,-1.3]
+   jdp off   vs static:   -48.4% [-49.7,-47.1]   seeds better than static: 10/10
+   jdp on    vs static:   -53.2% [-54.8,-51.6]   seeds better than static: 10/10
+   r2d2 off  vs static:   -50.6% [-52.0,-49.4]   seeds better than static: 10/10
+   r2d2 on   vs static:   -52.8% [-54.6,-50.7]   seeds better than static: 10/10
+heldout_multi_pair_12_67          10    15.36     6.53     5.98     6.88     6.56    -8.4% [-10.7,-5.5]    -4.7% [-9.7,-0.7]
+   jdp off   vs static:   -57.5% [-59.9,-54.9]   seeds better than static: 10/10
+   jdp on    vs static:   -61.1% [-63.8,-58.0]   seeds better than static: 10/10
+   r2d2 off  vs static:   -55.2% [-59.2,-50.9]   seeds better than static: 10/10
+   r2d2 on   vs static:   -57.3% [-61.3,-53.0]   seeds better than static: 10/10
+calibration records: status Counter({'success': 60}) shots {256} mean elapsed_us 105
+
+=== held-out seeds 3000-3099, 4096 rounds ===
+scenario                           n   static  jdp off   jdp on r2d2 off  r2d2 on  on-vs-off (jdp)  on-vs-off (r2d2)  [95% paired bootstrap CI]
+heldout_multi_pair_12_67         100    15.36     7.13     6.59     7.10     6.91    -7.6% [-8.7,-6.4]    -2.6% [-4.3,-1.0]
+   jdp off   vs static:   -53.6% [-54.8,-52.3]   seeds better than static: 100/100
+   jdp on    vs static:   -57.1% [-58.3,-55.8]   seeds better than static: 100/100
+   r2d2 off  vs static:   -53.8% [-55.2,-52.3]   seeds better than static: 100/100
+   r2d2 on   vs static:   -55.0% [-56.5,-53.5]   seeds better than static: 100/100
+calibration records: status Counter({'success': 200}) shots {256} mean elapsed_us 112

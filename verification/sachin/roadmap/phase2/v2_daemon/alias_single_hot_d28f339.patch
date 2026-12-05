@@ -1,0 +1,38 @@
+From d28f3391df3b8e36b8373adb9440ba3188c3d19c Mon Sep 17 00:00:00 2001
+From: Sachin Kurup <ammassachin@gmail.com>
+Date: Wed, 2 Dec 2026 02:00:21 +0000
+Subject: [PATCH] Add alias_single_hot scenario to layer3 daemon for hot-single
+ verification
+
+Adds a daemon scenario (true theta_z(4)=0.055, theta_z(3)=0.075, burst on) used for the independent hot-pair vs hot-single comparison. Scenario only; no decoder logic changed.
+---
+ software/src/inference/avid_daemon.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/software/src/inference/avid_daemon.cpp b/software/src/inference/avid_daemon.cpp
+index 004fd70..cda8137 100644
+--- a/software/src/inference/avid_daemon.cpp
++++ b/software/src/inference/avid_daemon.cpp
+@@ -270,6 +270,11 @@ static void populate_ground_truth_theta(
+         true_theta_z(4) = 0.055;
+         true_theta_z(9 + 3) = 0.075; /* pair (4,5) */
+         in_burst = true;
++    } else if (std::strcmp(scenario, "alias_single_hot") == 0) {
++        /* ADDED (independent validation): syndrome 0x4 excess comes from single-qubit fault Z3 instead of the (4,5) pair. Similar, but NOT histogram-matched to correlated_noise. */
++        true_theta_z(4) = 0.055;
++        true_theta_z(3) = 0.075;
++        in_burst = true;
+     } else if (std::strcmp(scenario, "slowly_drifting_noise") == 0) {
+         const double phase = (double)round_idx / (double)std::max(1, total_rounds);
+         true_theta_z(4) = 0.015 + 0.065 * phase;
+@@ -372,6 +377,7 @@ static bool is_allowed_yaml_scenario(const std::string &sc) {
+         "stationary_noise",
+         "slowly_drifting_noise",
+         "correlated_noise",
++        "alias_single_hot",
+         "correlated_pauli_events",
+         "burst_disturbance",
+         "delayed_weight_commit",
+-- 
+2.43.0
+
