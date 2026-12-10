@@ -9,6 +9,8 @@ Five tests that the full AVID stack (L1 stimulus, L2 policy, L3 software loop, L
 | `t1_matched_alias_trap.py` ... `t5_commit_invariants_rtl.py` | the five tests (`jobs` lists the required runs, `check` gives the verdict) |
 | `stimulus.py` | writes replay packets plus a true-error sidecar for any scenario and seed |
 | `adapter_daemon.py` | reference adapter: runs a jobs list on the repository's `avid_daemon` and writes `results.jsonl` (an example of the interface) |
+| `manifest.py` | freeze tool: `create` records commit, tree and sha256 of tracked pipeline files, binaries and these tests (refuses a dirty tree or the wrong commit); `verify` compares; `reveal` checks the sealed seeds against the published commitment |
+| `matrix.py` | runs T1 to T5 end to end on a frozen commit (verifies manifest and seed commitment first), writes `scorecard.md` and `acceptance_report.md`; `--dry-run` uses the public seeds |
 | `selftest.py` | 18 positive and negative controls on synthetic pipelines (`python selftest.py`) |
 | `BASELINE_current_stack.md` | what the five tests say about today's stack |
 | `BASELINE_with_proposed_patches.md`, `proposed_patches/` | the same tests with two small proposed fixes applied (commit health metric, scheduler commit queue) and the patches themselves |
@@ -29,3 +31,11 @@ Public dry-run seeds 7000 to 7029 are for debugging. Evaluation seeds are a seal
 
 ## Checks that the tests themselves are sound
 `python exact_model.py` reproduces the reference values (static 8.828 / 3.273 / 4.527%, optimal 4.055 / 3.250%, histogram identity 2.2e-16). `python selftest.py` must print `ALL AS EXPECTED`.
+
+## Running the whole matrix on a frozen commit
+```
+python manifest.py create --repo REPO --frozen-commit HASH --out manifest.json --rtl-bridge PATH_TO_NATIVE_BRIDGE
+python matrix.py --repo REPO --frozen-commit HASH --out OUT --seed-file SEALED.json --manifest manifest.json --adapter-extra "--rtl-bridge PATH_TO_NATIVE_BRIDGE"
+python matrix.py --repo REPO --frozen-commit HASH --out OUT --dry-run          # debugging on public seeds 7000 to 7029
+```
+Dry run on this repository (commit fdb6555, public seeds, C++ mirror plus native Verilator bridge): T1 PASS, T2 FAIL, T3 PASS, T4 FAIL, T5 PASS. T2 fails because the stock scheduler loses commits (`--expect fixed`), T4 fails because replay is scored against the static decoder's output. Both are the defects the tests target; the patched stack is in `BASELINE_with_proposed_patches.md`.
