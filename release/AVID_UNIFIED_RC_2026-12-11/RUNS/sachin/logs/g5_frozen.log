@@ -1,0 +1,116 @@
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- The C compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- System Eigen3 not found — using built-in zero-allocation Eigen/Dense header
+-- Configuring done (1.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/frozen/software/build_native
+[  4%] Building C object CMakeFiles/avid_daemon.dir/src/driver/weight_reg_driver.c.o
+[  4%] Building C object CMakeFiles/avid_daemon.dir/src/driver/weight_bank_driver.c.o
+[  8%] Building C object CMakeFiles/avid_hal_guest_daemon.dir/src/driver/weight_reg_driver.c.o
+[  8%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/weight_reg_driver.c.o
+[ 10%] Building C object CMakeFiles/avid_daemon.dir/src/driver/dma_manager.c.o
+[ 12%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/weight_bank_driver.c.o
+[ 14%] Building C object CMakeFiles/avid_hal_guest_daemon.dir/src/driver/weight_bank_driver.c.o
+[ 16%] Building CXX object CMakeFiles/avid_daemon.dir/src/hal/physical_backend.cpp.o
+[ 18%] Building CXX object CMakeFiles/avid_daemon.dir/src/hal/simulation_backend.cpp.o
+[ 20%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/hal/physical_backend.cpp.o
+[ 22%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/dma_manager.c.o
+[ 24%] Building CXX object CMakeFiles/avid_daemon.dir/src/ingress/packet_validator.cpp.o
+[ 26%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/hal/physical_backend.cpp.o
+[ 28%] Building CXX object CMakeFiles/avid_daemon.dir/src/ingress/dma_ingress_tap.cpp.o
+[ 30%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/hal/simulation_backend.cpp.o
+[ 32%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/noise_model.cpp.o
+[ 34%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/hal/simulation_backend.cpp.o
+[ 36%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/lbfgs_optimizer.cpp.o
+[ 38%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/ingress/packet_validator.cpp.o
+[ 42%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/guest/avid_hal_guest_daemon.cpp.o
+[ 44%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/joint_dp_estimator.cpp.o
+[ 46%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/lbfgs_solver.cpp.o
+[ 48%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/ingress/dma_ingress_tap.cpp.o
+[ 51%] Linking CXX executable avid_hal_guest_daemon
+[ 53%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/llr_quantizer.cpp.o
+[ 55%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/inference/noise_model.cpp.o
+[ 55%] Built target avid_hal_guest_daemon
+[ 57%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/inference/lbfgs_optimizer.cpp.o
+[ 59%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/causal_scheduler.cpp.o
+[ 61%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/stage_profiler.cpp.o
+[ 63%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/fallback_fsm.cpp.o
+[ 67%] Building CXX object CMakeFiles/avid_daemon.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 67%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/joint_dp_estimator.cpp.o
+[ 69%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/lbfgs_solver.cpp.o
+[ 71%] Building CXX object CMakeFiles/avid_daemon.dir/w/frozen/deployment/cpp/model_loader.cpp.o
+[ 73%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/llr_quantizer.cpp.o
+[ 75%] Building CXX object CMakeFiles/avid_daemon.dir/w/frozen/deployment/cpp/r2d2_runtime.cpp.o
+[ 77%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/causal_scheduler.cpp.o
+[ 79%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/stage_profiler.cpp.o
+[ 81%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/fallback_fsm.cpp.o
+[ 83%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 85%] Building CXX object CMakeFiles/avid_daemon.dir/w/frozen/deployment/cpp/observation_adapter.cpp.o
+[ 87%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/avid_daemon.cpp.o
+[ 89%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/frozen/deployment/cpp/model_loader.cpp.o
+[ 91%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/frozen/deployment/cpp/r2d2_runtime.cpp.o
+[ 93%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/frozen/deployment/cpp/observation_adapter.cpp.o
+[ 95%] Building CXX object CMakeFiles/test_baseline_suite.dir/tests/test_baseline_suite.cpp.o
+[ 97%] Linking CXX executable test_baseline_suite
+[ 97%] Built target test_baseline_suite
+[100%] Linking CXX executable avid_daemon
+[100%] Built target avid_daemon
+-- The CXX compiler identification is GNU 13.3.0
+-- The C compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Configuring done (1.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/frozen/emulator/bridge/build
+[  9%] Building CXX object CMakeFiles/standalone_rtl_tb.dir/w/frozen/emulator/verilator/tb/standalone_rtl_tb.cpp.o
+[ 27%] Building CXX object CMakeFiles/test_bridge_transactions.dir/tests/test_bridge_transactions.cpp.o
+[ 27%] Building CXX object CMakeFiles/avid_cosim_bridge.dir/src/cosim_bridge_main.cpp.o
+[ 36%] Building CXX object CMakeFiles/test_bridge_transactions.dir/w/frozen/software/src/hal/physical_backend.cpp.o
+[ 45%] Building CXX object CMakeFiles/test_bridge_transactions.dir/w/frozen/software/src/hal/simulation_backend.cpp.o
+[ 54%] Building C object CMakeFiles/test_bridge_transactions.dir/w/frozen/software/src/driver/weight_reg_driver.c.o
+[ 63%] Linking CXX executable standalone_rtl_tb
+[ 72%] Building C object CMakeFiles/test_bridge_transactions.dir/w/frozen/software/src/driver/weight_bank_driver.c.o
+[ 81%] Building CXX object CMakeFiles/test_bridge_transactions.dir/w/frozen/software/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 81%] Built target standalone_rtl_tb
+[ 90%] Linking CXX executable avid_cosim_bridge
+[ 90%] Built target avid_cosim_bridge
+[100%] Linking CXX executable test_bridge_transactions
+[100%] Built target test_bridge_transactions
+[Verilator Build] Compiling SystemVerilog RTL (aa_qec_top) with Verilator (--assert enabled)...
+[Verilator Build] Built Native Verilated binaries in /w/frozen/emulator/verilator/models (Verilator 5.020 2024-01-01 rev (Debian 5.020-1))
+manifest /w/out/g5_frozen/manifest.json: commit 282d616f1a33, 1409 tracked files, 2 binaries; manifest sha256 9c2cfce267181cdbe24e3bedacb71294e64169c35dd6add5ca743174f1e9ec23
+# Scorecard
+
+- pipeline commit: `282d616f1a330f72b4e66294ca5551c44e773224`
+- mode: evaluation (sealed block 8200..+99)
+- date: 2026-12-11 06:13
+- expectation for T2: fixed
+
+| test | verdict | seconds |
+|---|---|---|
+| T1 | PASS | 15 |
+| T2 | PASS | 14 |
+| T3 | PASS | 32 |
+| T4 | PASS | 11 |
+| T5 | PASS | 9 |

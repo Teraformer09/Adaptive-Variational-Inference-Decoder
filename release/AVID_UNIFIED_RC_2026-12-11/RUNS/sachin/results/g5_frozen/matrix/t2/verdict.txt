@@ -1,0 +1,16 @@
+T2: commit delay vs window (expect fixed)
+  [PASS        ] W=256 D=0 commits normal: commits 37-41 of 43 epochs (need >= 22)
+  [PASS        ] W=256 D=256 commits normal: commits 36-41 of 43 epochs (need >= 22)
+  [PASS        ] W=256 D=257 commits land (fixed): commits 36-41 (need >= 34 = zero-delay minimum 37 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=256 D=512 commits land (fixed): commits 35-40 (need >= 34 = zero-delay minimum 37 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=256 D=769 commits land (fixed): commits 34-39 (need >= 32 = zero-delay minimum 37 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=256 D=1500 commits land (fixed): commits 32-36 (need >= 30 = zero-delay minimum 37 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=256 D=5000 commits land (fixed): commits 21-23 (need >= 16 = zero-delay minimum 37 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=1024 D=0 commits normal: commits 11-11 of 10 epochs (need >= 5)
+  [PASS        ] W=1024 D=1024 commits normal: commits 10-10 of 10 epochs (need >= 5)
+  [PASS        ] W=1024 D=1025 commits land (fixed): commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=1024 D=1500 commits land (fixed): commits 10-10 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=1024 D=2048 commits land (fixed): commits 9-9 (need >= 8 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=1024 D=3073 commits land (fixed): commits 8-8 (need >= 6 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  [PASS        ] W=1024 D=5000 commits land (fixed): commits 7-7 (need >= 5 = zero-delay minimum 11 - ceil(D/W) in flight - 1), adaptive differs from static: True
+  => PASS

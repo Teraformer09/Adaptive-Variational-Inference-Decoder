@@ -1,0 +1,10 @@
+T3: label veto on held-out aliases (G3)
+  [PASS        ] C1 truth scoring: scoring sources ['sidecar']
+  [PASS        ] C2 calibration seeds disjoint: recorded and different from every evaluation seed
+  [PASS        ] C3 static LER heldout_alias_single_08: measured 4.571% vs exact 4.527% (z = +0.9, limit 4)
+  [PASS        ] C3 static LER heldout_multi_pair_12_67: measured 15.366% vs exact 15.455% (z = -1.1, limit 4)
+  [PASS        ] C4 heldout_alias_single_08 joint_dp_proj: -66.8% [-68.3, -65.3] (98.75% interval), rule upper < 0, n = 50
+  [PASS        ] C4 heldout_alias_single_08 avid_r2d2: -40.0% [-42.5, -37.3] (98.75% interval), rule upper < 0, n = 50
+  [PASS        ] C4 heldout_multi_pair_12_67 joint_dp_proj: -8.0% [-10.9, -5.4] (98.75% interval), rule upper < +2%, n = 50
+  [PASS        ] C4 heldout_multi_pair_12_67 avid_r2d2: -7.2% [-9.5, -5.0] (98.75% interval), rule upper < +2%, n = 50
+  => PASS

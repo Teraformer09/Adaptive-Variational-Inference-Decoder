@@ -1,0 +1,8 @@
+T5: commit invariants, health check, RTL equivalence
+  [PASS        ] I1 hw_epoch monotone, +1 max: 0 of 40 traced runs violate it
+  [PASS        ] I2 checksum chain: 0 unaccounted weight changes (checksum changed with no epoch advance); 1052 changes are explained by a commit landing between epochs, which the trace does not record
+  [PASS        ] I3 landed commits counted: 0 of 40 traced runs: weight_bank_commits differs from the final hw_epoch by more than the commits that can land after the last trace entry
+  [PASS        ] I4 silent failure flagged: no run lost all its commits
+  [PASS        ] I5 RTL equals reference: 0 of 20 paired runs differ
+  [PASS        ] I6 core cycles K=3: values [17.0]
+  => PASS

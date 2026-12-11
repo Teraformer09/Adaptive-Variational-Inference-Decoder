@@ -1,0 +1,2522 @@
+[
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "static",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "joint_dp_proj",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "correlated_noise",
+  "mode": "avid_r2d2",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "static",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "joint_dp_proj",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8200,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8201,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8202,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8203,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8204,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8205,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8206,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8207,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8208,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8209,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8210,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8211,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8212,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8213,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8214,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8215,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8216,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8217,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8218,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8219,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8220,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8221,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8222,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8223,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8224,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8225,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8226,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8227,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8228,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T1",
+  "scenario": "alias_single_hot_matched",
+  "mode": "avid_r2d2",
+  "seed": 8229,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ }
+]

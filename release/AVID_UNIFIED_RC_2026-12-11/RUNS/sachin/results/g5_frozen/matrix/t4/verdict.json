@@ -1,0 +1,26 @@
+{
+ "test": "T4",
+ "overall": "PASS",
+ "checks": [
+  [
+   "C1 replayed the intended file",
+   "PASS",
+   "every record carries the file hash (compare with the jobs list)"
+  ],
+  [
+   "C2 sidecar scoring",
+   "PASS",
+   "static LER 8.739% vs exact 8.828% (z = -1.1, limit 4, n=122880)"
+  ],
+  [
+   "C3 zeros refused",
+   "PASS",
+   "all 60 runs refused to score"
+  ],
+  [
+   "C3 seqno refused",
+   "PASS",
+   "all 60 runs refused to score"
+  ]
+ ]
+}

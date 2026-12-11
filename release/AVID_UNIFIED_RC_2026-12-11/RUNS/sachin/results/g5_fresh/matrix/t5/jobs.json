@@ -1,0 +1,342 @@
+[
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 256,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 256,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 256,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 256,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 256,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 600,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 600,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 600,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 600,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 600,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 1500,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 1500,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 1500,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 1500,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ },
+ {
+  "test": "T5",
+  "scenario": "burst_len",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 11144,
+  "window": 256,
+  "commit_delay": 1500,
+  "labels": 0,
+  "burst_start": 2048,
+  "burst_rounds": 5000,
+  "trace": true,
+  "backends": [
+   "verilator_rtl",
+   "reference"
+  ]
+ }
+]

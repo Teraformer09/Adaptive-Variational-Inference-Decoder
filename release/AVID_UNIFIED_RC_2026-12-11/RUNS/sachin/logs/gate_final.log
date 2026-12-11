@@ -1,0 +1,507 @@
+========================================================================
+ AVID V2 END-TO-END RESEARCH-READINESS & PUBLICATION GATE
+ Repo Root : /w/gate
+ Git Head  : 818db2c89851f87397ea00b8982c1240d94c84bc
+ Clean     : 1
+========================================================================
+[Stage 0/13] Cleaning build caches and regenerated result caches...
+[Stage 1/13] Validating repository structure, architecture, provenance, and requirements...
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 11.257s
+
+OK
+[PASS] C++ DMA Ring Ownership & 64-bit Packet Codec Test
+[PASS] C++ Exact 16-State Joint-DP Gradient vs Finite-Diff (max_err=3.77e-09)
+[PASS] C++ Cycle-Accurate Q7.8 BP Engine (17 cycles = 68 ns @ K=3) & Weight Bank Test
+[PASS] C++ 16-Round Sliding-Subwindow Fast Burst Detector (lag=9 <= 20 rounds)
+[PASS] C++ Trained R2D2 V2 (82-D, 4ac023567ee1...) + V1 Compat Loaded (5 distinct V1 actions)
+[PASS] Causal Scheduler 64-Entry Commit Queue (D > W non-starving & newest-due arbitration)
+[PASS] C++ 32-State Hybrid Calibration Fit & Gradient (max_err=4.90e-10, single Z3=0.0679 vs pair Z4Z5=0.0665)
+[ALL C++ BASELINE TESTS PASSED]
+[avid_daemon] Controller=R2D2-V2 obs_dim=82 ckpt=../../checkpoints/v2/r2d2_v2_trained.bin sha256=4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da
+[avid_daemon] Self-test passed: epochs=2 swap_cnt=3 nll=0.7144 elapsed=70.17 us
+=================================================================
+  AVID Baseline Architecture Gate Validator (A01-A09 / Q01-Q21)
+=================================================================
+[PASS] All 35 required contracts, specs, configs, and RTL files present.
+[PASS] All 6 Python mathematical & architectural verification suites passed.
+=================================================================
+  [ALL GATES PASSED] AVID Baseline Architecture Verified 100%
+=================================================================
+[PASS] Repository structure, single-source documentation, and link hygiene verified.
+[PASS] Provenance verified: run_id=avid_v1_integration_20261110_204636_s2026, simulator=cpp_cycle_exact_reference_fallback, r2d2_bin_sha256=3c1447653d07b159...
+[PASS] Verified 4 requirements in requirements_traceability.yaml.
+[Stage 2/13] Verifying Git, checkpoint, and frozen config fingerprints...
+[Provenance] git_commit=818db2c89851f87397ea00b8982c1240d94c84bc clean=True v2_ckpt=4ac023567ee12819...
+[Stage 3-4/13] Building native C++ executables & running C++ baseline tests...
+-- The CXX compiler identification is GNU 13.3.0
+-- The C compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- System Eigen3 not found — using built-in zero-allocation Eigen/Dense header
+-- Configuring done (1.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/gate/software/build_native
+[  6%] Building C object CMakeFiles/avid_hal_guest_daemon.dir/src/driver/weight_bank_driver.c.o
+[ 10%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 10%] Building C object CMakeFiles/avid_hal_guest_daemon.dir/src/driver/weight_reg_driver.c.o
+[ 12%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/hal/simulation_backend.cpp.o
+[ 12%] Building C object CMakeFiles/avid_daemon.dir/src/driver/weight_reg_driver.c.o
+[ 18%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/hal/physical_backend.cpp.o
+[ 18%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/dma_manager.c.o
+[ 18%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/weight_bank_driver.c.o
+[ 18%] Building C object CMakeFiles/test_baseline_suite.dir/src/driver/weight_reg_driver.c.o
+[ 20%] Building CXX object CMakeFiles/avid_hal_guest_daemon.dir/src/guest/avid_hal_guest_daemon.cpp.o
+[ 22%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/hal/physical_backend.cpp.o
+[ 24%] Building C object CMakeFiles/avid_daemon.dir/src/driver/weight_bank_driver.c.o
+[ 26%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/hal/simulation_backend.cpp.o
+[ 28%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/ingress/packet_validator.cpp.o
+[ 30%] Building C object CMakeFiles/avid_daemon.dir/src/driver/dma_manager.c.o
+[ 32%] Building CXX object CMakeFiles/avid_daemon.dir/src/hal/physical_backend.cpp.o
+[ 34%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/ingress/dma_ingress_tap.cpp.o
+[ 38%] Building CXX object CMakeFiles/avid_daemon.dir/src/ingress/packet_validator.cpp.o
+[ 38%] Building CXX object CMakeFiles/avid_daemon.dir/src/hal/simulation_backend.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/inference/noise_model.cpp.o
+[ 42%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/inference/lbfgs_optimizer.cpp.o
+[ 44%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/joint_dp_estimator.cpp.o
+[ 46%] Building CXX object CMakeFiles/avid_daemon.dir/src/ingress/dma_ingress_tap.cpp.o
+[ 48%] Linking CXX executable avid_hal_guest_daemon
+[ 53%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/noise_model.cpp.o
+[ 53%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/lbfgs_solver.cpp.o
+[ 53%] Built target avid_hal_guest_daemon
+[ 55%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/estimator/llr_quantizer.cpp.o
+[ 57%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/lbfgs_optimizer.cpp.o
+[ 59%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/causal_scheduler.cpp.o
+[ 61%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/joint_dp_estimator.cpp.o
+[ 63%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/stage_profiler.cpp.o
+[ 65%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/control/fallback_fsm.cpp.o
+[ 67%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/lbfgs_solver.cpp.o
+[ 69%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/causal_scheduler.cpp.o
+[ 71%] Building CXX object CMakeFiles/avid_daemon.dir/src/estimator/llr_quantizer.cpp.o
+[ 73%] Building CXX object CMakeFiles/test_baseline_suite.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 75%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/gate/deployment/cpp/model_loader.cpp.o
+[ 77%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/gate/deployment/cpp/r2d2_runtime.cpp.o
+[ 79%] Building CXX object CMakeFiles/test_baseline_suite.dir/w/gate/deployment/cpp/observation_adapter.cpp.o
+[ 81%] Building CXX object CMakeFiles/test_baseline_suite.dir/tests/test_baseline_suite.cpp.o
+[ 83%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/stage_profiler.cpp.o
+[ 85%] Building CXX object CMakeFiles/avid_daemon.dir/src/control/fallback_fsm.cpp.o
+[ 87%] Building CXX object CMakeFiles/avid_daemon.dir/src/custom_engine/cycle_accurate_bp_engine.cpp.o
+[ 89%] Building CXX object CMakeFiles/avid_daemon.dir/w/gate/deployment/cpp/model_loader.cpp.o
+[ 91%] Building CXX object CMakeFiles/avid_daemon.dir/w/gate/deployment/cpp/r2d2_runtime.cpp.o
+[ 93%] Building CXX object CMakeFiles/avid_daemon.dir/w/gate/deployment/cpp/observation_adapter.cpp.o
+[ 95%] Building CXX object CMakeFiles/avid_daemon.dir/src/inference/avid_daemon.cpp.o
+[ 97%] Linking CXX executable test_baseline_suite
+[ 97%] Built target test_baseline_suite
+[100%] Linking CXX executable avid_daemon
+[100%] Built target avid_daemon
+[PASS] C++ DMA Ring Ownership & 64-bit Packet Codec Test
+[PASS] C++ Exact 16-State Joint-DP Gradient vs Finite-Diff (max_err=3.77e-09)
+[PASS] C++ Cycle-Accurate Q7.8 BP Engine (17 cycles = 68 ns @ K=3) & Weight Bank Test
+[PASS] C++ 16-Round Sliding-Subwindow Fast Burst Detector (lag=9 <= 20 rounds)
+[PASS] C++ Trained R2D2 V2 (82-D, 4ac023567ee1...) + V1 Compat Loaded (5 distinct V1 actions)
+[PASS] Causal Scheduler 64-Entry Commit Queue (D > W non-starving & newest-due arbitration)
+[PASS] C++ 32-State Hybrid Calibration Fit & Gradient (max_err=4.90e-10, single Z3=0.0679 vs pair Z4Z5=0.0665)
+[ALL C++ BASELINE TESTS PASSED]
+[Stage 5/13] Building Verilator RTL / bridge & running bridge transaction tests...
+[Verilator Build] Compiling SystemVerilog RTL (aa_qec_top) with Verilator (--assert enabled)...
+[Verilator Build] Built Native Verilated binaries in /w/gate/emulator/verilator/models (Verilator 5.020 2024-01-01 rev (Debian 5.020-1))
+[Verilator M1] Standalone RTL test passed (verilator_c++_rtl): K=1..5 core={7,12,17,22,27} axis={12,17,22,27,32} (K=3 -> 17 core / 22 AXI cycles, ref_mismatches=0)
+[Bridge M3] HAL <-> Bridge <-> RTL positive, chunked-I/O, negative & reconnect tests passed (bp_cycles=17, axis_cycles=22, final_cycle=94)
+[Stage 6a/13] Building QEMU guest & controller daemons (ARM Cortex-A9 + ARM64 enforced)...
+[QEMU Build] Building native x86_64 AVID guest twin...
+[QEMU Build] Cross-compiling AVID daemon for Zynq-7020 ARM Cortex-A9 (arm-linux-gnueabihf)...
+[QEMU Build] Built Zynq-7020 ARM Cortex-A9 ELF: /w/gate/emulator/qemu/images/avid_daemon_cortex_a9
+[QEMU Build] Cross-compiling AVID daemon for Kria K26 ARM64 Cortex-A53 (aarch64-linux-gnu)...
+[QEMU Build] Built Kria K26 ARM64 Cortex-A53 ELF: /w/gate/emulator/qemu/images/avid_daemon_aarch64
+[avid_daemon] self-test PASS (isa=arm_cortex_a9 ptr_bits=32 le=1 final_cycle=68)
+[avid_daemon] self-test PASS (isa=aarch64 ptr_bits=64 le=1 final_cycle=68)
+[Stage 6b/13] Executing full simulation/tests/ + tests/ regression suite (zero skips allowed)...
+........................................................................ [ 16%]
+........................................................................ [ 32%]
+........................................................................ [ 49%]
+................................................
+=== gap by syndrome: uniform (oracle weights) ===
+LER 5.742%   Bayes optimum 5.708%   gap 0.034 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x09   0.000722    0    1   True   0.000531   0.000190   0.000341
+syndromes where the decoder's class differs from MAP: ['0x7', '0x9', '0xd', '0xe']
+syndromes where the correction does not match the syndrome: []
+.
+=== gap by syndrome: Z3 burst (oracle weights) ===
+LER 5.985%   Bayes optimum 5.708%   gap 0.277 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x0e   0.002397    1    0   True   0.001797   0.000600   0.001198
+0x02   0.032554    1    0   True   0.016587   0.015967   0.000620
+0x08   0.017140    1    0   True   0.008874   0.008266   0.000608
+0x09   0.000710    0    1   True   0.000513   0.000197   0.000317
+0x0b   0.000551    1    0   True   0.000291   0.000260   0.000030
+syndromes where the decoder's class differs from MAP: ['0x2', '0x8', '0x9', '0xb', '0xe']
+syndromes where the correction does not match the syndrome: []
+.
+=== gap by syndrome: Z4Z5 burst (oracle weights) ===
+LER 5.862%   Bayes optimum 5.708%   gap 0.154 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x01   0.017729    0    1   True   0.009463   0.008266   0.001198
+0x09   0.000710    0    1   True   0.000513   0.000197   0.000317
+0x0d   0.000569    0    1   True   0.000297   0.000272   0.000024
+syndromes where the decoder's class differs from MAP: ['0x1', '0x9', '0xd']
+syndromes where the correction does not match the syndrome: []
+.......
+
+Burst-strength sweep, LER (%), real RTL osd_mode=1 K=3  ->  /w/gate/tests/unit/artifacts/burst_strength_sweep.png
+
+Z3 burst
+p_burst                 0.01    0.02    0.04    0.06    0.08    0.12    0.16    0.20
+static                  5.74    5.78    5.85    5.92    5.99    6.12    6.26    6.40
+oracle                  5.74    5.78    5.85    5.92    5.99    6.12    6.26    6.40
+16-bin (AVID)           5.74    5.78    5.85    5.92   11.88   15.49   19.03   22.58
+32-bin (proposed)       5.74    5.78    5.85    5.92    5.99    6.12    6.13    6.40
+optimum                 5.71    5.71    5.71    5.71    5.71    5.71    5.71    5.71
+
+Z4Z5 burst
+p_burst                 0.01    0.02    0.04    0.06    0.08    0.12    0.16    0.20
+static                  5.74    6.61    8.35   10.08   11.82   15.30   18.77   22.24
+oracle                  5.74    6.61    5.82    5.83    5.86    5.93    6.00    6.07
+16-bin (AVID)           5.74    6.61    8.35   10.08    5.92    5.93    6.00    6.07
+32-bin (proposed)       5.74    6.61    8.35    5.87    5.86    5.93    6.00    6.07
+optimum                 5.71    5.71    5.71    5.71    5.71    5.71    5.71    5.71
+
+.......
+
+Burst-location sweep, extra LER over optimum (pp), p=0.08  ->  /w/gate/tests/unit/artifacts/burst_location_sweep.png
+burst     syn              static       16-bin (AVID)   32-bin (proposed)   top syndrome (share) of the worst decoder
+Z0        0x1                0.22                6.18                0.22   0x1 (95%)
+Z1        0x3                0.15                0.15                0.15   -
+Z2        0x2                0.28                6.18                0.28   0x2 (96%)
+Z3        0x4                0.28                6.18                0.28   0x4 (96%)
+Z4        0x6                0.03                0.03                0.03   -
+Z5        0x2                0.28                6.18                0.28   0x2 (96%)
+Z6        0x4                0.28                6.18                0.28   0x4 (96%)
+Z7        0xc                0.15                0.15                0.15   -
+Z8        0x8                0.22                6.18                0.22   0x8 (95%)
+Z0Z1      0x2                6.11                0.21                0.21   0x2 (96%)
+Z1Z2      0x1                6.17                0.21                0.21   0x1 (96%)
+Z3Z4      0x2                6.11                0.21                0.21   0x2 (96%)
+Z4Z5      0x4                6.11                0.21                0.15   0x4 (96%)
+Z6Z7      0x8                6.17                0.21                0.21   0x8 (96%)
+Z7Z8      0x4                6.11                0.21                0.15   0x4 (96%)
+Z0Z3      0x5                0.09                0.09                0.09   -
+Z3Z6      0x0                0.03                0.03                0.03   -
+Z1Z4      0x5                0.09                0.09                0.09   -
+Z4Z7      0xa                0.09                0.09                0.09   -
+Z2Z5      0x0                0.03                0.03                0.03   -
+Z5Z8      0xa                0.09                0.09                0.09   -
+
+........ [ 65%]
+.....................................
+=== G3 held-out aliases: 10 bursts, N in [0, 64, 256, 512], 30 repeats, W=4096, lambda=0.5 (frozen) ===
+    Z0  0x1  right  5.93  wrong 11.89  penalty  5.96 | N=0:  5.93 (0% wrong)  N=64:  5.93 (0% wrong)  N=256:  5.93 (0% wrong)  N=512:  5.93 (0% wrong) | HELPS
+    Z2  0x2  right  5.99  wrong 11.88  penalty  5.90 | N=0:  5.99 (0% wrong)  N=64:  5.99 (0% wrong)  N=256:  5.99 (0% wrong)  N=512:  5.99 (0% wrong) | HELPS
+    Z5  0x2  right  5.99  wrong 11.88  penalty  5.90 | N=0:  5.99 (0% wrong)  N=64:  5.99 (0% wrong)  N=256:  5.99 (0% wrong)  N=512:  5.99 (0% wrong) | HELPS
+    Z6  0x4  right  5.99  wrong 11.94  penalty  5.96 | N=0:  5.99 (0% wrong)  N=64:  6.38 (7% wrong)  N=256:  5.99 (0% wrong)  N=512:  5.99 (0% wrong) | HELPS
+    Z8  0x8  right  5.93  wrong 11.89  penalty  5.96 | N=0:  5.93 (0% wrong)  N=64:  6.32 (7% wrong)  N=256:  5.93 (0% wrong)  N=512:  5.93 (0% wrong) | HELPS
+  Z0Z1  0x2  right  5.92  wrong 11.82  penalty  5.90 | N=0: 11.82 (100% wrong)  N=64:  7.50 (27% wrong)  N=256:  6.51 (10% wrong)  N=512:  6.51 (10% wrong) | HELPS
+  Z1Z2  0x1  right  5.92  wrong 11.88  penalty  5.96 | N=0: 11.88 (100% wrong)  N=64:  5.92 (0% wrong)  N=256:  5.92 (0% wrong)  N=512:  5.92 (0% wrong) | HELPS
+  Z3Z4  0x2  right  5.92  wrong 11.82  penalty  5.90 | N=0: 11.82 (100% wrong)  N=64:  7.30 (23% wrong)  N=256:  6.31 (7% wrong)  N=512:  5.92 (0% wrong) | HELPS
+  Z6Z7  0x8  right  5.92  wrong 11.88  penalty  5.96 | N=0: 11.88 (100% wrong)  N=64:  6.12 (3% wrong)  N=256:  5.92 (0% wrong)  N=512:  5.92 (0% wrong) | HELPS
+  Z7Z8  0x4  right  5.92  wrong 11.82  penalty  5.90 | N=0: 11.82 (100% wrong)  N=64:  7.65 (30% wrong)  N=256:  6.27 (7% wrong)  N=512:  5.88 (0% wrong) | HELPS
+
+G3 verdict: PASS   helps on 10 of 10 held-out bursts with an alias penalty (10 held out; rule: >= 80%) [80s]
+.
+Z0Z1: right 5.92%  wrong 11.82%  threshold 8.87%  repeats 30  N [256, 512]
+  N=256: wrong repeats [3, 15, 20]
+  N=512: wrong repeats [4, 10, 27]
+  wrong at EVERY N in [256, 512]: []  -> no persistent repeats
+  N=256 repeat 3: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=6 class1=14 | window 355 vs expected 372.5 (z = -0.95)
+      fitted weights [403, 403, 826, 404, 404, 792, 939, 885, 854]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  N=256 repeat 15: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=7 class1=18 | window 375 vs expected 372.5 (z = +0.14)
+      fitted weights [398, 398, 827, 398, 398, 775, 933, 850, 894]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  N=256 repeat 20: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=9 class1=23 | window 361 vs expected 372.5 (z = -0.63)
+      fitted weights [392, 392, 882, 391, 391, 772, 850, 769, 892]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  N=512 repeat 4: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=14 class1=41 | window 351 vs expected 372.5 (z = -1.17)
+      fitted weights [391, 391, 842, 391, 391, 754, 963, 786, 843]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  N=512 repeat 10: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=18 class1=35 | window 382 vs expected 372.5 (z = +0.52)
+      fitted weights [395, 395, 798, 395, 395, 766, 894, 824, 932]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  N=512 repeat 27: LER 11.82%, class differs from the right decision at syndromes ['0x2']
+      0x2: labeled counts class0=13 class1=34 | window 383 vs expected 372.5 (z = +0.57)
+      fitted weights [390, 390, 831, 389, 389, 768, 944, 799, 865]  right weights [303, 303, 895, 822, 765, 822, 895, 822, 895]
+  window z-score at 0x2 over all 30 repeats: mean -0.13, sd 0.85; persistent-wrong repeats: []
+..........
+=== label budget, Z3 burst (p=0.08), W=4096, 20 repeats, 4s ===
+optimum 5.71%   right weights 5.99%   wrong alias 11.94%   threshold 8.96%
+repo 16-bin fit on same windows: mean 11.92%
+     N  mean LER   +-95%  wrong alias  overhead   cost us
+     0      5.99    0.00          0%      0.0%   pending
+    64      5.99    0.00          0%      1.5%   pending
+   256      5.98    0.01          0%      5.9%   pending
+.
+=== label budget, Z4Z5 burst (p=0.08), W=4096, 20 repeats, 4s ===
+optimum 5.71%   right weights 5.86%   wrong alias 11.82%   threshold 8.84%
+repo 16-bin fit on same windows: mean 5.90%
+     N  mean LER   +-95%  wrong alias  overhead   cost us
+     0     11.82    0.00        100%      0.0%   pending
+    64      7.66    1.22         30%      1.5%   pending
+   256      6.47    0.80         10%      5.9%   pending
+.
+=== label budget vs burst strength: ['Z3', 'Z4Z5'], p in [0.04, 0.06, 0.08, 0.12, 0.16, 0.2], N in [0, 64, 256, 512, 1024], 30 repeats, lambda=0.5 ===
+   Z3 p=0.04 opt  5.71 right  5.85 wrong  8.37 | N=0:  5.85 (0%) N=64:  5.85 (0%) N=256:  5.85 (0%) N=512:  5.85 (0%) N=1024:  5.85 (0%) | repo16  5.85
+   Z3 p=0.06 opt  5.71 right  5.92 wrong 10.17 | N=0:  5.92 (0%) N=64:  5.91 (0%) N=256:  5.92 (0%) N=512:  5.92 (0%) N=1024:  5.92 (0%) | repo16  6.90
+   Z3 p=0.08 opt  5.71 right  5.99 wrong 11.94 | N=0:  5.99 (0%) N=64:  5.99 (0%) N=256:  5.99 (0%) N=512:  5.99 (0%) N=1024:  5.99 (0%) | repo16 11.31
+   Z3 p=0.12 opt  5.71 right  6.12 wrong 15.49 | N=0:  6.12 (0%) N=64:  6.12 (0%) N=256:  6.12 (0%) N=512:  6.12 (0%) N=1024:  6.12 (0%) | repo16 15.49
+   Z3 p=0.16 opt  5.71 right  6.26 wrong 19.03 | N=0:  6.26 (0%) N=64:  6.26 (0%) N=256:  6.27 (0%) N=512:  6.25 (0%) N=1024:  6.16 (0%) | repo16 19.03
+   Z3 p=0.20 opt  5.71 right  6.40 wrong 22.58 | N=0:  6.40 (0%) N=64:  6.41 (0%) N=256:  6.36 (0%) N=512:  6.24 (0%) N=1024:  6.29 (0%) | repo16 22.58
+ Z4Z5 p=0.04 opt  5.71 right  5.82 wrong  8.35 | N=0:  8.35 (100%) N=64:  8.26 (97%) N=256:  8.09 (90%) N=512:  8.26 (97%) N=1024:  8.35 (100%) | repo16  8.35
+ Z4Z5 p=0.06 opt  5.71 right  5.83 wrong 10.08 | N=0: 10.08 (100%) N=64:  7.68 (43%) N=256:  7.97 (50%) N=512:  8.11 (53%) N=1024:  7.12 (30%) | repo16  9.24
+ Z4Z5 p=0.08 opt  5.71 right  5.86 wrong 11.82 | N=0: 11.82 (100%) N=64:  7.05 (20%) N=256:  6.87 (17%) N=512:  6.27 (7%) N=1024:  5.87 (0%) | repo16  6.10
+ Z4Z5 p=0.12 opt  5.71 right  5.93 wrong 15.30 | N=0: 15.30 (100%) N=64:  6.25 (3%) N=256:  5.93 (0%) N=512:  5.93 (0%) N=1024:  5.93 (0%) | repo16  5.93
+ Z4Z5 p=0.16 opt  5.71 right  6.00 wrong 18.77 | N=0: 18.77 (100%) N=64:  6.41 (3%) N=256:  7.27 (10%) N=512:  5.98 (0%) N=1024:  6.00 (0%) | repo16  6.00
+ Z4Z5 p=0.20 opt  5.71 right  6.07 wrong 22.24 | N=0: 22.24 (100%) N=64:  6.61 (3%) N=256:  6.07 (0%) N=512:  6.07 (0%) N=1024:  6.07 (0%) | repo16  6.07
+
+smallest N with wrong-alias fraction <= 10% (per burst and strength):
+     Z3 p=0.04: 0
+     Z3 p=0.06: 0
+     Z3 p=0.08: 0
+     Z3 p=0.12: 0
+     Z3 p=0.16: 0
+     Z3 p=0.20: 0
+   Z4Z5 p=0.04: >1024
+   Z4Z5 p=0.06: >1024
+   Z4Z5 p=0.08: 512
+   Z4Z5 p=0.12: 64
+   Z4Z5 p=0.16: 64
+   Z4Z5 p=0.20: 64
+[116s]  -> /w/gate/tests/unit/artifacts/label_budget_strength.csv
+...................... [ 82%]
+...................
+=== OSD-0 table floor: uniform ===
+Bayes optimum 5.708%   best any selection inside the table 5.742%
+  0x9: only class 1 offered, class 0 is likelier (74%); excess 0.0341 pts
+.
+=== OSD-0 table floor: Z3 burst ===
+Bayes optimum 5.708%   best any selection inside the table 5.859%
+  0x9: only class 1 offered, class 0 is likelier (72%); excess 0.0317 pts
+  0xE: only class 0 offered, class 1 is likelier (75%); excess 0.1198 pts
+.
+=== OSD-0 table floor: Z4Z5 burst ===
+Bayes optimum 5.708%   best any selection inside the table 5.740%
+  0x9: only class 1 offered, class 0 is likelier (72%); excess 0.0317 pts
+..........
+=== label readout noise, Z4Z5 burst, 30 repeats, 88s ===
+optimum 5.71%   right weights 5.86%   wrong alias 11.82%   threshold 8.84%
+    q     N |        naive LER  wrong |        aware LER  wrong
+ 0.00    64 |    7.85 +- 1.02    33% |    7.85 +- 1.02    33%
+ 0.00   256 |    6.67 +- 0.74    13% |    6.67 +- 0.74    13%
+ 0.00   512 |    6.27 +- 0.54     7% |    6.27 +- 0.54     7%
+ 0.00  1024 |    6.07 +- 0.39     3% |    6.07 +- 0.39     3%
+ 0.01    64 |    8.64 +- 1.08    47% |    7.85 +- 1.02    33%
+ 0.01   256 |    7.67 +- 0.99    30% |    6.87 +- 0.80    17%
+ 0.01   512 |    7.08 +- 0.86    20% |    6.27 +- 0.54     7%
+ 0.01  1024 |    6.28 +- 0.54     7% |    6.07 +- 0.39     3%
+ 0.03    64 |   10.04 +- 0.99    70% |    8.06 +- 1.04    37%
+ 0.03   256 |    8.86 +- 1.08    50% |    6.28 +- 0.54     7%
+ 0.03   512 |    8.86 +- 1.08    50% |    6.27 +- 0.54     7%
+ 0.03  1024 |    8.08 +- 1.04    37% |    6.07 +- 0.39     3%
+ 0.05    64 |   10.43 +- 0.91    77% |    8.25 +- 1.06    40%
+ 0.05   256 |   10.45 +- 0.91    77% |    6.87 +- 0.81    17%
+ 0.05   512 |   10.64 +- 0.86    80% |    6.87 +- 0.81    17%
+ 0.05  1024 |   10.64 +- 0.86    80% |    6.27 +- 0.54     7%
+ 0.10    64 |   10.64 +- 0.86    80% |    7.86 +- 1.02    33%
+ 0.10   256 |   11.43 +- 0.54    93% |    7.66 +- 0.99    30%
+ 0.10   512 |   11.82 +- 0.00   100% |    6.86 +- 0.81    17%
+ 0.10  1024 |   11.82 +- 0.00   100% |    6.28 +- 0.54     7%
+ 0.50    64 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50   256 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50   512 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50  1024 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+..................................
+
+Exact LER (%), real RTL, osd_mode=1, K=3
+truth                     static   oracle Z4Z5     oracle Z3    L-BFGS fit    L-BFGS + l Bayes optimum
+S1 (uniform)                5.74          5.74          5.74          5.74          5.74          5.71
+S2 (Z4Z5 burst)            11.82          5.86         11.82          5.92          5.86          5.71
+S3 (Z3 burst)               5.99         11.94          5.99         11.88          5.99          5.71
+
+....... [ 98%]
+
+
+labeled fit vs oracle weights (RTL, exact LER %)
+S1 (uniform)       labeled   5.74   oracle   5.74
+S2 (Z4Z5 burst)    labeled   5.86   oracle   5.86
+S3 (Z3 burst)      labeled   5.99   oracle   5.99
+.
+=== weight search: uniform (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 0s ===
+oracle weights LER 5.742%   best found 5.742%   Bayes optimum 5.708%
+best weights (Q7.8): [895, 822, 895, 822, 765, 822, 895, 822, 895]   oracle weights: [895, 822, 895, 822, 765, 822, 895, 822, 895]
+distinct decision tables reached: 268
+syndromes where the best table still differs from MAP: ['0x7', '0x9', '0xd', '0xe']
+syndromes where NO visited table ever chose the MAP class: ['0x9', '0xe']
+most MAP-like table reached: LER 5.742%
+.
+=== weight search: Z3 burst (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 0s ===
+oracle weights LER 5.985%   best found 5.859%   Bayes optimum 5.708%
+best weights (Q7.8): [1601, 506, 1875, 1607, 223, 1869, 407, 702, 2083]   oracle weights: [895, 822, 895, 549, 765, 822, 895, 822, 895]
+distinct decision tables reached: 271
+syndromes where the best table still differs from MAP: ['0x9', '0xe']
+syndromes where NO visited table ever chose the MAP class: ['0x9', '0xe']
+most MAP-like table reached: LER 5.859%
+.
+=== weight search: Z4Z5 burst (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 0s ===
+oracle weights LER 5.862%   best found 5.740%   Bayes optimum 5.708%
+best weights (Q7.8): [1361, 167, 831, 1912, 638, 161, 860, 818, 527]   oracle weights: [895, 822, 895, 822, 303, 303, 895, 822, 895]
+distinct decision tables reached: 266
+syndromes where the best table still differs from MAP: ['0x9']
+syndromes where NO visited table ever chose the MAP class: ['0x9']
+most MAP-like table reached: LER 5.740%
+.
+=== syndrome 0x09, uniform noise (p=0.01 everywhere) ===
+class 0 total 0.000531   class 1 total 0.000190   (P(s) = 0.000722)
+  pattern (qubits)  class          P  share of class
+         [1, 4, 7]      0   0.000170           32.1%
+         [0, 3, 7]      0   0.000088           16.5%
+         [1, 5, 8]      0   0.000088           16.5%
+            [0, 8]      1   0.000086           45.3%
+         [0, 6, 7]      0   0.000086           16.2%
+         [1, 2, 8]      0   0.000086           16.2%
+most likely single pattern is in class 0; most likely class is 0  -> not degeneracy
+.                                                                    [100%]
+437 passed in 540.98s (0:09:00)
+[Stage 6b PASS] Executed 437 tests with 0 skipped across simulation/tests/ and tests/
+
+=== Z4Z5 burst: calibration cost, W = 4096 rounds = 4096 us ===
+    N   LER %  +-95% wrong alias | lower bound (T = round | ASSUMED (T = round + 1 | pessimistic (T = round
+    0   11.82   0.00        100% |            0 us   0.0% |            0 us   0.0% |            0 us   0.0%
+   64    7.66   1.22         30% |           64 us   1.5% |          128 us   3.0% |          192 us   4.5%
+  256    6.47   0.80         10% |          256 us   5.9% |          512 us  11.1% |          768 us  15.8%
+-> tests/unit/artifacts/label_budget_cost_assumed_Z4Z5.csv
+
+=== Z3 burst: calibration cost, W = 4096 rounds = 4096 us ===
+    N   LER %  +-95% wrong alias | lower bound (T = round | ASSUMED (T = round + 1 | pessimistic (T = round
+    0    5.99   0.00          0% |            0 us   0.0% |            0 us   0.0% |            0 us   0.0%
+   64    5.99   0.00          0% |           64 us   1.5% |          128 us   3.0% |          192 us   4.5%
+  256    5.98   0.01          0% |          256 us   5.9% |          512 us  11.1% |          768 us  15.8%
+-> tests/unit/artifacts/label_budget_cost_assumed_Z3.csv
+
+ASSUMPTION to state: t_extra = 1 us (prep + readout per labeled shot), to be confirmed; t_round = 1 us from Tirtha.
+wrote: ['fig_alias_mirror.png', 'fig_alias_vs_time.png', 'fig_decoder_reachability.png', 'fig_gap_decomposition.png', 'fig_heldout_aliases.png', 'fig_label_budget.png', 'fig_label_noise.png', 'numbers.md']
+wrote fig_heldout_aliases.png
+wrote fig_alias_mirror.png
+wrote fig_gap_decomposition.png
+wrote fig_decoder_reachability.png
+[Stage 7-9/13] Running controlled scientific campaign (EXP-01..EXP-11 + calibration sweep)...
+[campaign] Wrote /w/gate/research_tests/results/json/scientific_campaign_summary.json and 1408 matched trial rows under Git SHA 818db2c89851
+[Stage 10-11a/13] Running independent read-only statistical analyzer & S1-S8 protocol...
+[analyse_campaign] Verified 26 matched comparisons under Git SHA 818db2c89851
+[S1-S8 PROTOCOL] N_conf=48 all_propositions_passed=False under Git SHA 818db2c89851
+[Stage 11b/13] Executing Group A/B/C/E/F/BM3/BM4 publication suites & 300-DPI plots...
+========================================================================
+ AVID MINIMUM PUBLICATION GATE & CHECKLIST SUITE
+ Repo Root   : /w/gate
+ Revision    : 818db2c
+ Verilator   : Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+========================================================================
+[1/3] Executing Groups A, B, C, E, F & Checklist BM3/BM4 in Parallel...
+[Group A] overall_passed=True
+[Group C] overall_passed=True
+make: Entering directory '/w/gate/research_tests/build_rtl/obj_group_e'
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17 -DUSE_VERILATOR=1 -I/w/gate/emulator/verilator/tb   -Os -c -o group_e_rtl_and_dualloop_cpp.o /w/gate/research_tests/suites/group_e_rtl_and_dualloop_cpp.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17 -DUSE_VERILATOR=1 -I/w/gate/emulator/verilator/tb   -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17 -DUSE_VERILATOR=1 -I/w/gate/emulator/verilator/tb   -c -o verilated_vcd_c.o /usr/share/verilator/include/verilated_vcd_c.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17 -DUSE_VERILATOR=1 -I/w/gate/emulator/verilator/tb   -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+/usr/bin/python3 /usr/share/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vaa_qec_top.cpp Vaa_qec_top___024root__DepSet_h86c4840d__0.cpp Vaa_qec_top___024root__DepSet_hc4f43f99__0.cpp Vaa_qec_top__Trace__0.cpp Vaa_qec_top___024root__Slow.cpp Vaa_qec_top___024root__DepSet_h86c4840d__0__Slow.cpp Vaa_qec_top___024root__DepSet_hc4f43f99__0__Slow.cpp Vaa_qec_top___024unit__Slow.cpp Vaa_qec_top___024unit__DepSet_hac192849__0__Slow.cpp Vaa_qec_top__Syms.cpp Vaa_qec_top__Trace__0__Slow.cpp Vaa_qec_top__TraceDecls__0__Slow.cpp > Vaa_qec_top__ALL.cpp
+echo "" > Vaa_qec_top__ALL.verilator_deplist.tmp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=1 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=1 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17 -DUSE_VERILATOR=1 -I/w/gate/emulator/verilator/tb   -c -o Vaa_qec_top__ALL.o Vaa_qec_top__ALL.cpp
+Archive ar -rcs Vaa_qec_top__ALL.a Vaa_qec_top__ALL.o
+g++     group_e_rtl_and_dualloop_cpp.o verilated.o verilated_vcd_c.o verilated_threads.o Vaa_qec_top__ALL.a    -pthread -lpthread -latomic   -o group_e_rtl_runner
+rm Vaa_qec_top__ALL.verilator_deplist.tmp
+make: Leaving directory '/w/gate/research_tests/build_rtl/obj_group_e'
+[Group E RTL] overall_passed=true | total_rtl_cycles=512122
+[Groups E+F+BM3/4] E=True F=True BM3/4=True
+[Group B] overall_passed=True
+[2/3] Rendering 6 Publication-Ready 300-DPI Figures (.png + .pdf) & Audit Report...
+[Plot & Report Generator] overall_passed=True
+[3/3] Executing Pytest Acceptance Gate Verification...
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /w/gate/research_tests
+configfile: pytest.ini
+collecting ... collected 6 items
+
+tests/test_publication_gate_suite.py::test_group_a_noise_model_validity_gates PASSED [ 16%]
+tests/test_publication_gate_suite.py::test_group_b_adaptive_controller_and_paired_ci_gates PASSED [ 33%]
+tests/test_publication_gate_suite.py::test_group_c_bayesian_inference_and_controller_sufficiency_gates PASSED [ 50%]
+tests/test_publication_gate_suite.py::test_group_e_native_verilator_rtl_and_dualloop_isolation_gates PASSED [ 66%]
+tests/test_publication_gate_suite.py::test_group_f_full_system_closedloop_and_honest_timescales PASSED [ 83%]
+tests/test_publication_gate_suite.py::test_checklist_bm3_bm4_and_publication_plots_present PASSED [100%]
+
+============================== 6 passed in 0.04s ===============================
+========================================================================
+ [PASS] ALL PUBLICATION GATES & 300-DPI RESEARCH FIGURES VERIFIED
+ Report : /w/gate/research_tests/results/AVID_Publication_Gate_Report.md
+ Plots  : /w/gate/research_tests/results/plots/
+========================================================================
+[Stage 11c/13] Executing Sachin V2 verification suite & collecting V2-logs (logs + plots)...
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/gate/emulator/bridge/build
+[  9%] Building CXX object CMakeFiles/avid_cosim_bridge.dir/src/cosim_bridge_main.cpp.o
+[ 18%] Building CXX object CMakeFiles/standalone_rtl_tb.dir/w/gate/emulator/verilator/tb/standalone_rtl_tb.cpp.o
+[ 81%] Built target test_bridge_transactions
+[ 90%] Linking CXX executable standalone_rtl_tb
+[100%] Linking CXX executable avid_cosim_bridge
+[100%] Built target standalone_rtl_tb
+[100%] Built target avid_cosim_bridge
+[PASS] Completed case='all' -> /w/gate/V2-logs
+[Stage 12-13/13] Executing modular validation, failure-injection & readiness suites (00..15)...
+....................................F................................... [ 91%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_s1_to_s8_protocol_deliverables_verified _________________
+
+    @pytest.mark.scientific
+    @pytest.mark.publication
+    def test_s1_to_s8_protocol_deliverables_verified() -> None:
+        """Verify archived S1-S8 protocol outputs, disjoint confirmatory seeds, and dual figures."""
+        results_dir = RESEARCH_ROOT / "results"
+        summary_p = results_dir / "json" / "s1_to_s8_protocol_summary.json"
+        pwr_p = results_dir / "json" / "sample_size_power_analysis.json"
+        pwr_csv = results_dir / "tables" / "power_vs_trajectory_count.csv"
+        seed_p = results_dir / "manifests" / "confirmatory_seed_manifest.json"
+        tost_p = results_dir / "json" / "s3_tost_equivalence.json"
+        rec_p = results_dir / "json" / "s4_per_parameter_recovery.json"
+        mis_p = results_dir / "json" / "s5_misspecification_matrix.json"
+        rep_p = results_dir / "reports" / "AVID_Statistical_Acceptance_Report.md"
+    
+        for req in (summary_p, pwr_p, pwr_csv, seed_p, tost_p, rec_p, mis_p, rep_p):
+            assert req.is_file() and req.stat().st_size > 100, f"Missing protocol artifact: {req}"
+    
+        summary = json.loads(summary_p.read_text(encoding="utf-8"))
+        seed_manifest = json.loads(seed_p.read_text(encoding="utf-8"))
+        rec = json.loads(rec_p.read_text(encoding="utf-8"))
+    
+        assert seed_manifest["disjoint_verified"] is True
+        assert seed_manifest["confirmatory_seed_start"] > seed_manifest["max_development_seed"]
+        assert len(rec["aggregate_parameters_21"]) == 21
+        assert rec["identifiable_count"] < 21 and rec["nullspace_count"] > 0
+>       assert summary["all_propositions_passed"] is True
+E       assert False is True
+
+10_statistical_validation/test_s1_s8_publication_protocol.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED 10_statistical_validation/test_s1_s8_publication_protocol.py::test_s1_to_s8_protocol_deliverables_verified
+1 failed, 78 passed in 13.70s
+GATE EXIT 1
