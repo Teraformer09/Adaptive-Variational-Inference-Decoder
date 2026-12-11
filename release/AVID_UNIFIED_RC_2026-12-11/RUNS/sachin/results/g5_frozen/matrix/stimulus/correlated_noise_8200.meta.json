@@ -1,0 +1,25 @@
+{
+ "scenario": "correlated_noise",
+ "seed": 8200,
+ "rounds": 4096,
+ "window": 256,
+ "files": {
+  "sidecar": {
+   "path": "correlated_noise_8200_sidecar.bin",
+   "sha256": "3238e4fec0ecf380180ed6370e7c58fbe84926e8674845043a1cede5fe19c9d5",
+   "truth": {
+    "path": "correlated_noise_8200_sidecar.truth.u16",
+    "sha256": "056d6330c4e079f97644c569b3809dd3a6efa68910b9c51150657c9f46c41c2a"
+   }
+  },
+  "zeros": {
+   "path": "correlated_noise_8200_zeros.bin",
+   "sha256": "5a9534f00815968a36dc81521feb8520aa6fdc46838789f4c0bcb037c6b58a08"
+  },
+  "seqno": {
+   "path": "correlated_noise_8200_seqno.bin",
+   "sha256": "3238e4fec0ecf380180ed6370e7c58fbe84926e8674845043a1cede5fe19c9d5"
+  }
+ },
+ "exact_static_failures_expected": 372
+}

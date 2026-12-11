@@ -1,0 +1,12 @@
+correlated_noise static no-cal weights_identical= True epochs= 16 weight_updates= 1 failures real (386, 386) scrambled (1689, 1689) sidecar
+correlated_noise static cal256 weights_identical= True epochs= 16 weight_updates= 1 failures real (386, 386) scrambled (1689, 1689) sidecar
+correlated_noise joint_dp_proj no-cal weights_identical= True epochs= 16 weight_updates= 14 failures real (187, 386) scrambled (1674, 1689) sidecar
+correlated_noise joint_dp_proj cal256 weights_identical= True epochs= 16 weight_updates= 14 failures real (187, 386) scrambled (1674, 1689) sidecar
+correlated_noise avid_r2d2 no-cal weights_identical= True epochs= 17 weight_updates= 16 failures real (176, 386) scrambled (1673, 1689) sidecar
+correlated_noise avid_r2d2 cal256 weights_identical= True epochs= 17 weight_updates= 16 failures real (176, 386) scrambled (1673, 1689) sidecar
+alias_single_hot_matched static no-cal weights_identical= True epochs= 16 weight_updates= 1 failures real (135, 135) scrambled (1671, 1671) sidecar
+alias_single_hot_matched static cal256 weights_identical= True epochs= 16 weight_updates= 1 failures real (135, 135) scrambled (1671, 1671) sidecar
+alias_single_hot_matched joint_dp_proj no-cal weights_identical= True epochs= 16 weight_updates= 12 failures real (413, 135) scrambled (1690, 1671) sidecar
+alias_single_hot_matched joint_dp_proj cal256 weights_identical= True epochs= 16 weight_updates= 12 failures real (174, 135) scrambled (1672, 1671) sidecar
+alias_single_hot_matched avid_r2d2 no-cal weights_identical= True epochs= 17 weight_updates= 16 failures real (419, 135) scrambled (1691, 1671) sidecar
+alias_single_hot_matched avid_r2d2 cal256 weights_identical= True epochs= 17 weight_updates= 16 failures real (398, 135) scrambled (1688, 1671) sidecar

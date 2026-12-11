@@ -1,0 +1,46 @@
+{
+ "test": "T3",
+ "overall": "PASS",
+ "checks": [
+  [
+   "C1 truth scoring",
+   "PASS",
+   "scoring sources ['sidecar']"
+  ],
+  [
+   "C2 calibration seeds disjoint",
+   "PASS",
+   "recorded and different from every evaluation seed"
+  ],
+  [
+   "C3 static LER heldout_alias_single_08",
+   "PASS",
+   "measured 4.494% vs exact 4.527% (z = -0.7, limit 4)"
+  ],
+  [
+   "C3 static LER heldout_multi_pair_12_67",
+   "PASS",
+   "measured 15.418% vs exact 15.455% (z = -0.5, limit 4)"
+  ],
+  [
+   "C4 heldout_alias_single_08 joint_dp_proj",
+   "PASS",
+   "-65.5% [-67.5, -62.7] (98.75% interval), rule upper < 0, n = 50"
+  ],
+  [
+   "C4 heldout_alias_single_08 avid_r2d2",
+   "PASS",
+   "-36.9% [-39.4, -34.1] (98.75% interval), rule upper < 0, n = 50"
+  ],
+  [
+   "C4 heldout_multi_pair_12_67 joint_dp_proj",
+   "PASS",
+   "-8.7% [-12.3, -5.2] (98.75% interval), rule upper < +2%, n = 50"
+  ],
+  [
+   "C4 heldout_multi_pair_12_67 avid_r2d2",
+   "PASS",
+   "-8.1% [-11.7, -4.8] (98.75% interval), rule upper < +2%, n = 50"
+  ]
+ ]
+}

@@ -1,0 +1,52 @@
+g5_fresh t1 alias_single_hot_matched 0
+   avid_r2d2        n=30 LER 9.977%  static 3.265%
+   joint_dp_proj    n=30 LER 9.934%  static 3.265%
+   static           n=30 LER 3.265%  static 3.265%
+   r2d2 vs estimator-only: +0.43% [-0.66,+1.53]
+g5_fresh t1 correlated_noise 0
+   avid_r2d2        n=30 LER 4.411%  static 8.927%
+   joint_dp_proj    n=30 LER 4.435%  static 8.927%
+   static           n=30 LER 8.927%  static 8.927%
+   r2d2 vs estimator-only: -0.55% [-2.61,+1.33]
+g5_fresh t3 heldout_alias_single_08 0
+   avid_r2d2        n=50 LER 15.235%  static 4.571%
+   joint_dp_proj    n=50 LER 15.156%  static 4.571%
+   r2d2 vs estimator-only: +0.52% [-1.04,+1.90]
+g5_fresh t3 heldout_alias_single_08 256
+   avid_r2d2        n=50 LER 9.146%  static 4.571%
+   joint_dp_proj    n=50 LER 5.036%  static 4.571%
+   r2d2 vs estimator-only: +81.60% [+74.56,+88.69]
+g5_fresh t3 heldout_multi_pair_12_67 0
+   avid_r2d2        n=50 LER 6.939%  static 15.366%
+   joint_dp_proj    n=50 LER 7.114%  static 15.366%
+   r2d2 vs estimator-only: -2.46% [-5.22,+0.18]
+g5_fresh t3 heldout_multi_pair_12_67 256
+   avid_r2d2        n=50 LER 6.439%  static 15.366%
+   joint_dp_proj    n=50 LER 6.542%  static 15.366%
+   r2d2 vs estimator-only: -1.58% [-4.41,+1.12]
+g5_frozen t1 alias_single_hot_matched 0
+   avid_r2d2        n=30 LER 9.928%  static 3.233%
+   joint_dp_proj    n=30 LER 9.829%  static 3.233%
+   static           n=30 LER 3.233%  static 3.233%
+   r2d2 vs estimator-only: +1.00% [-0.12,+2.15]
+g5_frozen t1 correlated_noise 0
+   avid_r2d2        n=30 LER 4.446%  static 8.739%
+   joint_dp_proj    n=30 LER 4.447%  static 8.739%
+   static           n=30 LER 8.739%  static 8.739%
+   r2d2 vs estimator-only: -0.04% [-1.93,+1.87]
+g5_frozen t3 heldout_alias_single_08 0
+   avid_r2d2        n=50 LER 15.089%  static 4.494%
+   joint_dp_proj    n=50 LER 15.083%  static 4.494%
+   r2d2 vs estimator-only: +0.04% [-1.07,+1.05]
+g5_frozen t3 heldout_alias_single_08 256
+   avid_r2d2        n=50 LER 9.523%  static 4.494%
+   joint_dp_proj    n=50 LER 5.202%  static 4.494%
+   r2d2 vs estimator-only: +83.07% [+73.90,+92.14]
+g5_frozen t3 heldout_multi_pair_12_67 0
+   avid_r2d2        n=50 LER 7.041%  static 15.418%
+   joint_dp_proj    n=50 LER 7.247%  static 15.418%
+   r2d2 vs estimator-only: -2.84% [-5.35,-0.33]
+g5_frozen t3 heldout_multi_pair_12_67 256
+   avid_r2d2        n=50 LER 6.472%  static 15.418%
+   joint_dp_proj    n=50 LER 6.617%  static 15.418%
+   r2d2 vs estimator-only: -2.19% [-4.21,-0.13]

@@ -1,0 +1,30 @@
+-- System Eigen3 not found — using built-in zero-allocation Eigen/Dense header
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/frozen/software/build_native
+[ 14%] Built target avid_hal_guest_daemon
+[100%] Built target avid_daemon
+[100%] Built target test_baseline_suite
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /w/frozen/emulator/bridge/build
+[ 18%] Built target standalone_rtl_tb
+[ 36%] Built target avid_cosim_bridge
+[100%] Built target test_bridge_transactions
+[Verilator Build] Compiling SystemVerilog RTL (aa_qec_top) with Verilator (--assert enabled)...
+[Verilator Build] Built Native Verilated binaries in /w/frozen/emulator/verilator/models (Verilator 5.020 2024-01-01 rev (Debian 5.020-1))
+manifest /w/out/g5_fresh/manifest.json: commit 282d616f1a33, 1409 tracked files, 2 binaries; manifest sha256 9c2cfce267181cdbe24e3bedacb71294e64169c35dd6add5ca743174f1e9ec23
+# Scorecard
+
+- pipeline commit: `282d616f1a330f72b4e66294ca5551c44e773224`
+- mode: evaluation (sealed block 124815..+99)
+- date: 2026-12-11 06:15
+- expectation for T2: fixed
+
+| test | verdict | seconds |
+|---|---|---|
+| T1 | PASS | 15 |
+| T2 | PASS | 14 |
+| T3 | PASS | 32 |
+| T4 | PASS | 11 |
+| T5 | PASS | 9 |

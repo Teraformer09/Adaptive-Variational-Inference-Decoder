@@ -1,0 +1,6 @@
+T4: truth scoring in replay
+  [PASS        ] C1 replayed the intended file: every record carries the file hash (compare with the jobs list)
+  [PASS        ] C2 sidecar scoring: static LER 8.927% vs exact 8.828% (z = +1.2, limit 4, n=122880)
+  [PASS        ] C3 zeros refused: all 60 runs refused to score
+  [PASS        ] C3 seqno refused: all 60 runs refused to score
+  => PASS

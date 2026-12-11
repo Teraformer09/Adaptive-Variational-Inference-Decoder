@@ -1,0 +1,10 @@
+T1: matched alias trap
+  [PASS        ] C1 same histogram: exact model: max |dP(s)| = 2.2e-16 (limit 1e-9)
+  [PASS        ] C2 truth scoring: scoring sources ['sidecar']
+  [PASS        ] C3 static LER correlated_noise: measured 8.927% vs exact 8.828% (z = +1.2, limit 4)
+  [PASS        ] C3 static LER alias_single_hot_matched: measured 3.265% vs exact 3.273% (z = -0.2, limit 4)
+  [PASS        ] C4 pair gain joint_dp_proj: -50.3% [-51.6, -49.0], rule: upper CI < -30%, n = 30
+  [PASS        ] C4 pair gain avid_r2d2: -50.6% [-52.2, -48.8], rule: upper CI < -30%, n = 30
+  [PASS        ] C5 single harm joint_dp_proj: +204.3% [+196.8, +212.4], rule: lower CI > +100%, n = 30
+  [PASS        ] C5 single harm avid_r2d2: +205.6% [+196.7, +215.1], rule: lower CI > +100%, n = 30
+  => PASS

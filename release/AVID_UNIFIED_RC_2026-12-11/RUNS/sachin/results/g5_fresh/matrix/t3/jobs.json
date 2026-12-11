@@ -1,0 +1,6002 @@
+[
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144815,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144816,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144817,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144818,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144819,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144820,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144821,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144822,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144823,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144824,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144825,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144826,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144827,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144828,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144829,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144830,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144831,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144832,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144833,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144834,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144835,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144836,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144837,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144838,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144839,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144840,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144841,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144842,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144843,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144844,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144845,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144846,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144847,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144848,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144849,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144850,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144851,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144852,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144853,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144854,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144855,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144856,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144857,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144858,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144859,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144860,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144861,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144862,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144863,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "joint_dp_proj",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144864,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144815,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144816,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144817,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144818,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144819,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144820,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144821,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144822,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144823,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144824,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144825,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144826,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144827,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144828,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144829,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144830,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144831,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144832,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144833,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144834,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144835,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144836,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144837,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144838,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144839,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144840,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144841,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144842,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144843,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144844,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144845,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144846,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144847,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144848,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144849,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144850,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144851,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144852,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144853,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144854,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144855,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144856,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144857,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144858,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144859,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144860,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144861,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144862,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144863,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_alias_single_08",
+  "mode": "avid_r2d2",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144864,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144815,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144816,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144817,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144818,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144819,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144820,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144821,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144822,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144823,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144824,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144825,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144826,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144827,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144828,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144829,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144830,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144831,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144832,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144833,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144834,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144835,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144836,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144837,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144838,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144839,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144840,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144841,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144842,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144843,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144844,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144845,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144846,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144847,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144848,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144849,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144850,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144851,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144852,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144853,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144854,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144855,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144856,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144857,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144858,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144859,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144860,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144861,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144862,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144863,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "joint_dp_proj",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144864,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 0,
+  "calibration_seed": null,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124815,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144815,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124816,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144816,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124817,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144817,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124818,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144818,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124819,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144819,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124820,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144820,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124821,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144821,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124822,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144822,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124823,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144823,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124824,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144824,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124825,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144825,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124826,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144826,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124827,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144827,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124828,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144828,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124829,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144829,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124830,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144830,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124831,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144831,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124832,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144832,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124833,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144833,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124834,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144834,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124835,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144835,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124836,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144836,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124837,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144837,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124838,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144838,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124839,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144839,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124840,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144840,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124841,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144841,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124842,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144842,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124843,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144843,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124844,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144844,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124845,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144845,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124846,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144846,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124847,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144847,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124848,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144848,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124849,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144849,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124850,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144850,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124851,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144851,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124852,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144852,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124853,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144853,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124854,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144854,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124855,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144855,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124856,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144856,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124857,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144857,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124858,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144858,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124859,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144859,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124860,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144860,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124861,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144861,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124862,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144862,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124863,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144863,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ },
+ {
+  "test": "T3",
+  "scenario": "heldout_multi_pair_12_67",
+  "mode": "avid_r2d2",
+  "seed": 124864,
+  "rounds": 4096,
+  "window": 256,
+  "commit_delay": 0,
+  "labels": 256,
+  "calibration_seed": 144864,
+  "trace": false,
+  "backends": [
+   "reference"
+  ]
+ }
+]

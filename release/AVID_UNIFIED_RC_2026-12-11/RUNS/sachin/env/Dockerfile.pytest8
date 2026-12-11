@@ -1,0 +1,2 @@
+FROM avid-rc:amd64
+RUN pip install --break-system-packages --ignore-installed "pytest>=8,<10"

@@ -1,0 +1,36 @@
+{
+ "test": "T5",
+ "overall": "PASS",
+ "checks": [
+  [
+   "I1 hw_epoch monotone, +1 max",
+   "PASS",
+   "0 of 40 traced runs violate it"
+  ],
+  [
+   "I2 checksum chain",
+   "PASS",
+   "0 unaccounted weight changes (checksum changed with no epoch advance); 1048 changes are explained by a commit landing between epochs, which the trace does not record"
+  ],
+  [
+   "I3 landed commits counted",
+   "PASS",
+   "0 of 40 traced runs: weight_bank_commits differs from the final hw_epoch by more than the commits that can land after the last trace entry"
+  ],
+  [
+   "I4 silent failure flagged",
+   "PASS",
+   "no run lost all its commits"
+  ],
+  [
+   "I5 RTL equals reference",
+   "PASS",
+   "0 of 20 paired runs differ"
+  ],
+  [
+   "I6 core cycles K=3",
+   "PASS",
+   "values [17.0]"
+  ]
+ ]
+}
