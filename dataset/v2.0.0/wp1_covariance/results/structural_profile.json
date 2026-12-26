@@ -1,0 +1,42 @@
+{
+  "total_records": 393216,
+  "total_records_shots": 393216,
+  "total_epochs": 1536,
+  "total_records_epochs": 1536,
+  "independent_trajectories": 96,
+  "syndrome_rounds_per_trajectory": [
+    4096
+  ],
+  "input_feature_dimensions": {
+    "shot_syndrome_bits": 8,
+    "epoch_obs_v2": 82,
+    "estimator_theta_hat": 21
+  },
+  "target_dimensions": {
+    "logical_z_binary": 2,
+    "joint_xz_logical": 4,
+    "ref_correction_qubits": 9
+  },
+  "number_of_noise_scenarios": 4,
+  "number_of_logical_classes": {
+    "per_basis": 2,
+    "joint_xz": 4
+  },
+  "valid_observations": 386837,
+  "invalid_observations_x": 3199,
+  "invalid_observations_z": 3211,
+  "ambiguous_syndrome_records": 36183,
+  "calibration_labelled_records": 48349,
+  "missing_records": 0,
+  "samples_per_noise_scenario": {
+    "stationary": 98304,
+    "correlated": 98304,
+    "burst": 98304,
+    "drifting": 98304
+  },
+  "samples_per_partition": {
+    "train": 196608,
+    "val": 65536,
+    "test": 131072
+  }
+}

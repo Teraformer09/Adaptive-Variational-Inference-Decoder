@@ -1,0 +1,27 @@
+package_name: wp4_google_external_validation
+independent_of_wp1_wp3: true
+modify_source_datasets: false
+avid_dq_inputs:
+  shots_csv: dataset/main/avid_dq_inputs_shots.csv
+  truth_csv: dataset/main/avid_dq_truth_targets.csv
+  epochs_inputs_jsonl: dataset/main/avid_dq_epochs_inputs.jsonl
+  epochs_truth_jsonl: dataset/main/avid_dq_true_theta_epochs.jsonl
+compatible_projection:
+  avid_detection_rule: "d_X(r) = s_X(r) ^ s_X(r-1), d_Z(r) = s_Z(r) ^ s_Z(r-1) on consecutive valid rounds"
+  google_boundary_step: 0
+  google_final_step: "rounds"
+  google_bulk_steps: "1..rounds-1"
+  shared_dim_d3_bulk: 8
+  shared_dim_d3_boundary: 4
+  dimension_invariant_features: 12
+statistical_policy:
+  grouping_unit_google: experiment
+  grouping_unit_avid: trajectory_id
+  bootstrap_resamples: 1000
+  mmd_permutations: 199
+  alpha: 0.05
+limitations_enforced:
+  - "Detector correlations do not establish physical XX, XZ, or ZZ qubit crosstalk."
+  - "Google Sycamore shots do not contain controlled labels matching AVID-DQ synthetic burst or drift regimes."
+  - "Google experimental shots are grouped by experiment/calibration run rather than 96 independent trajectories."
+  - "d=5 and multi-round space-time Google streams cannot be fed raw into single-round d=3 code-capacity Obs-82 without compatible projection."

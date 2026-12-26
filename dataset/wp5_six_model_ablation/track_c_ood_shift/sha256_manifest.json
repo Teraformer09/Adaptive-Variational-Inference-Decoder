@@ -2,8 +2,8 @@
   "schema_version": "avid-wp5-track-c-manifest-v1",
   "files": {
     "track_c_scoreboard.csv": {
-      "bytes": 7530,
-      "sha256": "cb56c31192af9c68ae78605e17a6b1046d6c3874530e557288d1298e5d2f45fa"
+      "bytes": 7473,
+      "sha256": "813053457e5457b4eb357192fa5c0d55c03a179d7cb8923282e62ce3797df341"
     },
     "track_c_summary.json": {
       "bytes": 29272,

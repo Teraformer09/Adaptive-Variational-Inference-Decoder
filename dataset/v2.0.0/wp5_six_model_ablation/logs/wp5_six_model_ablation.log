@@ -1,0 +1,24 @@
+2026-12-26 09:16:49,402 === Track A: Google Sycamore d=3 Experiment-Disjoint 2-Fold Center-Grouped Ablation ===
+2026-12-26 09:16:49,402 [WP4] Using cached manifest.json (62896 B)
+2026-12-26 09:16:49,402 [WP4] Using cached test.parquet (20720091 B)
+2026-12-26 09:16:49,403 [WP4] Using cached validation.parquet (9997370 B)
+2026-12-26 09:16:49,403 [WP4] Using cached train.parquet (69924757 B)
+2026-12-26 09:17:21,680 [Track A Load] train.parquet: 26000 d=3 shots across 104 experiments
+2026-12-26 09:17:26,225 [Track A Load] validation.parquet: 10400 d=3 shots across 104 experiments
+2026-12-26 09:17:35,911 [Track A Load] test.parquet: 52000 d=3 shots across 104 experiments
+2026-12-26 09:17:35,924 [Track A] Held-out Google d=3 test shots=52000, tensor_network coverage=0.0000
+2026-12-26 09:17:35,926 [Fold 0] train_c=['3_5'] (6500), val_c=5_3 (2600), test_c=['5_7', '7_5'] (26000)
+2026-12-26 09:17:42,351 [Fold 0] mlp done in 6.4s (fold_ler=0.4014)
+2026-12-26 09:17:49,240 [Fold 0] lstm done in 6.7s (fold_ler=0.4018)
+2026-12-26 09:19:07,431 [Fold 0] st_transformer done in 78.0s (fold_ler=0.4034)
+2026-12-26 09:20:03,423 [Fold 0] gnn done in 55.7s (fold_ler=0.4032)
+2026-12-26 09:20:16,916 [Fold 1] train_c=['5_7'] (6500), val_c=7_5 (2600), test_c=['3_5', '5_3'] (26000)
+2026-12-26 09:20:18,277 [Fold 1] mlp done in 1.3s (fold_ler=0.4013)
+2026-12-26 09:20:24,939 [Fold 1] lstm done in 6.5s (fold_ler=0.4012)
+2026-12-26 09:21:36,657 [Fold 1] st_transformer done in 71.5s (fold_ler=0.3967)
+2026-12-26 09:22:32,921 [Fold 1] gnn done in 56.1s (fold_ler=0.3947)
+2026-12-26 09:22:46,322 === Track B: AVID-DQ Supervised Decoding (B1) & Closed-Loop Adaptive Control (B2) ===
+2026-12-26 09:22:54,896 [Track B1 Load] split=train: 196608 shots
+2026-12-26 09:22:55,133 [Track B1 Load] split=val: 65536 shots
+2026-12-26 09:22:55,616 [Track B1 Load] split=test: 131072 shots
+2026-12-26 09:25:15,546 [WP5 COMPLETE] Finished in 502.88s, peak_rss=3602.1 MB

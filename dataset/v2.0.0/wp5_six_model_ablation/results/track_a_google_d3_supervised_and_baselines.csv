@@ -1,0 +1,10 @@
+model,category,shots,ler,wilson_ci95_lo,wilson_ci95_hi,exp_clustered_ci95_lo,exp_clustered_ci95_hi,x_basis_ler,z_basis_ler,brier_score,ece_10bins,per_exp_ler_mean,per_exp_ler_std,per_exp_ler_iqr,per_exp_ler_worst,generalization_gap_test_minus_train,latency_ms_per_shot,throughput_shots_per_sec,params,state_dict_mb,note
+google_pymatching,Non-Neural Baseline,52000,0.285038,0.281174,0.288934,0.259481,0.310596,0.286077,0.284,0.285038,0.285038,0.285038,0.131417,0.1995,0.474,,,,0,0.0,
+google_correlated_matching,Non-Neural Baseline,52000,0.268038,0.264249,0.271863,0.243788,0.292289,0.271885,0.264192,0.268038,0.268038,0.268038,0.124699,0.1975,0.43,,,,0,0.0,
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,52000,0.453981,0.449705,0.458263,0.432787,0.475175,0.4575,0.450462,0.299701,0.208874,0.453981,0.108981,0.0665,0.584,,,,2912,0.01,
+static_majority_prior,Non-Neural Static Baseline,52000,0.405385,0.401172,0.409611,0.380459,0.43031,0.404308,0.406462,0.226566,0.016615,0.405385,0.128166,0.1365,0.576,,,,26,0.0,
+mlp,Supervised Neural Decoder,52000,0.401327,0.397121,0.405547,0.377098,0.425556,0.398269,0.404385,0.223997,0.014857,0.401327,0.124588,0.1325,0.552,0.008404,0.00686,79663.7,89089,0.3433,
+lstm,Supervised Neural Decoder,52000,0.401519,0.397313,0.40574,0.377438,0.4256,0.399038,0.404,0.221167,0.016254,0.401519,0.123825,0.1195,0.558,0.008673,0.0584,13595.4,25249,0.1008,
+st_transformer,Supervised Neural Decoder,52000,0.400019,0.395816,0.404237,0.375944,0.424094,0.395654,0.404385,0.224815,0.007243,0.400019,0.123796,0.1285,0.552,0.002788,0.51703,873.2,16298,0.0739,
+gnn,Supervised Neural Decoder,52000,0.398942,0.394741,0.403158,0.375005,0.42288,0.394038,0.403846,0.224533,0.010806,0.398942,0.123087,0.131,0.556,0.00225,0.32525,1080.3,9025,0.0442,
+google_tensor_network,Non-Neural Baseline (Unavailable in HF Parquet),0,,,,,,,,,,,,,,,,,0,0.0,coverage=0.0000 (0/52000 non-null rows in test.parquet)

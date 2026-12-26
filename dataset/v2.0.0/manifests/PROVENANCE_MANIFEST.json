@@ -1,0 +1,37 @@
+{
+  "schema_version": "avid-dq-provenance-v1",
+  "timestamp_utc": "2026-12-26T09:13:20Z",
+  "execution_environment": "gcs_cloud_shell",
+  "platform": "Linux-6.18.66+-x86_64-with-glibc2.39",
+  "git": {
+    "git_commit": "801e23d02fdc10afd026da965e9505f6603cc2fd",
+    "git_branch": "AVID_EPJ_Patches",
+    "working_tree_clean": true,
+    "raw_working_tree_clean": false,
+    "dirty_diff_sha256": null
+  },
+  "toolchain": {
+    "python_version": "3.12.3",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "hostname": "cs-198042033213-default"
+  },
+  "config_sha256": {
+    "configs/avid_dq/benchmarking_policy.yaml": "ca7df755f493620c432628eb4eb62327be578c717e53494197761b8984ca3b22",
+    "configs/avid_dq/complexity_policy.yaml": "07e951226058c57aba1283e57a8488a5be48f7c8e8786ff238ee13184cf340d9",
+    "configs/avid_dq/covariance_policy.yaml": "4b5cda8ec5fda944d277084fe3d5aa9aba14a76f593929a2dd0ba15ee95b43ef",
+    "configs/avid_dq/dataset_generation.yaml": "4f61d427d80a60ab899b8dad9ee24250b1b151c91809b3b5d7e75283fe7b2d94",
+    "configs/avid_dq/feature_schema.yaml": "afa0640dcbdf902d3d65e5e8251d0ac5bae53c120f9904e94e07dd4fd4c7aa20",
+    "configs/avid_dq/gcs_execution.yaml": "079355d5185cf615914fd517c23d6a6ffbc853a7e29ff333d01e353ac755c4f5",
+    "configs/avid_dq/power_analysis.yaml": "941a4732874adfbe33b4121cd71cb8f5bc61d4633b97a367e793300fa5272c57",
+    "configs/avid_dq/scenario_matrix.yaml": "c2ad6748a5954ea03631e4d1dcf635894f13a597092c0243ec32ea00af5487bf",
+    "configs/avid_dq/six_model_ablation_spec.yaml": "f58ef5569d44a110530de8612661360972bac17aad64c20a18642c0bc4a13e5b",
+    "configs/avid_dq/split_policy.yaml": "95677241c9846b7658aa871e3a971fed0b630abeb252b932e2fe8cc32a38bae1",
+    "configs/avid_dq/statistical_policy.yaml": "d5fdc0f118b6d34ede0284ffb85cb53bb725b0c071a86fa478c016ec4bd97c23"
+  },
+  "schema_sha256": {
+    "datasets/avid_dq_v1/schemas/epochs_obs82_schema.json": "b77a9070a2b2e86d4d0ed9b9bdc6eaa400d571b1147cf5c343f82fa29160f3b7",
+    "datasets/avid_dq_v1/schemas/shots_input_schema.json": "d67eff36cc507bb549c6b44a4365fc6f938b34baf3230c8cae5d78f63e85b546",
+    "datasets/avid_dq_v1/schemas/truth_targets_schema.json": "42cf3e0fa1971633f0e39511ec4f3012490c95868c4f931b20b8e2baaae8a132"
+  }
+}

@@ -2,8 +2,8 @@
   "schema_version": "avid-verifier-reward-ablation-manifest-v1",
   "files": {
     "verifier_reward_ablation_scoreboard.csv": {
-      "bytes": 1207,
-      "sha256": "fccd2eb911d7058ad6f111b8748b0a8b04c904398e2b3ff0bc079241cfccdb58"
+      "bytes": 1198,
+      "sha256": "edf8115ae2637ae2dca5c1c5d9e7d572bc454d5356748ee7dbbf3e02204ca4cd"
     },
     "verifier_reward_ablation_summary.json": {
       "bytes": 6623,

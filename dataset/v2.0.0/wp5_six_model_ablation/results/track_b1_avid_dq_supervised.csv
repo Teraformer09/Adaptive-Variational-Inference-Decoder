@@ -1,0 +1,6 @@
+model,category,test_shots,z_ler,xz_mean_ler,brier_z,ece_z,stationary_z_ler,correlated_z_ler,burst_z_ler,drifting_z_ler,params,state_dict_mb,latency_ms_per_shot
+avid_dq_static_lut_z,Non-Neural Baseline,131072,0.069427,0.069427,0.069427,0.069427,0.030579,0.165344,0.038605,0.043182,16,0.0,0.0001
+mlp,Supervised Neural Decoder,131072,0.078079,0.049683,0.072008,0.011972,0.046204,0.14389,0.05603,0.066193,74818,0.2888,0.00609
+lstm,Supervised Neural Decoder,131072,0.078079,0.049683,0.072092,0.014317,0.046204,0.14389,0.05603,0.066193,25682,0.1024,0.03877
+st_transformer,Supervised Neural Decoder,131072,0.078079,0.049683,0.072253,0.016726,0.046204,0.14389,0.05603,0.066193,16131,0.0732,0.30901
+gnn,Supervised Neural Decoder,131072,0.078079,0.049683,0.072204,0.015714,0.046204,0.14389,0.05603,0.066193,9098,0.0444,0.20892

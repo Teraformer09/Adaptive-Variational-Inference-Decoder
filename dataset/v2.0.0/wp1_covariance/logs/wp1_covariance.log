@@ -1,0 +1,5 @@
+[WP1] Starting Statistical Covariance & Dependency Analysis
+[WP1 1.1] Structural profile: 393216 shots across 96 trajectories (1536 epochs)
+[WP1 1.2] Binary cond=7.41, Obs82 sample cond=1.15e+15 -> LW cond=9482.60 (rho=0.0039)
+[WP1 1.5] Parameter Jacobian rank=9/21, mean RMSE=0.00907
+[WP1] Completed all covariance tables, X/Z tests, temporal diagnostics, WP1_REPORT.md, and 7 plots.

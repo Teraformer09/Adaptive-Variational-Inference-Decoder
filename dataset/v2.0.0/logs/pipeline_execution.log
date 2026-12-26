@@ -1,0 +1,9 @@
+2026-12-26 09:10:28,179 [Stage 0] Provenance locked on git=801e23d02fdc env=gcs_cloud_shell
+2026-12-26 09:12:36,312 [Stage 1] Collected 393216 canonical shots across 96 trajectories
+2026-12-26 09:12:42,802 [Stage 2] Integrity gate PASS (393216 shots, splits={'test': 32, 'train': 48, 'val': 16})
+2026-12-26 09:12:59,572 [Stage 3a] WP1 complete
+2026-12-26 09:13:11,718 [Stage 3b] WP2 complete
+2026-12-26 09:13:18,520 [Stage 3c] WP3 complete
+2026-12-26 09:13:18,520 [Stage 4] Cross-WP consistency gate PASS (7 checks)
+2026-12-26 09:13:18,520 [Stage 5 PASS] Reports and manifests finalized after 171.4s
+] Complete: 393216 canonical shots (96 trajectories, 1536 epochs), sustained_extra=0 shots in 128.1s

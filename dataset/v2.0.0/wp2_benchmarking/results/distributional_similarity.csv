@@ -1,0 +1,9 @@
+scenario,split_a,split_b,interpretation,n_traj_a,n_traj_b,db01_ks_stat,db01_ks_p,db02_wasserstein,db03_jsd_syndrome_bits,db04_mmd2,db04_mmd_perm_p,db05_energy_dist,db05_energy_perm_p,db06_psi,db08_boot_95ci_mean_diff,db07_mmd_holm_p
+stationary,train,val,within_scenario_variation,12,4,0.416667,0.640659,0.000997,0.00011,-0.098943,0.8925,0.08027,0.885,0.000614,"[-0.003058, 0.000859]",1.0
+stationary,train,test,within_scenario_variation,12,8,0.375,0.447773,0.001026,0.000113,-0.04994,0.8525,0.0452,0.94,0.000629,"[-0.002315, 0.001024]",1.0
+correlated,train,val,within_scenario_variation,12,4,0.416667,0.640659,0.006997,0.007041,-0.040248,0.6275,0.344452,0.7025,0.039567,"[-0.009841, 0.01073]",1.0
+correlated,train,test,intentional_heldout_generalization,12,8,1.0,1.6e-05,0.03789,0.030459,0.623203,0.0025,2.381929,0.0025,0.176741,"[0.029219, 0.046578]",0.02
+burst,train,val,within_scenario_variation,12,4,0.333333,0.859341,0.001512,0.001636,0.046979,0.2725,0.304286,0.255,0.009129,"[-0.003287, 0.002116]",1.0
+burst,train,test,within_scenario_variation,12,8,0.25,0.897071,0.003049,0.000351,-0.049117,0.8325,0.0768,0.8625,0.001951,"[-0.00703, 0.003213]",1.0
+drifting,train,val,within_scenario_variation,12,4,0.416667,0.640659,0.005019,0.002361,-0.047854,0.67,0.233988,0.775,0.013156,"[-0.006431, 0.004919]",1.0
+drifting,train,test,within_scenario_variation,12,8,0.208333,0.967484,0.002013,0.001066,-0.029815,0.6775,0.161257,0.715,0.005928,"[-0.009525, 0.00709]",1.0

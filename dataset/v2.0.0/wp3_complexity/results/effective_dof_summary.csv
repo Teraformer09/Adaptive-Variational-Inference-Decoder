@@ -1,0 +1,12 @@
+metric,value
+obs82_algebraic_rank,69
+obs82_roy_vetterli_entropy_rank,20.1766
+obs82_participation_ratio,12.2847
+binary8_entropy_rank,6.6627
+binary8_participation_ratio,5.7787
+param_rank_16state,9
+param_rank_32state,13
+ridge_gdf_lambda_0.1,53.8091
+ridge_gdf_lambda_1.0,49.3678
+ridge_gdf_lambda_10.0,43.7599
+ridge_gdf_lambda_100.0,36.9567

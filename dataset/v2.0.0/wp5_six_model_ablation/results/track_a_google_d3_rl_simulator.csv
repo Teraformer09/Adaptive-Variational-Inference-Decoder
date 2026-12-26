@@ -1,0 +1,5 @@
+fold,rl_policy,sim_episodes,sim_static_ler,sim_policy_ler,sim_mean_episode_reward,sim_switch_rate
+0,dqn,40,0.398,0.437,8.288554464229858,0.0
+0,r2d2,40,0.398,0.437,8.288554464229858,0.0
+1,dqn,40,0.45,0.428,8.104675649682463,0.0
+1,r2d2,40,0.45,0.41,4.985572098254023,0.041666666666666664

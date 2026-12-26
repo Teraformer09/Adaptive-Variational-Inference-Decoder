@@ -1,0 +1,397 @@
+{
+  "git_commit": "801e23d02fdc10afd026da965e9505f6603cc2fd",
+  "dataset_version": "avid-dq-v2.0.0",
+  "integrity_audit": {
+    "total_records": 393216,
+    "independent_trajectories": 96,
+    "total_epochs": 1536,
+    "truth_leakage_clean": true,
+    "trajectory_split_overlaps": 0,
+    "seed_split_overlaps": 0,
+    "checks": {
+      "DQ-01_schema_complete": true,
+      "DQ-02_missingness_dropouts": {
+        "valid_both": 386837,
+        "dropouts_x": 3199,
+        "dropouts_z": 3211
+      },
+      "DQ-03_unique_record_ids": true,
+      "DQ-04_syndrome_ordering_100pct": true,
+      "DQ-05_oracle_label_agreement_rate": 0.9650421142578125,
+      "DQ-06_correction_equivalence_100pct": true,
+      "DQ-07_zero_ground_truth_leakage": true,
+      "DQ-08_seed_reproducibility": true,
+      "DQ-09_provenance_recorded": true,
+      "DQ-10_partition_trajectory_disjoint": true
+    }
+  },
+  "integrity_dq01_to_dq10": {
+    "DQ-01_schema_complete": true,
+    "DQ-02_missingness_dropouts": {
+      "valid_both": 386837,
+      "dropouts_x": 3199,
+      "dropouts_z": 3211
+    },
+    "DQ-03_unique_record_ids": true,
+    "DQ-04_syndrome_ordering_100pct": true,
+    "DQ-05_oracle_label_agreement_rate": 0.9650421142578125,
+    "DQ-06_correction_equivalence_100pct": true,
+    "DQ-07_zero_ground_truth_leakage": true,
+    "DQ-08_seed_reproducibility": true,
+    "DQ-09_provenance_recorded": true,
+    "DQ-10_partition_trajectory_disjoint": true
+  },
+  "scenario_benchmark": {
+    "stationary": {
+      "trajectories": 24,
+      "shots": 98304,
+      "syndrome_entropy_bits": 1.044021,
+      "lab01_logical_z_p1": 0.046387,
+      "lab02_imbalance_ratio_p0_over_p1": 20.5579,
+      "lab03_logical_entropy_bits": 0.270845,
+      "lab04_conditional_entropy_emp_bits": 0.0998,
+      "lab04_conditional_entropy_oracle_bits": 0.088639,
+      "lab05_oracle_decision_agreement": 0.970052,
+      "lab06_correction_equivalence_valid_frac": 1.0,
+      "lab07_ambiguous_syndrome_fraction": 0.094655,
+      "lab08_bayes_floor_ler": 0.025287,
+      "empirical_static_ler_mean": 0.030029,
+      "empirical_static_ler_between_traj_sd": 0.002127,
+      "calibration_fraction": 0.123108,
+      "oracle_jsd_emp_vs_mean_theta": 0.000119
+    },
+    "correlated": {
+      "trajectories": 24,
+      "shots": 98304,
+      "syndrome_entropy_bits": 1.815325,
+      "lab01_logical_z_p1": 0.102539,
+      "lab02_imbalance_ratio_p0_over_p1": 8.7524,
+      "lab03_logical_entropy_bits": 0.476993,
+      "lab04_conditional_entropy_emp_bits": 0.230018,
+      "lab04_conditional_entropy_oracle_bits": 0.226023,
+      "lab05_oracle_decision_agreement": 0.955566,
+      "lab06_correction_equivalence_valid_frac": 1.0,
+      "lab07_ambiguous_syndrome_fraction": 0.081604,
+      "lab08_bayes_floor_ler": 0.040284,
+      "empirical_static_ler_mean": 0.103139,
+      "empirical_static_ler_between_traj_sd": 0.052487,
+      "calibration_fraction": 0.122996,
+      "oracle_jsd_emp_vs_mean_theta": 0.000145
+    },
+    "burst": {
+      "trajectories": 24,
+      "shots": 98304,
+      "syndrome_entropy_bits": 1.251617,
+      "lab01_logical_z_p1": 0.057638,
+      "lab02_imbalance_ratio_p0_over_p1": 16.3498,
+      "lab03_logical_entropy_bits": 0.317995,
+      "lab04_conditional_entropy_emp_bits": 0.127562,
+      "lab04_conditional_entropy_oracle_bits": 0.123076,
+      "lab05_oracle_decision_agreement": 0.969513,
+      "lab06_correction_equivalence_valid_frac": 1.0,
+      "lab07_ambiguous_syndrome_fraction": 0.093333,
+      "lab08_bayes_floor_ler": 0.027919,
+      "empirical_static_ler_mean": 0.040283,
+      "empirical_static_ler_between_traj_sd": 0.011445,
+      "calibration_fraction": 0.122996,
+      "oracle_jsd_emp_vs_mean_theta": 7.9e-05
+    },
+    "drifting": {
+      "trajectories": 24,
+      "shots": 98304,
+      "syndrome_entropy_bits": 1.396519,
+      "lab01_logical_z_p1": 0.067739,
+      "lab02_imbalance_ratio_p0_over_p1": 13.7626,
+      "lab03_logical_entropy_bits": 0.357428,
+      "lab04_conditional_entropy_emp_bits": 0.14923,
+      "lab04_conditional_entropy_oracle_bits": 0.144522,
+      "lab05_oracle_decision_agreement": 0.965037,
+      "lab06_correction_equivalence_valid_frac": 1.0,
+      "lab07_ambiguous_syndrome_fraction": 0.09848,
+      "lab08_bayes_floor_ler": 0.031935,
+      "empirical_static_ler_mean": 0.048391,
+      "empirical_static_ler_between_traj_sd": 0.017763,
+      "calibration_fraction": 0.122732,
+      "oracle_jsd_emp_vs_mean_theta": 0.000139
+    }
+  },
+  "distribution_similarity_db01_to_db08": [
+    {
+      "scenario": "stationary",
+      "split_a": "train",
+      "split_b": "val",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 4,
+      "db01_ks_stat": 0.416667,
+      "db01_ks_p": 0.640659,
+      "db02_wasserstein": 0.000997,
+      "db03_jsd_syndrome_bits": 0.00011,
+      "db04_mmd2": -0.098943,
+      "db04_mmd_perm_p": 0.8925,
+      "db05_energy_dist": 0.08027,
+      "db05_energy_perm_p": 0.885,
+      "db06_psi": 0.000614,
+      "db08_boot_95ci_mean_diff": [
+        -0.003058,
+        0.000859
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "stationary",
+      "split_a": "train",
+      "split_b": "test",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 8,
+      "db01_ks_stat": 0.375,
+      "db01_ks_p": 0.447773,
+      "db02_wasserstein": 0.001026,
+      "db03_jsd_syndrome_bits": 0.000113,
+      "db04_mmd2": -0.04994,
+      "db04_mmd_perm_p": 0.8525,
+      "db05_energy_dist": 0.0452,
+      "db05_energy_perm_p": 0.94,
+      "db06_psi": 0.000629,
+      "db08_boot_95ci_mean_diff": [
+        -0.002315,
+        0.001024
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "correlated",
+      "split_a": "train",
+      "split_b": "val",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 4,
+      "db01_ks_stat": 0.416667,
+      "db01_ks_p": 0.640659,
+      "db02_wasserstein": 0.006997,
+      "db03_jsd_syndrome_bits": 0.007041,
+      "db04_mmd2": -0.040248,
+      "db04_mmd_perm_p": 0.6275,
+      "db05_energy_dist": 0.344452,
+      "db05_energy_perm_p": 0.7025,
+      "db06_psi": 0.039567,
+      "db08_boot_95ci_mean_diff": [
+        -0.009841,
+        0.01073
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "correlated",
+      "split_a": "train",
+      "split_b": "test",
+      "interpretation": "intentional_heldout_generalization",
+      "n_traj_a": 12,
+      "n_traj_b": 8,
+      "db01_ks_stat": 1.0,
+      "db01_ks_p": 1.6e-05,
+      "db02_wasserstein": 0.03789,
+      "db03_jsd_syndrome_bits": 0.030459,
+      "db04_mmd2": 0.623203,
+      "db04_mmd_perm_p": 0.0025,
+      "db05_energy_dist": 2.381929,
+      "db05_energy_perm_p": 0.0025,
+      "db06_psi": 0.176741,
+      "db08_boot_95ci_mean_diff": [
+        0.029219,
+        0.046578
+      ],
+      "db07_mmd_holm_p": 0.02
+    },
+    {
+      "scenario": "burst",
+      "split_a": "train",
+      "split_b": "val",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 4,
+      "db01_ks_stat": 0.333333,
+      "db01_ks_p": 0.859341,
+      "db02_wasserstein": 0.001512,
+      "db03_jsd_syndrome_bits": 0.001636,
+      "db04_mmd2": 0.046979,
+      "db04_mmd_perm_p": 0.2725,
+      "db05_energy_dist": 0.304286,
+      "db05_energy_perm_p": 0.255,
+      "db06_psi": 0.009129,
+      "db08_boot_95ci_mean_diff": [
+        -0.003287,
+        0.002116
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "burst",
+      "split_a": "train",
+      "split_b": "test",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 8,
+      "db01_ks_stat": 0.25,
+      "db01_ks_p": 0.897071,
+      "db02_wasserstein": 0.003049,
+      "db03_jsd_syndrome_bits": 0.000351,
+      "db04_mmd2": -0.049117,
+      "db04_mmd_perm_p": 0.8325,
+      "db05_energy_dist": 0.0768,
+      "db05_energy_perm_p": 0.8625,
+      "db06_psi": 0.001951,
+      "db08_boot_95ci_mean_diff": [
+        -0.00703,
+        0.003213
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "drifting",
+      "split_a": "train",
+      "split_b": "val",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 4,
+      "db01_ks_stat": 0.416667,
+      "db01_ks_p": 0.640659,
+      "db02_wasserstein": 0.005019,
+      "db03_jsd_syndrome_bits": 0.002361,
+      "db04_mmd2": -0.047854,
+      "db04_mmd_perm_p": 0.67,
+      "db05_energy_dist": 0.233988,
+      "db05_energy_perm_p": 0.775,
+      "db06_psi": 0.013156,
+      "db08_boot_95ci_mean_diff": [
+        -0.006431,
+        0.004919
+      ],
+      "db07_mmd_holm_p": 1.0
+    },
+    {
+      "scenario": "drifting",
+      "split_a": "train",
+      "split_b": "test",
+      "interpretation": "within_scenario_variation",
+      "n_traj_a": 12,
+      "n_traj_b": 8,
+      "db01_ks_stat": 0.208333,
+      "db01_ks_p": 0.967484,
+      "db02_wasserstein": 0.002013,
+      "db03_jsd_syndrome_bits": 0.001066,
+      "db04_mmd2": -0.029815,
+      "db04_mmd_perm_p": 0.6775,
+      "db05_energy_dist": 0.161257,
+      "db05_energy_perm_p": 0.715,
+      "db06_psi": 0.005928,
+      "db08_boot_95ci_mean_diff": [
+        -0.009525,
+        0.00709
+      ],
+      "db07_mmd_holm_p": 1.0
+    }
+  ],
+  "rare_event_coverage": {
+    "stationary": {
+      "weight_ge_2": {
+        "count": 4958,
+        "rate": 0.050435384114583336,
+        "wilson_95ci": [
+          0.049084845217335644,
+          0.051821057218030285
+        ]
+      },
+      "readout_dropout": {
+        "count": 1571,
+        "rate": 0.015981038411458332,
+        "wilson_95ci": [
+          0.015215828078663783,
+          0.016784075613628054
+        ]
+      },
+      "ambiguous_syndrome_z": {
+        "count": 9305,
+        "rate": 0.09465535481770833
+      }
+    },
+    "correlated": {
+      "weight_ge_2": {
+        "count": 14967,
+        "rate": 0.152252197265625,
+        "wilson_95ci": [
+          0.15001995472870913,
+          0.15451161685913048
+        ]
+      },
+      "readout_dropout": {
+        "count": 1635,
+        "rate": 0.016632080078125,
+        "wilson_95ci": [
+          0.0158513060025422,
+          0.01745063014311744
+        ]
+      },
+      "ambiguous_syndrome_z": {
+        "count": 8022,
+        "rate": 0.08160400390625
+      }
+    },
+    "burst": {
+      "weight_ge_2": {
+        "count": 7297,
+        "rate": 0.07422892252604167,
+        "wilson_95ci": [
+          0.07260680204755593,
+          0.07588431770698634
+        ]
+      },
+      "readout_dropout": {
+        "count": 1562,
+        "rate": 0.015889485677083332,
+        "wilson_95ci": [
+          0.015126490458123027,
+          0.01669031492041396
+        ]
+      },
+      "ambiguous_syndrome_z": {
+        "count": 9175,
+        "rate": 0.09333292643229167
+      }
+    },
+    "drifting": {
+      "weight_ge_2": {
+        "count": 8871,
+        "rate": 0.090240478515625,
+        "wilson_95ci": [
+          0.08846532614078863,
+          0.092047654263768
+        ]
+      },
+      "readout_dropout": {
+        "count": 1611,
+        "rate": 0.016387939453125,
+        "wilson_95ci": [
+          0.015612963695436001,
+          0.01720071028021071
+        ]
+      },
+      "ambiguous_syndrome_z": {
+        "count": 9681,
+        "rate": 0.098480224609375
+      }
+    }
+  },
+  "power_and_ess": {
+    "n_trajectories_total": 96,
+    "n_trajectories_per_scenario": 24,
+    "shot_level_icc": 0.018221,
+    "kish_deff_shots": 75.6146,
+    "kish_ess_shots": 5200.26,
+    "geyer_ess_shots": 357660.74,
+    "mde_per_scenario_power80": 0.011984,
+    "mde_overall_power90": 0.006933,
+    "ess_policy_note": "Kish DEFF accounts for hierarchical trajectory clustering; Geyer ESS accounts for Markov serial correlation. Reported separately."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "tests": 57,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "zero_skip_enforced": true,
+  "junit_xml": "dataset/logs/avid_dq_junit.xml"
+}

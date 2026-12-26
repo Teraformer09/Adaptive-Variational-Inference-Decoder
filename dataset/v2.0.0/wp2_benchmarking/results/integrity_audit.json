@@ -1,0 +1,24 @@
+{
+  "total_records": 393216,
+  "independent_trajectories": 96,
+  "total_epochs": 1536,
+  "truth_leakage_clean": true,
+  "trajectory_split_overlaps": 0,
+  "seed_split_overlaps": 0,
+  "checks": {
+    "DQ-01_schema_complete": true,
+    "DQ-02_missingness_dropouts": {
+      "valid_both": 386837,
+      "dropouts_x": 3199,
+      "dropouts_z": 3211
+    },
+    "DQ-03_unique_record_ids": true,
+    "DQ-04_syndrome_ordering_100pct": true,
+    "DQ-05_oracle_label_agreement_rate": 0.9650421142578125,
+    "DQ-06_correction_equivalence_100pct": true,
+    "DQ-07_zero_ground_truth_leakage": true,
+    "DQ-08_seed_reproducibility": true,
+    "DQ-09_provenance_recorded": true,
+    "DQ-10_partition_trajectory_disjoint": true
+  }
+}

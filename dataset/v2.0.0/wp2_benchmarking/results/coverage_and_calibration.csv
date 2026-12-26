@@ -1,0 +1,13 @@
+scenario,event,count,n,rate,wilson_ci95_lo,wilson_ci95_hi
+stationary,weight_ge_2,4958,98304,0.050435,0.049085,0.051821
+stationary,readout_dropout,1571,98304,0.015981,0.015216,0.016784
+stationary,ambiguous_syndrome_z,9305,98304,0.094655,0.092841,0.096501
+correlated,weight_ge_2,14967,98304,0.152252,0.15002,0.154512
+correlated,readout_dropout,1635,98304,0.016632,0.015851,0.017451
+correlated,ambiguous_syndrome_z,8022,98304,0.081604,0.079909,0.083332
+burst,weight_ge_2,7297,98304,0.074229,0.072607,0.075884
+burst,readout_dropout,1562,98304,0.015889,0.015126,0.01669
+burst,ambiguous_syndrome_z,9175,98304,0.093333,0.09153,0.095167
+drifting,weight_ge_2,8871,98304,0.09024,0.088465,0.092048
+drifting,readout_dropout,1611,98304,0.016388,0.015613,0.017201
+drifting,ambiguous_syndrome_z,9681,98304,0.09848,0.096633,0.100359

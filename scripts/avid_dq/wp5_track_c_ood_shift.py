@@ -902,7 +902,7 @@ def main() -> int:
 
     csv_p = OUT_DIR / "track_c_scoreboard.csv"
     with csv_p.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(all_rows)
 

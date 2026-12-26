@@ -1,0 +1,1041 @@
+model,category,experiment,center,basis,rounds,shots,ler
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.018
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.022
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.02
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.018
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.092
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.096
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.084
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.082
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.134
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.158
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.164
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.152
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.248
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.222
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.198
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.196
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.28
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.228
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.258
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.23
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.268
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.274
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.254
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.286
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.328
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.328
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.322
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.326
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.366
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.37
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.334
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.294
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.402
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.368
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.4
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.378
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.386
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.348
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.368
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.408
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.412
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.382
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.406
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.4
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.466
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.456
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.396
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.434
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.43
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.404
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.438
+google_pymatching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.436
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.006
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.02
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.02
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.028
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.104
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.082
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.082
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.082
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.172
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.146
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.15
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.152
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.202
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.216
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.184
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.232
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.272
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.25
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.232
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.232
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.262
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.286
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.296
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.296
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.348
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.316
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.298
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.32
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.338
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.382
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.37
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.324
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.424
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.39
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.31
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.322
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.374
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.378
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.4
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.396
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.392
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.43
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.412
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.43
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.42
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.444
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.468
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.41
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.474
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.418
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.464
+google_pymatching,Non-Neural Baseline,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.42
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.018
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.022
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.02
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.018
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.092
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.088
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.078
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.074
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.138
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.142
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.136
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.118
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.242
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.204
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.184
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.178
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.232
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.208
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.218
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.236
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.254
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.234
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.218
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.252
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.282
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.276
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.306
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.298
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.346
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.362
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.288
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.28
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.384
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.348
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.33
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.346
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.39
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.334
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.324
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.4
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.416
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.376
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.384
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.39
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.43
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.396
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.41
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.414
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.416
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.41
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.372
+google_correlated_matching,Non-Neural Baseline,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.426
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.006
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.02
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.02
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.028
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.102
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.084
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.082
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.07
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.166
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.132
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.144
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.154
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.208
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.22
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.176
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.23
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.216
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.226
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.23
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.21
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.302
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.274
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.278
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.292
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.326
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.306
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.288
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.306
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.298
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.36
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.364
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.302
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.39
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.372
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.32
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.272
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.38
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.386
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.39
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.38
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.344
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.4
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.38
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.388
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.418
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.424
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.38
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.41
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.424
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.424
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.424
+google_correlated_matching,Non-Neural Baseline,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.412
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.152
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.174
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.132
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.136
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.372
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.376
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.308
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.308
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.51
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.476
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.384
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.392
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.412
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.398
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.51
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.484
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.446
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.42
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.444
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.464
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.552
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.53
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.558
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.49
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.546
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.472
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.492
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.506
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.52
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.502
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.498
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.476
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.504
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.54
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.494
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.522
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.508
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.5
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.52
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.5
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.514
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.534
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.536
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.472
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.476
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.488
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.492
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.508
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.524
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.456
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.456
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.108
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.112
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.122
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.134
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.39
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.416
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.236
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.314
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.432
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.486
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.462
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.476
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.486
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.458
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.416
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.424
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.584
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.538
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.494
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.564
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.546
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.564
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.536
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.528
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.502
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.486
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.508
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.49
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.488
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.472
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.492
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.464
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.528
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.498
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.542
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.508
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.54
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.52
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.496
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.49
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.512
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.512
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.514
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.518
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.458
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.486
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.504
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.508
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.48
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.472
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.488
+avid_eb_llr_compatible,Non-Neural Adaptive Baseline,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.488
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.072
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.09
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.09
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.092
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.21
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.234
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.232
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.224
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.306
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.3
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.328
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.362
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.394
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.35
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.388
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.386
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.396
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.36
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.476
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.418
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.42
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.396
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.426
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.484
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.396
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.416
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.49
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.486
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.48
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.5
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.47
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.468
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.534
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.556
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.458
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.516
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.474
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.504
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.488
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.538
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.48
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.452
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.544
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.538
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.486
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.538
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.494
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.526
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.522
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.454
+static_majority_prior,Non-Neural Static Baseline,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.454
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.084
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.086
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.086
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.084
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.224
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.23
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.216
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.204
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.292
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.316
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.314
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.286
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.356
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.39
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.398
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.346
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.356
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.428
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.384
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.394
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.418
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.426
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.414
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.436
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.576
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.522
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.432
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.452
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.452
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.454
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.528
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.544
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.446
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.476
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.462
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.456
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.546
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.482
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.494
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.492
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.526
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.472
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.534
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.506
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.518
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.552
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.488
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.5
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.496
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.474
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.506
+static_majority_prior,Non-Neural Static Baseline,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.47
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.072
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.09
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.09
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.092
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.21
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.234
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.23
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.224
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.306
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.3
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.328
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.362
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.394
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.35
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.388
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.386
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.396
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.36
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.476
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.418
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.42
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.396
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.426
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.484
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.396
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.412
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.484
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.48
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.482
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.502
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.478
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.466
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.526
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.504
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.462
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.514
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.498
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.5
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.444
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.484
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.46
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.518
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.494
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.518
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.538
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.486
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.51
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.48
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.526
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.522
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.46
+mlp,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.452
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.084
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.086
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.086
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.084
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.224
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.23
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.216
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.204
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.292
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.316
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.314
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.286
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.356
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.39
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.398
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.346
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.356
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.428
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.384
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.394
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.418
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.426
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.414
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.436
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.426
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.482
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.43
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.454
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.454
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.45
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.47
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.452
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.464
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.524
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.46
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.452
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.512
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.508
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.49
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.49
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.534
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.468
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.492
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.488
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.518
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.552
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.492
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.494
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.496
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.474
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.488
+mlp,Supervised Neural Decoder,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.528
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.072
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.09
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.09
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.092
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.212
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.232
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.232
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.224
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.308
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.304
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.326
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.362
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.388
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.366
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.388
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.392
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.398
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.35
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.472
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.418
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.44
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.406
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.426
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.482
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.398
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.418
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.496
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.462
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.462
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.476
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.468
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.508
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.486
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.494
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.46
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.484
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.504
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.504
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.468
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.526
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.534
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.51
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.52
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.46
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.498
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.484
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.516
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.484
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.504
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.508
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.452
+lstm,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.454
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.084
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.086
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.086
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.084
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.224
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.222
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.216
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.204
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.3
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.322
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.314
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.284
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.38
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.402
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.398
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.342
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.374
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.408
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.388
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.4
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.398
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.456
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.418
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.432
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.4
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.49
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.436
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.456
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.48
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.496
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.476
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.47
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.47
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.522
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.482
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.466
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.474
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.508
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.45
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.486
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.486
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.482
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.45
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.484
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.508
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.558
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.488
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.474
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.504
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.482
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.512
+lstm,Supervised Neural Decoder,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.538
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.072
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.09
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.09
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.092
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.21
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.234
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.232
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.224
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.306
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.3
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.328
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.362
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.394
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.35
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.388
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.386
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.396
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.36
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.476
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.418
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.42
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.396
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.426
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.484
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.406
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.41
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.49
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.486
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.48
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.5
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.47
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.468
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.458
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.462
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.458
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.516
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.492
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.476
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.488
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.542
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.476
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.448
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.54
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.538
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.486
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.462
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.506
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.498
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.508
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.544
+st_transformer,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.546
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.084
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.086
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.086
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.084
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.224
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.23
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.216
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.204
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.292
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.316
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.314
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.286
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.356
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.39
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.398
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.346
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.356
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.428
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.384
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.394
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.418
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.426
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.414
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.436
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.426
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.482
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.432
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.452
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.452
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.454
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.472
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.456
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.446
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.526
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.462
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.456
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.504
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.462
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.494
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.492
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.5
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.48
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.464
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.502
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.518
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.552
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.488
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.5
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.474
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.484
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.506
+st_transformer,Supervised Neural Decoder,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.47
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.072
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.09
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.09
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.092
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.21
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.234
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.232
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.224
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.306
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.3
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.328
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.362
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.394
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.35
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.388
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.386
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.396
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.36
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.476
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.418
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.422
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.396
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.426
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.484
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.402
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.406
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.49
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.486
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.454
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.506
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.47
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.468
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.46
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.502
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.458
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.516
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.482
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.47
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.488
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.474
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.498
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.452
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.544
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.508
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.49
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.462
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.506
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.522
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.524
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.542
+gnn,Supervised Neural Decoder,surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.544
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.084
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.086
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.086
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.084
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.224
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.23
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.216
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.204
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.292
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.316
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.314
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.286
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.356
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.39
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.398
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.346
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.354
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.428
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.384
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.394
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.422
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.432
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.414
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.436
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.436
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.484
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.432
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.452
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.444
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.452
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.472
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.456
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.41
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.506
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.462
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.456
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.452
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.494
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.494
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.492
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.51
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.462
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.466
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.494
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.51
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.556
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.488
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.496
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.492
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.472
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.502
+gnn,Supervised Neural Decoder,surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.472
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.152
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.174
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.132
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.136
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.372
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.376
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.308
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.308
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.51
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.476
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.384
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.392
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.412
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.398
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.51
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.484
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.446
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.42
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.444
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.464
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.552
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.53
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.558
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.49
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.546
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.472
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.492
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.506
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.52
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.502
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.498
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.476
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.504
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.54
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.494
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.522
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.508
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.5
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.52
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.5
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.514
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.534
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.536
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.472
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.476
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.488
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.492
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.508
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.524
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.456
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.456
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.108
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.112
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.122
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.134
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.39
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.416
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.236
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.314
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.432
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.486
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.462
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.476
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.486
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.458
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.416
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.424
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.584
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.538
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.494
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.564
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.546
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.564
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.536
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.528
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.502
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.486
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.508
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.49
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.488
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.472
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.492
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.464
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.528
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.498
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.542
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.508
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.54
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.52
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.496
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.49
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.512
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.512
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.514
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.518
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.458
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.486
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.504
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.508
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.48
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.472
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.488
+dqn,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.488
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_3_5,3_5,Z,1,500,0.152
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_5_3,5_3,Z,1,500,0.174
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_5_7,5_7,Z,1,500,0.132
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r01_center_7_5,7_5,Z,1,500,0.136
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_3_5,3_5,Z,3,500,0.372
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_5_3,5_3,Z,3,500,0.376
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_5_7,5_7,Z,3,500,0.308
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r03_center_7_5,7_5,Z,3,500,0.308
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_3_5,3_5,Z,5,500,0.51
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_5_3,5_3,Z,5,500,0.476
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_5_7,5_7,Z,5,500,0.384
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r05_center_7_5,7_5,Z,5,500,0.392
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_3_5,3_5,Z,7,500,0.412
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_5_3,5_3,Z,7,500,0.398
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_5_7,5_7,Z,7,500,0.51
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r07_center_7_5,7_5,Z,7,500,0.484
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_3_5,3_5,Z,9,500,0.446
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_5_3,5_3,Z,9,500,0.42
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_5_7,5_7,Z,9,500,0.444
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r09_center_7_5,7_5,Z,9,500,0.464
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_3_5,3_5,Z,11,500,0.552
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_5_3,5_3,Z,11,500,0.53
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_5_7,5_7,Z,11,500,0.558
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r11_center_7_5,7_5,Z,11,500,0.49
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_3_5,3_5,Z,13,500,0.546
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_5_3,5_3,Z,13,500,0.472
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_5_7,5_7,Z,13,500,0.492
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r13_center_7_5,7_5,Z,13,500,0.506
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_3_5,3_5,Z,15,500,0.52
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_5_3,5_3,Z,15,500,0.502
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_5_7,5_7,Z,15,500,0.498
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r15_center_7_5,7_5,Z,15,500,0.476
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_3_5,3_5,Z,17,500,0.504
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_5_3,5_3,Z,17,500,0.54
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_5_7,5_7,Z,17,500,0.494
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r17_center_7_5,7_5,Z,17,500,0.522
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_3_5,3_5,Z,19,500,0.508
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_5_3,5_3,Z,19,500,0.5
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_5_7,5_7,Z,19,500,0.44
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r19_center_7_5,7_5,Z,19,500,0.52
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_3_5,3_5,Z,21,500,0.5
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_5_3,5_3,Z,21,500,0.514
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_5_7,5_7,Z,21,500,0.534
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r21_center_7_5,7_5,Z,21,500,0.536
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_3_5,3_5,Z,23,500,0.472
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_5_3,5_3,Z,23,500,0.476
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_5_7,5_7,Z,23,500,0.488
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r23_center_7_5,7_5,Z,23,500,0.492
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_3_5,3_5,Z,25,500,0.508
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_5_3,5_3,Z,25,500,0.524
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_5_7,5_7,Z,25,500,0.456
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bZ_d3_r25_center_7_5,7_5,Z,25,500,0.456
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_3_5,3_5,X,1,500,0.108
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_5_3,5_3,X,1,500,0.112
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_5_7,5_7,X,1,500,0.122
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r01_center_7_5,7_5,X,1,500,0.134
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_3_5,3_5,X,3,500,0.39
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_5_3,5_3,X,3,500,0.416
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_5_7,5_7,X,3,500,0.236
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r03_center_7_5,7_5,X,3,500,0.314
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_3_5,3_5,X,5,500,0.432
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_5_3,5_3,X,5,500,0.486
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_5_7,5_7,X,5,500,0.462
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r05_center_7_5,7_5,X,5,500,0.476
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_3_5,3_5,X,7,500,0.486
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_5_3,5_3,X,7,500,0.458
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_5_7,5_7,X,7,500,0.416
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r07_center_7_5,7_5,X,7,500,0.424
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_3_5,3_5,X,9,500,0.584
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_5_3,5_3,X,9,500,0.538
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_5_7,5_7,X,9,500,0.494
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r09_center_7_5,7_5,X,9,500,0.564
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_3_5,3_5,X,11,500,0.546
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_5_3,5_3,X,11,500,0.564
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_5_7,5_7,X,11,500,0.536
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r11_center_7_5,7_5,X,11,500,0.528
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_3_5,3_5,X,13,500,0.502
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_5_3,5_3,X,13,500,0.486
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_5_7,5_7,X,13,500,0.508
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r13_center_7_5,7_5,X,13,500,0.49
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_3_5,3_5,X,15,500,0.488
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_5_3,5_3,X,15,500,0.472
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_5_7,5_7,X,15,500,0.492
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r15_center_7_5,7_5,X,15,500,0.464
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_3_5,3_5,X,17,500,0.528
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_5_3,5_3,X,17,500,0.498
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_5_7,5_7,X,17,500,0.542
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r17_center_7_5,7_5,X,17,500,0.508
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_3_5,3_5,X,19,500,0.54
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_5_3,5_3,X,19,500,0.52
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_5_7,5_7,X,19,500,0.496
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r19_center_7_5,7_5,X,19,500,0.49
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_3_5,3_5,X,21,500,0.512
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_5_3,5_3,X,21,500,0.512
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_5_7,5_7,X,21,500,0.514
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r21_center_7_5,7_5,X,21,500,0.518
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_3_5,3_5,X,23,500,0.458
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_5_3,5_3,X,23,500,0.486
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_5_7,5_7,X,23,500,0.504
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r23_center_7_5,7_5,X,23,500,0.508
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_3_5,3_5,X,25,500,0.48
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_5_3,5_3,X,25,500,0.472
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_5_7,5_7,X,25,500,0.488
+r2d2,RL Adaptive Policy (Evaluated Separately),surface_code_bX_d3_r25_center_7_5,7_5,X,25,500,0.488

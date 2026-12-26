@@ -1,0 +1,10 @@
+protocol,scope,rmse
+grouped_trajectory_cv,lambda_0.1,0.016121
+grouped_trajectory_cv,lambda_1.0,0.016131
+grouped_trajectory_cv,lambda_10.0,0.016124
+grouped_trajectory_cv,lambda_100.0,0.016082
+nested_cv,outer_mean,0.016082
+loso_cv,stationary,0.011403
+loso_cv,correlated,0.023944
+loso_cv,burst,0.014937
+loso_cv,drifting,0.016419

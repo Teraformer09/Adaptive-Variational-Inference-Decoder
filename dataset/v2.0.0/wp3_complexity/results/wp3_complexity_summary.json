@@ -1,0 +1,483 @@
+{
+  "git_commit": "801e23d02fdc10afd026da965e9505f6603cc2fd",
+  "dataset_version": "avid-dq-v2.0.0",
+  "predetermined_models_allowed": false,
+  "variance_decomposition": {
+    "var01_obs82_feature_variance_mean": 0.031066074046553545,
+    "var02_03_epoch_ler_hierarchical": {
+      "sigma2_between": 0.0015599517053679415,
+      "sigma2_within": 0.0003954927126566569,
+      "icc": 0.7977479139723205,
+      "mean_group_size": 16.0
+    },
+    "var02_03_binary_logical_hierarchical": {
+      "sigma2_between": 0.0011640471384914619,
+      "sigma2_within": 0.06272117419120593,
+      "icc": 0.01822091423122844,
+      "mean_group_size": 4096.0
+    },
+    "var04_between_scenario_ler_variance": 0.0010667802696978602,
+    "var05_temporal_epoch_density_variance": 3.3085763550211135e-05,
+    "var06_param_est_variance_mean": 0.00012615010136938625,
+    "var07_by_scenario": {
+      "stationary": {
+        "epoch_ler_icc": {
+          "sigma2_between": 0.0,
+          "sigma2_within": 0.00011271900600857205,
+          "icc": 0.0,
+          "mean_group_size": 16.0
+        },
+        "shot_logical_icc": {
+          "sigma2_between": 4.1128423124474155e-07,
+          "sigma2_within": 0.044235046908386755,
+          "icc": 9.297614358459987e-06,
+          "mean_group_size": 4096.0
+        },
+        "binomial_overdispersion_phi": 1.0381
+      },
+      "correlated": {
+        "epoch_ler_icc": {
+          "sigma2_between": 0.002734961256312863,
+          "sigma2_within": 0.0003179523679945204,
+          "icc": 0.8958528123878203,
+          "mean_group_size": 16.0
+        },
+        "shot_logical_icc": {
+          "sigma2_between": 0.0020143993687349983,
+          "sigma2_within": 0.09009525359623016,
+          "icc": 0.02186957939686512,
+          "mean_group_size": 4096.0
+        },
+        "binomial_overdispersion_phi": 90.6394
+      },
+      "burst": {
+        "epoch_ler_icc": {
+          "sigma2_between": 8.732424554041618e-05,
+          "sigma2_within": 0.000698656506008572,
+          "icc": 0.11110226983080702,
+          "mean_group_size": 16.0
+        },
+        "shot_logical_icc": {
+          "sigma2_between": 0.0002381447402637476,
+          "sigma2_within": 0.05408777555994353,
+          "icc": 0.004383630115196392,
+          "mean_group_size": 4096.0
+        },
+        "binomial_overdispersion_phi": 18.9546
+      },
+      "drifting": {
+        "epoch_ler_icc": {
+          "sigma2_between": 0.0002872515127854647,
+          "sigma2_within": 0.0004526429706149631,
+          "icc": 0.38823307813474445,
+          "mean_group_size": 16.0
+        },
+        "shot_logical_icc": {
+          "sigma2_between": 0.0007140665026602614,
+          "sigma2_within": 0.06246662070026328,
+          "icc": 0.011301974294246354,
+          "mean_group_size": 4096.0
+        },
+        "binomial_overdispersion_phi": 47.3043
+      }
+    },
+    "var08_split_half_relative_var_shift": 0.325556
+  },
+  "parameter_identifiability": {
+    "par01_02_source": "wp1_covariance/results/wp1_covariance_summary.json -> parameter_covariance",
+    "par03_jacobian_rank_16state": 9,
+    "par03_jacobian_rank_32state_calibrated": 13,
+    "par04_jacobian_svd_16state": [
+      3.4487742710392046,
+      1.5269145048435024,
+      1.3522194943881793,
+      1.1759828440322384,
+      1.0373861196248368,
+      1.0341336895832292,
+      0.8441180351582068,
+      0.7788261134964979,
+      0.7597886403846528,
+      1.4946463034042284e-16,
+      6.768116348940236e-17,
+      3.060195979074404e-17,
+      1.1481925838524575e-17,
+      7.630578186989246e-18,
+      5.14210380710086e-18,
+      1.922973899059692e-18
+    ],
+    "par04_jacobian_svd_32state": [
+      3.424029696944472,
+      1.1369811483919512,
+      1.1104212079552334,
+      1.088855562817659,
+      1.077269389301334,
+      1.0672746197188892,
+      0.8797344562283768,
+      0.8120636786715676,
+      0.7890854441195664,
+      0.7775993858713047,
+      0.7770323877191624,
+      0.7469423011417458,
+      0.7429404339281689,
+      5.3280498847233996e-11,
+      1.9042258789902602e-12,
+      8.560008352948317e-13,
+      7.420508812864182e-13,
+      5.850749093080608e-13,
+      4.593133467283781e-13,
+      2.830779835101853e-13,
+      1.6788044446218856e-13
+    ],
+    "par05_06_fim_condition_number_unregularized": 7.365440896073557e+16,
+    "par06_fim_condition_number_map_prior05": 1474.0881792154466,
+    "par07_raue_profile_likelihood": {
+      "Z_0": {
+        "param_idx": 0,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          0.0006,
+          0.0005,
+          0.0005,
+          21.4377,
+          125.4337,
+          298.0514,
+          534.0635
+        ],
+        "threshold_95": 3.841459,
+        "classification": "one_sided_weakly_identifiable"
+      },
+      "Z_3": {
+        "param_idx": 3,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          0.0005,
+          0.0004,
+          0.0004,
+          0.0008,
+          10.4222,
+          94.9663,
+          254.6451
+        ],
+        "threshold_95": 3.841459,
+        "classification": "one_sided_weakly_identifiable"
+      },
+      "Z_4": {
+        "param_idx": 4,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          88.2887,
+          23.9074,
+          0.8938,
+          41.2629,
+          159.3586,
+          339.3462,
+          578.835
+        ],
+        "threshold_95": 3.841459,
+        "classification": "practically_identifiable"
+      },
+      "Z_6": {
+        "param_idx": 6,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          0.0005,
+          0.0004,
+          0.0004,
+          0.0008,
+          10.4222,
+          94.9663,
+          254.6451
+        ],
+        "threshold_95": 3.841459,
+        "classification": "one_sided_weakly_identifiable"
+      },
+      "ZZ_0_1": {
+        "param_idx": 9,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          0.0005,
+          0.0004,
+          0.0005,
+          0.0009,
+          10.687,
+          95.8772,
+          256.307
+        ],
+        "threshold_95": 3.841459,
+        "classification": "one_sided_weakly_identifiable"
+      },
+      "ZZ_4_5": {
+        "param_idx": 12,
+        "grid": [
+          0.002,
+          0.01,
+          0.025,
+          0.045,
+          0.075,
+          0.11,
+          0.15
+        ],
+        "delta_chi2": [
+          0.0005,
+          0.0004,
+          0.0005,
+          0.0009,
+          10.4225,
+          94.9667,
+          254.6456
+        ],
+        "threshold_95": 3.841459,
+        "classification": "one_sided_weakly_identifiable"
+      }
+    },
+    "par08_09_recovery_bias_and_rmse": [
+      0.008794,
+      0.008807,
+      0.008542,
+      0.00777,
+      0.009524,
+      0.007502,
+      0.009092,
+      0.00932,
+      0.008667,
+      0.01284,
+      0.010998,
+      0.013186,
+      0.013681,
+      0.010699,
+      0.013697,
+      0.006522,
+      0.006224,
+      0.00643,
+      0.00567,
+      0.006683,
+      0.005772
+    ],
+    "par10_parameter_l2_sensitivity": [
+      1.080456,
+      1.096324,
+      1.044282,
+      1.050439,
+      1.094073,
+      1.049715,
+      1.045002,
+      1.096457,
+      1.08094,
+      1.030766,
+      1.067198,
+      1.032172,
+      1.030774,
+      1.06695,
+      1.032179,
+      1.075543,
+      0.0,
+      1.074078,
+      1.075586,
+      0.0,
+      1.074122
+    ],
+    "identifiability_boundary_summary": "16-state syndrome-only structural rank=9/21; 32-state calibration-enabled structural rank=13/21; residual gauge orbits remain flat in profile likelihood unless tethered by prior."
+  },
+  "dof_and_sample_sufficiency": {
+    "dof01_algebraic_rank_obs82": 69,
+    "dof02_entropy_effective_rank_obs82": 20.1766,
+    "dof02_participation_ratio_obs82": 12.2847,
+    "dof02_binary8_entropy_rank": 6.6627,
+    "dof02_binary8_participation_ratio": 5.7787,
+    "dof03_param_rank_16state": 9,
+    "dof03_param_rank_32state": 13,
+    "dof04_ridge_effective_dof": {
+      "lambda_0.1": 53.8091,
+      "lambda_1.0": 49.3678,
+      "lambda_10.0": 43.7599,
+      "lambda_100.0": 36.9567
+    },
+    "ess_kish_design_effect": {
+      "shot_level": {
+        "N": 393216,
+        "icc": 0.01822091423122844,
+        "deff": 75.615,
+        "kish_ess": 5200.26
+      },
+      "epoch_level": {
+        "N": 1536,
+        "icc": 0.7977479139723205,
+        "deff": 12.966,
+        "kish_ess": 118.46
+      }
+    },
+    "ess_geyer_autocorrelation": {
+      "shot_density": {
+        "nominal_n": 393216,
+        "geyer_ess": 330327.78906728403,
+        "mean_integrated_autocorr_time": 1.2850838704125873,
+        "efficiency_ratio": 0.8400670091432801
+      },
+      "epoch_ler": {
+        "nominal_n": 1536,
+        "geyer_ess": 1170.2054466953148,
+        "mean_integrated_autocorr_time": 1.6110038579432768,
+        "efficiency_ratio": 0.7618525043589289
+      }
+    },
+    "ess_distinction_note": "Kish ESS accounts for intra-trajectory clustering (ICC across shots/epochs); Geyer ESS accounts for serial autocorrelation within sequences.",
+    "cohen_power_summary": {
+      "independent_trajectories_total": 96,
+      "independent_trajectories_per_scenario": 24,
+      "between_traj_ler_sd_mean": 0.020955,
+      "between_traj_ler_sd_max": 0.052487,
+      "mde_per_scenario_power80": 0.011984,
+      "mde_overall_power90": 0.017365
+    },
+    "cv_strategies_separated": {
+      "protocol_note": "Grouped CV, Nested CV, and LOSO CV answer distinct generalization questions and are NOT averaged together.",
+      "grouped_trajectory_cv_folds": 4,
+      "grouped_4fold_trajectory_cv_rmse_by_lambda": {
+        "lambda_0.1": 0.01612066360142366,
+        "lambda_1.0": 0.01613104915840219,
+        "lambda_10.0": 0.016124374441100122,
+        "lambda_100.0": 0.016081837287695147
+      },
+      "nested_cv_outer_rmse_mean": 0.016081837287695147,
+      "nested_cv_outer_rmse_sd": 0.0007595278172961821,
+      "nested_cv_selected_lambdas": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "leave_one_scenario_out_rmse": {
+        "stationary": 0.011403268336467353,
+        "correlated": 0.023944182427912505,
+        "burst": 0.01493736744595247,
+        "drifting": 0.016419004503827186
+      }
+    },
+    "learning_curve": [
+      {
+        "train_trajectories": 8,
+        "train_epochs": 128,
+        "train_rmse": 0.012323,
+        "test_rmse": 0.030128,
+        "generalization_gap": 0.017805
+      },
+      {
+        "train_trajectories": 16,
+        "train_epochs": 256,
+        "train_rmse": 0.0149,
+        "test_rmse": 0.021801,
+        "generalization_gap": 0.006901
+      },
+      {
+        "train_trajectories": 24,
+        "train_epochs": 384,
+        "train_rmse": 0.014867,
+        "test_rmse": 0.020942,
+        "generalization_gap": 0.006075
+      },
+      {
+        "train_trajectories": 32,
+        "train_epochs": 512,
+        "train_rmse": 0.014919,
+        "test_rmse": 0.018998,
+        "generalization_gap": 0.004079
+      },
+      {
+        "train_trajectories": 48,
+        "train_epochs": 768,
+        "train_rmse": 0.015079,
+        "test_rmse": 0.018491,
+        "generalization_gap": 0.003412
+      }
+    ]
+  },
+  "model_selection_evidence_matrix": [
+    {
+      "constraint_dimension": "Feature Multicollinearity & Shrinkage",
+      "measured_evidence": "Obs-82 algebraic rank=69/82, entropy r_eff=20.18, PR=12.28; sample cond=1.15e+15 vs LW cond=9482.60.",
+      "statistical_implication": "Raw unregularized linear/quadratic expansions over 82-D features are ill-conditioned; supportable model classes require L2/shrinkage regularization, ~16-24 dim bottlenecking, or scale-invariant tree/kernel splits."
+    },
+    {
+      "constraint_dimension": "Effective Sample Size & Capacity Budget",
+      "measured_evidence": "96 independent trajectories (1536 epochs); epoch Kish ESS=118.5/1536 (ICC=0.798), nested CV min RMSE at L2 lambdas=[100.0, 100.0, 100.0, 100.0].",
+      "statistical_implication": "High-capacity unregularized models risk trajectory overfitting; effective DoF should remain well below ~150-300 effective observations."
+    },
+    {
+      "constraint_dimension": "Cross-Basis Dependency & Syndrome Ambiguity",
+      "measured_evidence": "H(L|S) in correlated scenario=0.230 bits; ambiguous fraction=0.082.",
+      "statistical_implication": "Single-shot static decoders hit an irreducible conditional-entropy floor at tied syndromes; predictors require windowed context or calibration/posterior inputs."
+    },
+    {
+      "constraint_dimension": "Non-Stationarity, Abrupt Bursts & Drift Timescales",
+      "measured_evidence": "Burst lag-1 ACF=0.574, Drifting lag-1 ACF=0.438, LOSO max RMSE=0.02394.",
+      "statistical_implication": "Stationary i.i.d. assumptions fail under burst and drift; candidate suites should benchmark memoryless vs state-space/sequence vs regularized tabular baselines under LOSO CV."
+    },
+    {
+      "constraint_dimension": "Structural vs Practical Parameter Identifiability",
+      "measured_evidence": "16-state structural rank=9/21 vs 32-state=13/21; unreg FIM cond=7.37e+16; Raue profile likelihood confirms residual gauge orbits.",
+      "statistical_implication": "Any candidate consuming 21-D parameters must use regularized/precision-weighted coordinates rather than treating unregularized MLE coords as orthogonal."
+    }
+  ],
+  "candidate_rankings": [
+    {
+      "candidate_family_class": "Regularized Linear / Ridge Bottleneck Baseline",
+      "required_property": "L2 shrinkage + dimensionality compression <=24",
+      "evidence_anchor": "DOF-01/04 & COV-10"
+    },
+    {
+      "candidate_family_class": "Calibrated Gradient-Boosted / Tree Ensemble",
+      "required_property": "Scale-invariant piecewise splits for non-linear pair crosstalk",
+      "evidence_anchor": "COV-01/04 & held-out CORR"
+    },
+    {
+      "candidate_family_class": "Low-Capacity Gated / State-Space Sequence Filter",
+      "required_property": "Sliding causal state memory across drift/burst epochs",
+      "evidence_anchor": "TMP-01/05/06 & LOSO CV"
+    },
+    {
+      "candidate_family_class": "Uncertainty-Weighted Bayesian/MAP Hybrid Predictor",
+      "required_property": "Incorporates 21-D Laplace precision & ambiguity flags",
+      "evidence_anchor": "PAR-03/07 & LAB-04/08"
+    }
+  ]
+}

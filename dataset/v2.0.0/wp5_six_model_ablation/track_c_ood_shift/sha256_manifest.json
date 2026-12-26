@@ -1,0 +1,21 @@
+{
+  "schema_version": "avid-wp5-track-c-manifest-v1",
+  "files": {
+    "track_c_scoreboard.csv": {
+      "bytes": 7473,
+      "sha256": "813053457e5457b4eb357192fa5c0d55c03a179d7cb8923282e62ce3797df341"
+    },
+    "track_c_summary.json": {
+      "bytes": 29272,
+      "sha256": "daa4c3cbb9720d0886a79ea0818977ec08d33289b96f3cc89d189492eac2b4b7"
+    },
+    "WP5_TRACK_C_OOD_REPORT.md": {
+      "bytes": 8274,
+      "sha256": "fc31e31e73511261ea862406353955a19964745a64964e529a79ed6de00170ad"
+    },
+    "WP5_TRACK_C_PROTOCOL_AND_SIGNIFICANCE.md": {
+      "bytes": 6944,
+      "sha256": "b5bb32950813e0243da53d70a7a36c252fa6c533823303ec0fc31e5bd6263c7e"
+    }
+  }
+}

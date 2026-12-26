@@ -1,0 +1,5 @@
+scenario,mean_epoch_tvd_jump,max_epoch_tvd_jump,mean_peak_burst_score
+stationary,0.053617,0.109145,0.021152
+correlated,0.073123,0.15748,0.038955
+burst,0.068737,0.203422,0.031428
+drifting,0.067841,0.152344,0.032417

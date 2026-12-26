@@ -1,0 +1,13 @@
+distance,basis,decoder_a,decoder_b,shots,n01_a_better,n10_b_better,p_value
+3,X,avid_eb_llr_compatible,static_majority_prior,520000,60441,61585,0.0010676218442426677
+3,X,google_pymatching,avid_eb_llr_compatible,520000,129659,71951,0.0
+3,X,google_correlated_matching,google_pymatching,520000,41955,33243,6.106659473158801e-222
+3,Z,avid_eb_llr_compatible,static_majority_prior,520000,64058,66013,6.02559260188764e-08
+3,Z,google_pymatching,avid_eb_llr_compatible,520000,133598,72355,0.0
+3,Z,google_correlated_matching,google_pymatching,520000,51148,40645,7.597728750058596e-264
+5,X,avid_eb_llr_compatible,static_majority_prior,130000,20415,20978,0.005738697226226162
+5,X,google_pymatching,avid_eb_llr_compatible,130000,39024,19099,0.0
+5,X,google_correlated_matching,google_pymatching,130000,15731,12219,3.5827620338002094e-98
+5,Z,avid_eb_llr_compatible,static_majority_prior,130000,18294,18764,0.014837012530586582
+5,Z,google_pymatching,avid_eb_llr_compatible,130000,38753,18508,0.0
+5,Z,google_correlated_matching,google_pymatching,130000,15543,12011,1.1094561693000087e-100

@@ -1,0 +1,6 @@
+policy,trajectories,total_qec_rounds,closed_loop_z_ler,rel_reduction_vs_static_pct,stationary_ler,correlated_ler,burst_ler,drifting_ler,mean_episode_reward,switch_rate,recalibrate_rate,wilcoxon_p_vs_static,params,state_dict_mb,eval_ms_per_epoch
+static_prior_k3,32,131072,0.087471,0.0,0.026398,0.103058,0.112091,0.108337,6.392,0.0,0.0,1.0,0,0.0,2.172
+avid_eb_heuristic,32,131072,0.086632,0.96,0.036377,0.10083,0.106445,0.102875,-5.467,0.0,1.0,0.4989481304451583,3,0.0,2.552
+dqn_trained,32,131072,0.087471,0.0,0.026398,0.103058,0.112091,0.108337,6.392,0.0,0.0,1.0,27319,0.1092,4.144
+r2d2_trained,32,131072,0.087471,0.0,0.026398,0.103058,0.112091,0.108337,6.392,0.0,0.0,1.0,45303,0.1778,5.221
+r2d2_v2_frozen_82d,32,131072,0.086601,0.99,0.026398,0.102264,0.110138,0.107605,5.311,0.1167,0.0137,0.0014673625845365822,38672,0.2963,2.612

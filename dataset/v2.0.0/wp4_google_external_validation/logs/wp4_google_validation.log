@@ -1,0 +1,18 @@
+2026-12-26 09:14:06,188 [WP4] Starting Google Sycamore External Validation Suite (T1-T5)
+2026-12-26 09:14:14,984 [WP4] Loaded AVID-DQ: 393216 shots, 25-round blocks=3876
+2026-12-26 09:14:14,985 [WP4] Downloading https://huggingface.co/datasets/Bauxitiego/surface-code-syndromes/resolve/main/manifest.json -> /tmp/avid_wp_v2/datasets/external/google_sycamore/manifest.json
+2026-12-26 09:14:15,682 [WP4] Ready manifest.json (62896 B, sha256=926823a498cf)
+2026-12-26 09:14:15,682 [WP4] Downloading https://huggingface.co/datasets/Bauxitiego/surface-code-syndromes/resolve/main/test.parquet -> /tmp/avid_wp_v2/datasets/external/google_sycamore/test.parquet
+2026-12-26 09:14:18,023 [WP4] Ready test.parquet (20720091 B, sha256=1a831fe06738)
+2026-12-26 09:14:18,024 [WP4] Downloading https://huggingface.co/datasets/Bauxitiego/surface-code-syndromes/resolve/main/validation.parquet -> /tmp/avid_wp_v2/datasets/external/google_sycamore/validation.parquet
+2026-12-26 09:14:19,677 [WP4] Ready validation.parquet (9997370 B, sha256=c6fcbe5338af)
+2026-12-26 09:14:19,678 [WP4] Downloading https://huggingface.co/datasets/Bauxitiego/surface-code-syndromes/resolve/main/train.parquet -> /tmp/avid_wp_v2/datasets/external/google_sycamore/train.parquet
+2026-12-26 09:14:22,254 [WP4] Ready train.parquet (69924757 B, sha256=39478024a5d9)
+2026-12-26 09:14:59,229 [WP4] Streamed Google test split: 130 experiments, 1300000 shots
+2026-12-26 09:16:13,816 [WP4] Streamed Google train split: 130 experiments, 325000 sampled shots
+2026-12-26 09:16:13,880 [WP4 T1] Completed distribution comparison
+2026-12-26 09:16:14,318 [WP4 T2] Completed spatial correlation analysis
+2026-12-26 09:16:14,426 [WP4 T3] Completed temporal dynamics analysis
+2026-12-26 09:16:17,114 [WP4 T4] Completed Test 4 logical decoding benchmarks
+2026-12-26 09:16:22,036 [WP4 T5] Completed cross-condition generalization
+2026-12-26 09:16:25,439 [WP4 PASS] Completed all T1-T5 deliverables, plots, tables, and final report.

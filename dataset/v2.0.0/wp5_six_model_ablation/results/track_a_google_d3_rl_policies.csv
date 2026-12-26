@@ -1,0 +1,3 @@
+model,category,shots,ler,wilson_ci95_lo,wilson_ci95_hi,exp_clustered_ci95_lo,exp_clustered_ci95_hi,x_basis_ler,z_basis_ler,brier_score,ece_10bins,per_exp_ler_mean,per_exp_ler_std,per_exp_ler_iqr,per_exp_ler_worst,generalization_gap_test_minus_train,latency_ms_per_shot,throughput_shots_per_sec,params,state_dict_mb
+dqn,RL Adaptive Policy (Evaluated Separately),52000,0.453981,0.449705,0.458263,0.432787,0.475175,0.4575,0.450462,0.299701,0.208874,0.453981,0.108981,0.0665,0.584,0.051519,0.00434,230411.9,21175,0.0858
+r2d2,RL Adaptive Policy (Evaluated Separately),52000,0.453981,0.449705,0.458263,0.432787,0.475175,0.4575,0.450462,0.299701,0.208874,0.453981,0.108981,0.0665,0.584,0.051519,0.00583,171670.0,41207,0.1622

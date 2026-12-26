@@ -1,0 +1,38 @@
+dataset_id: google_sycamore_2022_ml_ready
+huggingface_repo: Bauxitiego/surface-code-syndromes
+zenodo_primary_source: https://zenodo.org/records/6804040
+zenodo_followup_scaling_ref: https://zenodo.org/records/13273331
+local_cache_dir: datasets/external/google_sycamore
+splits:
+  train: train.parquet
+  validation: validation.parquet
+  test: test.parquet
+schema:
+  shot_fields:
+    - experiment
+    - basis
+    - distance
+    - rounds
+    - time_steps
+    - width
+    - round_widths
+    - syndrome
+    - label
+    - pymatching
+    - correlated_matching
+    - tensor_network
+  total_experiments: 130
+  distances: [3, 5]
+  bases: [X, Z]
+  rounds_odd: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25]
+  d3_centers: [3_5, 5_3, 5_7, 7_5]
+  d5_centers: [5_5]
+sampling_limits:
+  test1_max_shots_per_group: 50000
+  test2_max_shots_per_group: 40000
+  test3_target_rounds_d3: 25
+  test3_target_rounds_d5: 25
+  test4_eval_max_shots_per_exp: 10000
+  test5_max_train_shots_per_condition: 120000
+  test5_max_eval_shots_per_condition: 120000
+  seed: 2026
