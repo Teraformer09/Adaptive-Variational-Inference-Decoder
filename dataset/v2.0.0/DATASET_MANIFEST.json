@@ -1,0 +1,30 @@
+{
+  "dataset_version": "avid-dq-v2.0.0",
+  "git_commit": "5d48d1f0331ccd24cfc3dbd03d3870cb947afc93",
+  "artifacts": {
+    "main/avid_dq_epochs_inputs.jsonl": {
+      "sha256": "4e621264a532e2e650ffb346ca63429030a28d39fff75eb7f956d06ef84a9ad7",
+      "bytes": 2774461
+    },
+    "main/avid_dq_inputs_shots.csv": {
+      "sha256": "6dd0c44a15ab1fe1123dbb179f67ac2b4f6c9121248983d86fd95cb79a5a5ce7",
+      "bytes": 32923013
+    },
+    "main/avid_dq_trajectories.csv": {
+      "sha256": "a42313c59bf87c0336ea4a43119de28e573bc8ce2263459e18c6302e19f7804b",
+      "bytes": 31117
+    },
+    "main/avid_dq_true_theta_epochs.jsonl": {
+      "sha256": "883da149f649c1a633577a56e9ca6cfded4311a2d677bdaf5320041f1393e041",
+      "bytes": 641942
+    },
+    "main/avid_dq_truth_targets.csv": {
+      "sha256": "5032fcef6a8e856c2b8247cea2cc2b1571dbacae21ab5a9ac4dd7ac2ec261b76",
+      "bytes": 41185587
+    },
+    "main/dataset_sha256.json": {
+      "sha256": "083449b808e1c45556e8ee8e5f3c7835ef827cf1c39d4b2308a081ec1c664d86",
+      "bytes": 1611
+    }
+  }
+}

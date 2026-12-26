@@ -196,8 +196,9 @@ def run_wp2(main_dir: Path, out_dir: Path) -> Dict[str, Any]:
     code = build_rotated_d3_code()
     Hx = np.asarray(code.Hx, dtype=np.uint8)
     Hz = np.asarray(code.Hz, dtype=np.uint8)
-    log_Z = np.asarray(code.logical_Z[0], dtype=np.uint8)
-    log_X = np.asarray(code.logical_X[0], dtype=np.uint8)
+    # Parity operators: logical X detects Z errors, logical Z detects X errors.
+    log_Z = np.asarray(code.logical_X[0], dtype=np.uint8)
+    log_X = np.asarray(code.logical_Z[0], dtype=np.uint8)
 
     lut_hx = np.zeros(512, dtype=np.int32)
     lut_hz = np.zeros(512, dtype=np.int32)

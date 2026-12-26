@@ -44,7 +44,7 @@ from simulation.stimulus.canonical_stream import (
 )
 from training.observations.observation_builder import ObservationBuilder
 
-DATASET_VERSION = "avid-dq-v1.0.0"
+DATASET_VERSION = "avid-dq-v2.0.0"
 SCENARIO_PREFIXES = {
     "stationary": "STAT",
     "correlated": "CORR",
@@ -165,17 +165,22 @@ def _build_min_weight_lookup(H: np.ndarray) -> np.ndarray:
 
 
 def _syndrome_to_reference_correction(
-    logical_vec: np.ndarray,
+    detect_vec: np.ndarray,
+    flip_vec: np.ndarray,
     min_w_table: np.ndarray,
     syn: int,
     true_logical: int,
 ) -> int:
-    """Return a valid correction mask whose syndrome equals `syn` and matches target logical class."""
+    """Return a correction with syndrome `syn` in the target logical class.
+
+    `detect_vec` reads the class (the anticommuting logical); `flip_vec` is the
+    same-type logical that changes the class without changing the syndrome.
+    """
     base_corr = int(min_w_table[syn & 0xF])
-    base_log = int(sum(((base_corr >> q) & 1) * int(logical_vec[q]) for q in range(9)) & 1)
+    base_log = int(sum(((base_corr >> q) & 1) * int(detect_vec[q]) for q in range(9)) & 1)
     if base_log == (true_logical & 1):
         return base_corr
-    log_mask = int(sum((int(logical_vec[q]) & 1) << q for q in range(9)))
+    log_mask = int(sum((int(flip_vec[q]) & 1) << q for q in range(9)))
     return base_corr ^ log_mask
 
 
@@ -302,8 +307,9 @@ def collect_main_dataset(
 
     min_w_z = _build_min_weight_lookup(code.Hx)
     min_w_x = _build_min_weight_lookup(code.Hz)
-    log_vec_z = np.asarray(code.logical_Z[0], dtype=np.uint8)
-    log_vec_x = np.asarray(code.logical_X[0], dtype=np.uint8)
+    # A Z error is detected by its overlap with logical X, and an X error with logical Z.
+    log_vec_z = np.asarray(code.logical_X[0], dtype=np.uint8)
+    log_vec_x = np.asarray(code.logical_Z[0], dtype=np.uint8)
 
     shots_path = out_dir / "avid_dq_inputs_shots.csv"
     truth_path = out_dir / "avid_dq_truth_targets.csv"
@@ -426,8 +432,8 @@ def collect_main_dataset(
                     lx = int(sum(((ex >> q) & 1) * int(log_vec_x[q]) for q in range(9)) & 1)
                     joint_l = (lx << 1) | lz
 
-                    ref_corr_z = _syndrome_to_reference_correction(log_vec_z, min_w_z, ev.s_x, lz)
-                    ref_corr_x = _syndrome_to_reference_correction(log_vec_x, min_w_x, ev.s_z, lx)
+                    ref_corr_z = _syndrome_to_reference_correction(log_vec_z, log_vec_x, min_w_z, ev.s_x, lz)
+                    ref_corr_x = _syndrome_to_reference_correction(log_vec_x, log_vec_z, min_w_x, ev.s_z, lx)
 
                     static_pred_mask_z = int(min_w_z[ev.s_x & 0xF])
                     static_pred_lz = int(sum(((static_pred_mask_z >> q) & 1) * int(log_vec_z[q]) for q in range(9)) & 1)

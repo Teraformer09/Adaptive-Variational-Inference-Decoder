@@ -1,4 +1,4 @@
-dataset_version: avid-dq-v1.0.0
+dataset_version: avid-dq-v2.0.0
 source_layer: layer1_canonical_stimulus_only
 use_rtl_daemon: false
 code_distance: 3
