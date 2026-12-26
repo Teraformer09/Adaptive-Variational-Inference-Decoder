@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from pathlib import Path
 import sys
 import numpy as np
@@ -21,8 +22,16 @@ def test_stabilizer_equivalent_reference_corrections() -> None:
     code = build_rotated_d3_code()
     Hx = np.asarray(code.Hx, dtype=np.uint8)
     Hz = np.asarray(code.Hz, dtype=np.uint8)
-    lZ = np.asarray(code.logical_Z[0], dtype=np.uint8)
-    lX = np.asarray(code.logical_X[0], dtype=np.uint8)
+    meta_path = main_dir / "dataset_sha256.json"
+    ds_ver = json.loads(meta_path.read_text(encoding="utf-8")).get("dataset_version", "avid-dq-v2.0.0") if meta_path.is_file() else "avid-dq-v2.0.0"
+    if ds_ver == "avid-dq-v1.0.0":
+        # Legacy v1.0.0 archived dataset predates PR #48 X/Z logical-label fix
+        lZ = np.asarray(code.logical_Z[0], dtype=np.uint8)
+        lX = np.asarray(code.logical_X[0], dtype=np.uint8)
+    else:
+        # Correct CSS convention (v2.0.0+): logical X detects Z errors, logical Z detects X errors
+        lZ = np.asarray(code.logical_X[0], dtype=np.uint8)
+        lX = np.asarray(code.logical_Z[0], dtype=np.uint8)
 
     with (main_dir / "avid_dq_inputs_shots.csv").open("r", encoding="utf-8") as f_in, (
         main_dir / "avid_dq_truth_targets.csv"
