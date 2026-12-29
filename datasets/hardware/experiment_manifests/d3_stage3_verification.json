@@ -1,0 +1,178 @@
+{
+  "calibration_snapshot_hash": "93f37db55189dcc7e49e226f850ead48d90a3c4a403d9c627c38ef105236ea9d",
+  "distance": 3,
+  "execution_class": "hardware-informed simulation",
+  "manifest_type": "stage3_experiment_manifest_v1",
+  "matched_decoder_comparison": [
+    {
+      "config_name": "static_uniform",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.01,
+      "total_shots": 192,
+      "weight_commits": 0,
+      "x_ler_mean_over_trajectories": 0.09375,
+      "x_ler_pooled_shots": 0.09375,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.125,
+      "z_ler_pooled_shots": 0.125,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    {
+      "config_name": "calibration_initialized",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.0085625,
+      "total_shots": 192,
+      "weight_commits": 0,
+      "x_ler_mean_over_trajectories": 0.09375,
+      "x_ler_pooled_shots": 0.09375,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.125,
+      "z_ler_pooled_shots": 0.125,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    {
+      "config_name": "adaptive_online",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.076265625,
+      "total_shots": 192,
+      "weight_commits": 3,
+      "x_ler_mean_over_trajectories": 0.09375,
+      "x_ler_pooled_shots": 0.09375,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.125,
+      "z_ler_pooled_shots": 0.125,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    }
+  ],
+  "n_independent_trajectories": 3,
+  "packet_roundtrip_checks": [
+    {
+      "trajectory_id": "d3_traj_0_s2026",
+      "v1_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "invalid_packets": 0,
+          "seq_gaps": 0,
+          "total_packets": 2
+        },
+        "version": 1
+      },
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 3,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 4,
+          "n_check_z": 4,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    },
+    {
+      "trajectory_id": "d3_traj_1_s2027",
+      "v1_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "invalid_packets": 0,
+          "seq_gaps": 0,
+          "total_packets": 2
+        },
+        "version": 1
+      },
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 3,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 4,
+          "n_check_z": 4,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    },
+    {
+      "trajectory_id": "d3_traj_2_s2028",
+      "v1_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "invalid_packets": 0,
+          "seq_gaps": 0,
+          "total_packets": 2
+        },
+        "version": 1
+      },
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 3,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 4,
+          "n_check_z": 4,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    }
+  ],
+  "packet_v2_approval_status": "proposed_candidate_contract_pending_rtl_review",
+  "profile_id": "rotated_surface_d3",
+  "rounds": 2,
+  "rtl_support_boundary": {
+    "d3_rtl_existing_v1_contract": true,
+    "d5_rtl_supported": false,
+    "evaluation_mode": "software_boundary_only"
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "shots_per_seed": 64,
+  "software_versions": {
+    "numpy": "2.6.0",
+    "python": "3.13.9",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qiskit_ibm_runtime": "0.53.0",
+    "scipy": "1.18.1"
+  },
+  "source_git_sha": "5417ba792a9735deeabf15b701adc7571eb9e8b2",
+  "trajectory_hashes": [
+    "1a69b579936183c5302f3e3474627cb07158f0a47b7988c759535c78b4ebcf99",
+    "44b32f37ec8ccc572a6ccd2ebd6483970f6753625c6ad11821ec393811493c61",
+    "08ad1962a80972cbd7b2b89a2727206d2ebd74610b2dd033bf586f96d66e9d56"
+  ],
+  "truth_sidecar_separated": true
+}

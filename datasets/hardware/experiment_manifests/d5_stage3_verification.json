@@ -1,0 +1,148 @@
+{
+  "calibration_snapshot_hash": "b8bfa37cdf5bf60eed092e5c6cf4d5410d33abacd3d4da799714427192897528",
+  "distance": 5,
+  "execution_class": "hardware-informed simulation",
+  "manifest_type": "stage3_experiment_manifest_v1",
+  "matched_decoder_comparison": [
+    {
+      "config_name": "static_uniform",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.01,
+      "total_shots": 192,
+      "weight_commits": 0,
+      "x_ler_mean_over_trajectories": 0.11458333333333333,
+      "x_ler_pooled_shots": 0.11458333333333333,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.09895833333333333,
+      "z_ler_pooled_shots": 0.09895833333333333,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    {
+      "config_name": "calibration_initialized",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.00814,
+      "total_shots": 192,
+      "weight_commits": 0,
+      "x_ler_mean_over_trajectories": 0.11458333333333333,
+      "x_ler_pooled_shots": 0.11458333333333333,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.09895833333333333,
+      "z_ler_pooled_shots": 0.09895833333333333,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    },
+    {
+      "config_name": "adaptive_online",
+      "decoder_boundary": "software_css_lookup_proxy",
+      "n_independent_trajectories": 3,
+      "prior_p_final": 0.07263208333333333,
+      "total_shots": 192,
+      "weight_commits": 3,
+      "x_ler_mean_over_trajectories": 0.11458333333333333,
+      "x_ler_pooled_shots": 0.11458333333333333,
+      "x_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ],
+      "z_ler_mean_over_trajectories": 0.09895833333333333,
+      "z_ler_pooled_shots": 0.09895833333333333,
+      "z_traj_nonzero_wilson95": [
+        0.4385029682449546,
+        1.0
+      ]
+    }
+  ],
+  "n_independent_trajectories": 3,
+  "packet_roundtrip_checks": [
+    {
+      "trajectory_id": "d5_traj_0_s2026",
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 5,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 12,
+          "n_check_z": 12,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    },
+    {
+      "trajectory_id": "d5_traj_1_s2027",
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 5,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 12,
+          "n_check_z": 12,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    },
+    {
+      "trajectory_id": "d5_traj_2_s2028",
+      "v2_validation": {
+        "error": "",
+        "is_valid": true,
+        "stats": {
+          "distance": 5,
+          "dropout_packets": 0,
+          "invalid_packets": 0,
+          "n_check_x": 12,
+          "n_check_z": 12,
+          "total_packets": 2
+        },
+        "version": 2
+      }
+    }
+  ],
+  "packet_v2_approval_status": "proposed_candidate_contract_pending_rtl_review",
+  "profile_id": "rotated_surface_d5",
+  "rounds": 2,
+  "rtl_support_boundary": {
+    "d3_rtl_existing_v1_contract": false,
+    "d5_rtl_supported": false,
+    "evaluation_mode": "software_boundary_only"
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "shots_per_seed": 64,
+  "software_versions": {
+    "numpy": "2.6.0",
+    "python": "3.13.9",
+    "qiskit": "2.6.3",
+    "qiskit_aer": "0.18.4",
+    "qiskit_ibm_runtime": "0.53.0",
+    "scipy": "1.18.1"
+  },
+  "source_git_sha": "5417ba792a9735deeabf15b701adc7571eb9e8b2",
+  "trajectory_hashes": [
+    "673ff89a46e7da0e67ef01e4367d6c0f0889e9db1ceea3b444193268eea8bb67",
+    "bb8b4698b98a2b16b1729916172651438f73801018be41524759a249b8f3a1c1",
+    "b0e7d61ea629f020e50e5c86224eecfb1314ef227d48ff2e59a9b51d25280e77"
+  ],
+  "truth_sidecar_separated": true
+}
