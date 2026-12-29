@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from typing import Any, Optional
 import uuid
 
@@ -33,8 +34,14 @@ class AerExecutionBackend(QuantumExecutionBackend):
         circuit_hash: str,
         noise_model: Optional[Any] = None,
     ) -> ExecutionResult:
+        # Hash-mix integer seeds so consecutive trajectory seeds (e.g. 2026, 2027, 2028)
+        # do not trigger Qiskit Aer 0.18.4's consecutive-seed shot overlap bug.
+        aer_seed = int.from_bytes(
+            hashlib.sha256(f"avid-aer-seed:{int(seed)}".encode("utf-8")).digest()[:4],
+            "big",
+        ) & 0x7FFFFFFF
         sim = AerSimulator(noise_model=noise_model, method=self.method)
-        job = sim.run(circuit, shots=shots, seed_simulator=seed)
+        job = sim.run(circuit, shots=shots, seed_simulator=aer_seed)
         counts = {str(k): int(v) for k, v in job.result().get_counts().items()}
         return ExecutionResult(
             execution_class=self.execution_class,
@@ -48,6 +55,7 @@ class AerExecutionBackend(QuantumExecutionBackend):
             noise_or_hamiltonian_meta={
                 "aer_method": self.method,
                 "seed_simulator": int(seed),
+                "aer_derived_seed": aer_seed,
                 "has_noise_model": noise_model is not None,
             },
         )

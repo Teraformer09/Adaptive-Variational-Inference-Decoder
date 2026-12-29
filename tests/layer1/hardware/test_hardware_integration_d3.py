@@ -109,3 +109,24 @@ def test_runtime_rejects_local_aer_noise_model() -> None:
     be = IBMRuntimeExecutionBackend(dry_run=True)
     with pytest.raises(ValueError, match="does not accept local Aer noise_model"):
         be.run_circuit(QuantumCircuit(1), shots=10, seed=1, circuit_hash="abc", noise_model=SimpleNamespace())
+
+
+def test_aer_consecutive_seeds_are_statistically_independent() -> None:
+    from simulation.stimulus.hardware.backends.aer_backend import AerExecutionBackend
+
+    profile = load_code_profile(3)
+    cal = load_calibration_from_json(FIXTURE_D3)
+    spec = SurfaceCodeCircuitSpec(
+        profile_id=profile.profile_id, distance=3, rounds=3,
+        logical_basis="Z", initial_logical_bit=0, ancilla_strategy="one_per_check",
+    )
+    built = build_surface_code_circuit(profile, spec)
+    nm = build_noise_model_from_calibration(cal, gate_scale=0.0, readout_scale=1.0)
+    be = AerExecutionBackend()
+    r1 = be.run_circuit(built.circuit, shots=256, seed=2026, circuit_hash=built.logical_circuit_hash, noise_model=nm.noise_model)
+    r2 = be.run_circuit(built.circuit, shots=256, seed=2027, circuit_hash=built.logical_circuit_hash, noise_model=nm.noise_model)
+    r1_rep = be.run_circuit(built.circuit, shots=256, seed=2026, circuit_hash=built.logical_circuit_hash, noise_model=nm.noise_model)
+    assert r1.raw_counts == r1_rep.raw_counts
+    overlap = len(set(r1.raw_counts) & set(r2.raw_counts))
+    # Must NOT suffer Qiskit Aer 0.18.4's near-100% consecutive-seed overlap
+    assert overlap < int(0.8 * min(len(r1.raw_counts), len(r2.raw_counts)))
