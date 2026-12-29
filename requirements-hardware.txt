@@ -1,0 +1,16 @@
+# AVID Layer 1 Quantum Hardware Integration Dependencies (Stages 1 & 2)
+# NOTE: Qiskit Pulse (qiskit.pulse) was removed in Qiskit SDK 2.0.
+# IBM Quantum hardware access uses Qiskit Runtime ISA circuits only.
+# Pulse-physics Hamiltonian simulation is isolated behind
+# simulation/stimulus/hardware/pulse_physics/dynamics_backend.py.
+qiskit>=2.0,<3.0
+qiskit-aer>=0.15
+qiskit-ibm-runtime>=0.30
+numpy>=1.26
+scipy>=1.11
+PyYAML>=6.0
+pytest>=8.0
+
+# Optional isolated pulse-dynamics backend (install in separate venv if pinned
+# qiskit-dynamics conflicts with the active Qiskit 2.x Runtime environment):
+# qiskit-dynamics>=0.5

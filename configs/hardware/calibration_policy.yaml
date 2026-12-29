@@ -1,0 +1,10 @@
+# Hardware Calibration Normalization Policy (Layer 1 — WP 1.2)
+schema_version: "1.0.0"
+contract_id: "hardware_calibration_v1"
+readout_row_sum_tol: 1.0e-9
+max_error_rate: 1.0
+min_error_rate: 0.0
+allow_missing_optional_properties: true
+require_explicit_unknown_fields_list: true
+forbid_crosstalk_inference_from_scalar_gate_error: true
+snapshot_hash_algorithm: "sha256"

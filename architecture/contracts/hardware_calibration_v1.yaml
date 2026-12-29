@@ -1,0 +1,30 @@
+# AVID Layer 1 Hardware Integration Contract — Normalized Calibration Snapshot
+schema_version: "1.0.0"
+contract_id: "hardware_calibration_v1"
+
+required_top_level_fields:
+  - schema_version
+  - backend_name
+  - backend_version
+  - source_type            # "ibm_runtime_live" | "offline_fixture" | "synthetic_calibration"
+  - captured_at_utc        # ISO-8601 UTC timestamp
+  - n_qubits
+  - basis_gates
+  - qubits                 # list of per-qubit normalized records (t1_s, t2_s, frequency_hz, readout_assignment_matrix, unknown_fields)
+  - gate_properties        # list of per-instruction/qubit-tuple records (gate, qubits, error_rate, duration_s, provenance)
+  - coupling_edges         # list of directed/undirected edges with gate_name, duration_s, error_rate
+  - unknown_fields         # explicit list of unavailable provider properties (never silently zeroed/fabricated)
+  - snapshot_hash          # SHA-256 over canonical JSON excluding snapshot_hash
+
+units:
+  duration: "seconds"
+  t1_t2: "seconds"
+  frequency: "hertz"
+  error_rate: "dimensionless_probability_in_[0,1]"
+  readout_assignment_matrix: "2x2 row-stochastic P(meas|prep)"
+
+invariants:
+  - "No IBM Quantum API tokens, account keys, or secrets may ever appear in a snapshot or YAML file."
+  - "Every probability p must satisfy 0.0 <= p <= 1.0; readout matrix rows must sum to 1.0 within 1e-9."
+  - "Physical ZZ, XX, and XZ crosstalk strengths are NOT inferred from scalar ECR/CX/CZ gate error rates."
+  - "Missing provider properties must be recorded explicitly as null and listed in unknown_fields."
