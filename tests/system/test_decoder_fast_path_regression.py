@@ -18,7 +18,12 @@ def test_decoder_fast_path_deterministic_and_shadow_bank_atomic():
 
     r1 = decode_xz_fusion(prof, sx, sz, w, w, max_iter=5)
     r2 = decode_xz_fusion(prof, sx, sz, w, w, max_iter=5)
-    assert r1 == r2
+    assert r1.keys() == r2.keys()
+    for k in r1:
+        if isinstance(r1[k], np.ndarray):
+            assert np.array_equal(r1[k], r2[k])
+        else:
+            assert r1[k] == r2[k]
     assert r1["flip_logical_x"] in (0, 1)
     assert r1["flip_logical_z"] in (0, 1)
 
