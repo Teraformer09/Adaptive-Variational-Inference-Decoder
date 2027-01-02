@@ -1,0 +1,320 @@
+...................
+=== gap by syndrome: uniform (oracle weights) ===
+LER 5.742%   Bayes optimum 5.708%   gap 0.034 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x09   0.000722    0    1   True   0.000531   0.000190   0.000341
+syndromes where the decoder's class differs from MAP: ['0x7', '0x9', '0xd', '0xe']
+syndromes where the correction does not match the syndrome: []
+.
+=== gap by syndrome: Z3 burst (oracle weights) ===
+LER 5.985%   Bayes optimum 5.708%   gap 0.277 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x0e   0.002397    1    0   True   0.001797   0.000600   0.001198
+0x02   0.032554    1    0   True   0.016587   0.015967   0.000620
+0x08   0.017140    1    0   True   0.008874   0.008266   0.000608
+0x09   0.000710    0    1   True   0.000513   0.000197   0.000317
+0x0b   0.000551    1    0   True   0.000291   0.000260   0.000030
+syndromes where the decoder's class differs from MAP: ['0x2', '0x8', '0x9', '0xb', '0xe']
+syndromes where the correction does not match the syndrome: []
+.
+=== gap by syndrome: Z4Z5 burst (oracle weights) ===
+LER 5.862%   Bayes optimum 5.708%   gap 0.154 points
+ synd      P(s)  MAP  dec  valid       fail        min     excess
+0x01   0.017729    0    1   True   0.009463   0.008266   0.001198
+0x09   0.000710    0    1   True   0.000513   0.000197   0.000317
+0x0d   0.000569    0    1   True   0.000297   0.000272   0.000024
+syndromes where the decoder's class differs from MAP: ['0x1', '0x9', '0xd']
+syndromes where the correction does not match the syndrome: []
+.......
+
+Burst-strength sweep, LER (%), real RTL osd_mode=1 K=3  ->  /home/tirthahaque/avid_e2e_gcs/tests/unit/artifacts/burst_strength_sweep.png
+
+Z3 burst
+p_burst                 0.01    0.02    0.04    0.06    0.08    0.12    0.16    0.20
+static                  5.74    5.78    5.85    5.92    5.99    6.12    6.26    6.40
+oracle                  5.74    5.78    5.85    5.92    5.99    6.12    6.26    6.40
+16-bin (AVID)           5.74    5.78    5.85    5.92   11.88   15.49   19.03   22.58
+32-bin (proposed)       5.74    5.78    5.85    5.92    5.99    6.12    6.13    6.40
+optimum                 5.71    5.71    5.71    5.71    5.71    5.71    5.71    5.71
+
+Z4Z5 burst
+p_burst                 0.01    0.02    0.04    0.06    0.08    0.12    0.16    0.20
+static                  5.74    6.61    8.35   10.08   11.82   15.30   18.77   22.24
+oracle                  5.74    6.61    5.82    5.83    5.86    5.93    6.00    6.07
+16-bin (AVID)           5.74    6.61    8.35   10.08    5.92    5.93    6.00    6.07
+32-bin (proposed)       5.74    6.61    8.35    5.87    5.86    5.93    6.00    6.07
+optimum                 5.71    5.71    5.71    5.71    5.71    5.71    5.71    5.71
+
+.......
+
+Burst-location sweep, extra LER over optimum (pp), p=0.08  ->  /home/tirthahaque/avid_e2e_gcs/tests/unit/artifacts/burst_location_sweep.png
+burst     syn              static       16-bin (AVID)   32-bin (proposed)   top syndrome (share) of the worst decoder
+Z0        0x1                0.22                6.18                0.22   0x1 (95%)
+Z1        0x3                0.15                0.15                0.15   -
+Z2        0x2                0.28                6.18                0.28   0x2 (96%)
+Z3        0x4                0.28                6.18                0.28   0x4 (96%)
+Z4        0x6                0.03                0.03                0.03   -
+Z5        0x2                0.28                6.18                0.28   0x2 (96%)
+Z6        0x4                0.28                6.18                0.28   0x4 (96%)
+Z7        0xc                0.15                0.15                0.15   -
+Z8        0x8                0.22                6.18                0.22   0x8 (95%)
+Z0Z1      0x2                6.11                0.21                0.21   0x2 (96%)
+Z1Z2      0x1                6.17                0.21                0.21   0x1 (96%)
+Z3Z4      0x2                6.11                0.21                0.21   0x2 (96%)
+Z4Z5      0x4                6.11                0.21                0.15   0x4 (96%)
+Z6Z7      0x8                6.17                0.21                0.21   0x8 (96%)
+Z7Z8      0x4                6.11                0.21                0.15   0x4 (96%)
+Z0Z3      0x5                0.09                0.09                0.09   -
+Z3Z6      0x0                0.03                0.03                0.03   -
+Z1Z4      0x5                0.09                0.09                0.09   -
+Z4Z7      0xa                0.09                0.09                0.09   -
+Z2Z5      0x0                0.03                0.03                0.03   -
+Z5Z8      0xa                0.09                0.09                0.09   -
+
+.F................................... [ 18%]
+...............................................ss..........
+=== label budget, Z3 burst (p=0.08), W=4096, 20 repeats, 9s ===
+optimum 5.71%   right weights 5.99%   wrong alias 11.94%   threshold 8.96%
+repo 16-bin fit on same windows: mean 11.92%
+     N  mean LER   +-95%  wrong alias  overhead   cost us
+     0      5.99    0.00          0%      0.0%   pending
+    64      5.99    0.00          0%      1.5%   pending
+   256      5.98    0.01          0%      5.9%   pending
+.
+=== label budget, Z4Z5 burst (p=0.08), W=4096, 20 repeats, 9s ===
+optimum 5.71%   right weights 5.86%   wrong alias 11.82%   threshold 8.84%
+repo 16-bin fit on same windows: mean 5.90%
+     N  mean LER   +-95%  wrong alias  overhead   cost us
+     0     11.82    0.00        100%      0.0%   pending
+    64      7.66    1.22         30%      1.5%   pending
+   256      6.47    0.80         10%      5.9%   pending
+.s.......... [ 36%]
+FF.......................................
+=== OSD-0 table floor: uniform ===
+Bayes optimum 5.708%   best any selection inside the table 5.742%
+  0x9: only class 1 offered, class 0 is likelier (74%); excess 0.0341 pts
+.
+=== OSD-0 table floor: Z3 burst ===
+Bayes optimum 5.708%   best any selection inside the table 5.859%
+  0x9: only class 1 offered, class 0 is likelier (72%); excess 0.0317 pts
+  0xE: only class 0 offered, class 1 is likelier (75%); excess 0.1198 pts
+.
+=== OSD-0 table floor: Z4Z5 burst ===
+Bayes optimum 5.708%   best any selection inside the table 5.740%
+  0x9: only class 1 offered, class 0 is likelier (72%); excess 0.0317 pts
+.................
+=== label readout noise, Z4Z5 burst, 30 repeats, 206s ===
+optimum 5.71%   right weights 5.86%   wrong alias 11.82%   threshold 8.84%
+    q     N |        naive LER  wrong |        aware LER  wrong
+ 0.00    64 |    7.85 +- 1.02    33% |    7.85 +- 1.02    33%
+ 0.00   256 |    6.67 +- 0.74    13% |    6.67 +- 0.74    13%
+ 0.00   512 |    6.27 +- 0.54     7% |    6.27 +- 0.54     7%
+ 0.00  1024 |    6.07 +- 0.39     3% |    6.07 +- 0.39     3%
+ 0.01    64 |    8.64 +- 1.08    47% |    7.85 +- 1.02    33%
+ 0.01   256 |    7.67 +- 0.99    30% |    6.87 +- 0.80    17%
+ 0.01   512 |    7.08 +- 0.86    20% |    6.27 +- 0.54     7%
+ 0.01  1024 |    6.28 +- 0.54     7% |    6.07 +- 0.39     3%
+ 0.03    64 |   10.04 +- 0.99    70% |    8.06 +- 1.04    37%
+ 0.03   256 |    8.86 +- 1.08    50% |    6.28 +- 0.54     7%
+ 0.03   512 |    8.86 +- 1.08    50% |    6.27 +- 0.54     7%
+ 0.03  1024 |    8.08 +- 1.04    37% |    6.07 +- 0.39     3%
+ 0.05    64 |   10.43 +- 0.91    77% |    8.25 +- 1.06    40%
+ 0.05   256 |   10.45 +- 0.91    77% |    6.87 +- 0.81    17%
+ 0.05   512 |   10.64 +- 0.86    80% |    6.87 +- 0.81    17%
+ 0.05  1024 |   10.64 +- 0.86    80% |    6.27 +- 0.54     7%
+ 0.10    64 |   10.64 +- 0.86    80% |    7.86 +- 1.02    33%
+ 0.10   256 |   11.43 +- 0.54    93% |    7.66 +- 0.99    30%
+ 0.10   512 |   11.82 +- 0.00   100% |    6.86 +- 0.81    17%
+ 0.10  1024 |   11.82 +- 0.00   100% |    6.28 +- 0.54     7%
+ 0.50    64 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50   256 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50   512 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+ 0.50  1024 |   11.82 +- 0.00   100% |   11.82 +- 0.00   100%
+............ [ 55%]
+...........................
+
+Exact LER (%), real RTL, osd_mode=1, K=3
+truth                     static   oracle Z4Z5     oracle Z3    L-BFGS fit    L-BFGS + l Bayes optimum
+S1 (uniform)                5.74          5.74          5.74          5.74          5.74          5.71
+S2 (Z4Z5 burst)            11.82          5.86         11.82          5.92          5.86          5.71
+S3 (Z3 burst)               5.99         11.94          5.99         11.88          5.99          5.71
+
+.......
+
+labeled fit vs oracle weights (RTL, exact LER %)
+S1 (uniform)       labeled   5.74   oracle   5.74
+S2 (Z4Z5 burst)    labeled   5.86   oracle   5.86
+S3 (Z3 burst)      labeled   5.99   oracle   5.99
+..............
+=== weight search: uniform (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 1s ===
+oracle weights LER 5.742%   best found 5.742%   Bayes optimum 5.708%
+best weights (Q7.8): [895, 822, 895, 822, 765, 822, 895, 822, 895]   oracle weights: [895, 822, 895, 822, 765, 822, 895, 822, 895]
+distinct decision tables reached: 268
+syndromes where the best table still differs from MAP: ['0x7', '0x9', '0xd', '0xe']
+syndromes where NO visited table ever chose the MAP class: ['0x9', '0xe']
+most MAP-like table reached: LER 5.742%
+.
+=== weight search: Z3 burst (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 1s ===
+oracle weights LER 5.985%   best found 5.859%   Bayes optimum 5.708%
+best weights (Q7.8): [1601, 506, 1875, 1607, 223, 1869, 407, 702, 2083]   oracle weights: [895, 822, 895, 549, 765, 822, 895, 822, 895]
+distinct decision tables reached: 271
+syndromes where the best table still differs from MAP: ['0x9', '0xe']
+syndromes where NO visited table ever chose the MAP class: ['0x9', '0xe']
+most MAP-like table reached: LER 5.859%
+.
+=== weight search: Z4Z5 burst (p=0.08), K=3, osd_mode=1, 1501 RTL evaluations, 1s ===
+oracle weights LER 5.862%   best found 5.740%   Bayes optimum 5.708%
+best weights (Q7.8): [1361, 167, 831, 1912, 638, 161, 860, 818, 527]   oracle weights: [895, 822, 895, 822, 303, 303, 895, 822, 895]
+distinct decision tables reached: 266
+syndromes where the best table still differs from MAP: ['0x9']
+syndromes where NO visited table ever chose the MAP class: ['0x9']
+most MAP-like table reached: LER 5.740%
+.
+=== syndrome 0x09, uniform noise (p=0.01 everywhere) ===
+class 0 total 0.000531   class 1 total 0.000190   (P(s) = 0.000722)
+  pattern (qubits)  class          P  share of class
+         [1, 4, 7]      0   0.000170           32.1%
+         [0, 3, 7]      0   0.000088           16.5%
+         [1, 5, 8]      0   0.000088           16.5%
+            [0, 8]      1   0.000086           45.3%
+         [0, 6, 7]      0   0.000086           16.2%
+         [1, 2, 8]      0   0.000086           16.2%
+most likely single pattern is in class 0; most likely class is 0  -> not degeneracy
+..................... [ 73%]
+........................................................................ [ 92%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+___________________ test_reconciliation_manifest_and_claims ____________________
+
+    def test_reconciliation_manifest_and_claims() -> None:
+        man = json.loads((HANDOVER_DIR / "reconciliation_sha256_manifest.json").read_text(encoding="utf-8"))
+        for fname, meta in man["files"].items():
+            p = HANDOVER_DIR / fname
+            assert p.is_file(), f"Missing reconciliation artifact: {p}"
+>           assert _sha256(p) == meta["sha256"], f"Hash mismatch: {fname}"
+E           AssertionError: Hash mismatch: calibration_claims_reconciliation.csv
+E           assert '900033d7ebef...adb0b334833af' == 'd5bdda0069aa...0d9cbea039aa9'
+E             
+E             - d5bdda0069aae51a9f9d139830bded90b5347ce3a1c3045d2ae0d9cbea039aa9
+E             + 900033d7ebef4b58a8a0abd5e583a1331665282f72b25bfc033adb0b334833af
+
+tests/unit/test_calibration_claims_reconciliation.py:21: AssertionError
+__________________ test_cli_dry_run_reports_modes_and_bridge ___________________
+
+    def test_cli_dry_run_reports_modes_and_bridge() -> None:
+>       res = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "scripts" / "run_m2_principal_comparison.py"), "--dry-run"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+
+tests/unit/test_m2_principal_comparison.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['/usr/bin/python3', '/home/tirthahaque/avid_e2e_gcs/scripts/run_m2_principal_comparison.py', '--dry-run'],)
+kwargs = {'cwd': '/home/tirthahaque/avid_e2e_gcs', 'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/tirthahaque/avid_e2e_gcs/scripts/run_m2_principal_comparison.py', '--dry-run']' returned non-zero exit status 1.
+
+/usr/lib/python3.12/subprocess.py:571: CalledProcessError
+_______________ test_archived_m2_handover_outputs_match_manifest _______________
+
+    def test_archived_m2_handover_outputs_match_manifest() -> None:
+        out_dir = REPO_ROOT / "release" / "AVID_UNIFIED_RC_2026-12-18" / "HANDOVER_WEEK3" / "principal_comparison"
+        manifest_p = out_dir / "sha256_manifest.json"
+        assert manifest_p.is_file(), f"Missing archived manifest: {manifest_p}"
+        manifest = json.loads(manifest_p.read_text(encoding="utf-8"))
+        assert manifest["record_count"] > 0
+        for name, meta in manifest["outputs"].items():
+            p = out_dir / name
+            assert p.is_file(), f"Missing archived output: {p}"
+>           assert m2cmp.sha256_file(p) == meta["sha256"], f"SHA-256 mismatch on {name}"
+E           AssertionError: SHA-256 mismatch on summary.csv
+E           assert '057dafc61874...71379a4e428d5' == '5c7ef6bb91cf...064d7ec4c748e'
+E             
+E             - 5c7ef6bb91cfa4e0ac64ea02d6282ddd79efdff4063905d919f064d7ec4c748e
+E             + 057dafc6187417c0bc659ed677fecffe1be49766ec02f52f2ce71379a4e428d5
+
+tests/unit/test_m2_principal_comparison.py:51: AssertionError
+=============================== warnings summary ===============================
+../.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63
+  /home/tirthahaque/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+    warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_calibration_claims_reconciliation.py::test_reconciliation_manifest_and_claims
+FAILED tests/unit/test_m2_principal_comparison.py::test_cli_dry_run_reports_modes_and_bridge
+FAILED tests/unit/test_m2_principal_comparison.py::test_archived_m2_handover_outputs_match_manifest
+3 failed, 385 passed, 3 skipped, 1 warning in 481.30s (0:08:01)
+V4_PYTEST_RC=1

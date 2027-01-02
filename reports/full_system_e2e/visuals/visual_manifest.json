@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "circuit_d3": {
+      "distance": 3,
+      "profile_hash": "919034dfd3bad035c9a666160671961311d92fea2ae55f6f19e60bec77a0f3ff",
+      "n_data": 9,
+      "n_x_checks": 4,
+      "n_z_checks": 4,
+      "logical_X": [
+        0,
+        3,
+        6
+      ],
+      "logical_Z": [
+        0,
+        1,
+        2
+      ],
+      "svg": "/tmp/e2e_out/visuals/circuit_d3_rotated_surface.svg",
+      "png": "/tmp/e2e_out/visuals/circuit_d3_rotated_surface.png"
+    },
+    "circuit_d5": {
+      "distance": 5,
+      "profile_hash": "9ac663655c0975d1ad8c9ac3bf1a4132f4e759625953d5d18b40be9ab793c540",
+      "n_data": 25,
+      "n_x_checks": 12,
+      "n_z_checks": 12,
+      "logical_X": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ],
+      "logical_Z": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "svg": "/tmp/e2e_out/visuals/circuit_d5_rotated_surface.svg",
+      "png": "/tmp/e2e_out/visuals/circuit_d5_rotated_surface.png"
+    },
+    "pulse": {
+      "n_scheduled_ops": 11,
+      "n_overlapping_ops": 10,
+      "round_duration_ns": 1230.0,
+      "svg": "/tmp/e2e_out/visuals/pulse_waveforms_and_schedule.svg",
+      "png": "/tmp/e2e_out/visuals/pulse_waveforms_and_schedule.png"
+    },
+    "architecture": {
+      "svg": "/tmp/e2e_out/visuals/avid_full_pipeline_architecture.svg",
+      "png": "/tmp/e2e_out/visuals/avid_full_pipeline_architecture.png"
+    },
+    "qasm": {
+      "note": "QASM export skipped: SurfaceCodeCircuitSpec.__init__() got an unexpected keyword argument 'initial_state'"
+    }
+  },
+  "sha256": {
+    "/tmp/e2e_out/visuals/avid_full_pipeline_architecture.png": "0637591844e64b094593390ac4f600fbd714882ae91c5be36fa3c7eafac612e9",
+    "/tmp/e2e_out/visuals/avid_full_pipeline_architecture.svg": "fa00a46cc3aa7a1080d8aa04adc3a56870dd79e6b6fc0c19b31426ddecf03093",
+    "/tmp/e2e_out/visuals/circuit_d3_rotated_surface.png": "edb3b76e603df57b944783a5810bd80b0fa6c1306ea30cee221c36655ee7661f",
+    "/tmp/e2e_out/visuals/circuit_d3_rotated_surface.svg": "3a09107302aeeae41d6228ef3dcc97ea8779be3cf4fec0e485c8b84b2823c22d",
+    "/tmp/e2e_out/visuals/circuit_d5_rotated_surface.png": "43f0e38d99f1586ce8531ace1016fe958aedbf9b5706e31ba19994aa41eb35fd",
+    "/tmp/e2e_out/visuals/circuit_d5_rotated_surface.svg": "b8311814c8b352071a7d26d99a8441e1cef46fa762e7c81ad505da14b536a43b",
+    "/tmp/e2e_out/visuals/pulse_waveforms_and_schedule.png": "de4acac5781bb1204a2bf8f46072f3038ad199ec5a23f605ee75018b856ee82e",
+    "/tmp/e2e_out/visuals/pulse_waveforms_and_schedule.svg": "135cb2c84a23b18f2f49d6ff997a04262cda4894416316ad3b976f607cd88dbb"
+  }
+}

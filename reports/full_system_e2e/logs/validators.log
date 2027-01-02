@@ -1,0 +1,33 @@
+--- tools/validate_repository.py ---
+[PASS] Repository structure, single-source documentation, and link hygiene verified.
+--- tools/verify_provenance.py ---
+[PASS] Provenance verified: run_id=avid_v1_integration_20261110_204636_s2026, simulator=cpp_cycle_exact_reference_fallback, r2d2_bin_sha256=3c1447653d07b159...
+--- tools/verify_requirements.py ---
+[PASS] Verified 4 requirements in requirements_traceability.yaml.
+--- tools/validate_architecture.py ---
+...............................
+----------------------------------------------------------------------
+Ran 31 tests in 27.077s
+
+OK
+[PASS] C++ DMA Ring Ownership & 64-bit Packet Codec Test
+[PASS] C++ Exact 16-State Joint-DP Gradient vs Finite-Diff (max_err=3.77e-09)
+[PASS] C++ Cycle-Accurate Q7.8 BP Engine (17 cycles = 68 ns @ K=3) & Weight Bank Test
+[PASS] C++ 16-Round Sliding-Subwindow Fast Burst Detector (lag=9 <= 20 rounds)
+[PASS] C++ Trained R2D2 V2 (82-D, 4ac023567ee1...) + V1 Compat Loaded (5 distinct V1 actions)
+[PASS] Causal Scheduler 64-Entry Commit Queue (D > W non-starving & newest-due arbitration)
+[PASS] C++ 32-State Hybrid Calibration Fit & Gradient (max_err=4.90e-10, single Z3=0.0679 vs pair Z4Z5=0.0665)
+[ALL C++ BASELINE TESTS PASSED]
+[avid_daemon] Controller=R2D2-V2 obs_dim=82 ckpt=../../checkpoints/v2/r2d2_v2_trained.bin sha256=4ac023567ee12819a8a2ebf62587614c938853692fe8c801c1f50a8aa45da8da
+[avid_daemon] Self-test passed: epochs=2 swap_cnt=3 nll=0.7144 elapsed=187.02 us
+=================================================================
+  AVID Baseline Architecture Gate Validator (A01-A09 / Q01-Q21)
+=================================================================
+[PASS] All 35 required contracts, specs, configs, and RTL files present.
+[PASS] All 6 Python mathematical & architectural verification suites passed.
+=================================================================
+  [ALL GATES PASSED] AVID Baseline Architecture Verified 100%
+=================================================================
+--- scripts/validate_code_profiles.py ---
+[PASS] d=3 profile_hash=919034dfd3bad035c9a666160671961311d92fea2ae55f6f19e60bec77a0f3ff ranks=(4,4) k=None
+[PASS] d=5 profile_hash=9ac663655c0975d1ad8c9ac3bf1a4132f4e759625953d5d18b40be9ab793c540 ranks=(12,12) k=None

@@ -1,0 +1,23 @@
+{
+  "commit": "7590695",
+  "artifacts": {
+    "reports/full_system_e2e/FULL_SYSTEM_STAGE_LAYER_REPORT.md": "3708869730e4bb5ec754b467fcbf602ab533118eb73cb4ff5a0b19b005a7f129",
+    "reports/full_system_e2e/junit/avid_stage6b_junit.xml": "f10c55871c224ce33598fa5533a11e69a3aedac9b1a1a438a971162dd3b40b38",
+    "reports/full_system_e2e/junit/v4_all_junit.xml": "8eeeace528785d842f2ff7348431be51391d662b26d908ec73080094ecc3e18b",
+    "reports/full_system_e2e/logs/head.txt": "4494298b1200de40305cf31e17ebf1ef16c74e30776a949b965c7006b409d48c",
+    "reports/full_system_e2e/logs/publication_gate.log": "24991cc638c33b69b23622c4b9d43374aa16f05a2bfba149c31c19c6fa6720dd",
+    "reports/full_system_e2e/logs/research_results_tree.txt": "f636850046425244d7fa261564a18198e18cf2d0df8b5890fd92f27c2bb318f4",
+    "reports/full_system_e2e/logs/v4_all_pytest.log": "6e0b535fce9c140fda847fc717472ec390f93cfbfa372739774467bddadae314",
+    "reports/full_system_e2e/logs/validators.log": "a1db2307b801179b9441272cc0b1466d0f052be334bf5bb9123adfe2a56c5c00",
+    "reports/full_system_e2e/logs/visuals.log": "2bbdea19f8d9c19d94e40c294a4f8760ab8b9be90f53738d3e3255fbaa59285d",
+    "reports/full_system_e2e/visuals/avid_full_pipeline_architecture.png": "0637591844e64b094593390ac4f600fbd714882ae91c5be36fa3c7eafac612e9",
+    "reports/full_system_e2e/visuals/avid_full_pipeline_architecture.svg": "fa00a46cc3aa7a1080d8aa04adc3a56870dd79e6b6fc0c19b31426ddecf03093",
+    "reports/full_system_e2e/visuals/circuit_d3_rotated_surface.png": "edb3b76e603df57b944783a5810bd80b0fa6c1306ea30cee221c36655ee7661f",
+    "reports/full_system_e2e/visuals/circuit_d3_rotated_surface.svg": "3a09107302aeeae41d6228ef3dcc97ea8779be3cf4fec0e485c8b84b2823c22d",
+    "reports/full_system_e2e/visuals/circuit_d5_rotated_surface.png": "43f0e38d99f1586ce8531ace1016fe958aedbf9b5706e31ba19994aa41eb35fd",
+    "reports/full_system_e2e/visuals/circuit_d5_rotated_surface.svg": "b8311814c8b352071a7d26d99a8441e1cef46fa762e7c81ad505da14b536a43b",
+    "reports/full_system_e2e/visuals/pulse_waveforms_and_schedule.png": "de4acac5781bb1204a2bf8f46072f3038ad199ec5a23f605ee75018b856ee82e",
+    "reports/full_system_e2e/visuals/pulse_waveforms_and_schedule.svg": "135cb2c84a23b18f2f49d6ff997a04262cda4894416316ad3b976f607cd88dbb",
+    "reports/full_system_e2e/visuals/visual_manifest.json": "69954cee74976b9bde134c459f51bf9bc0e7ce86b9527a6073ff9bb24177f5d5"
+  }
+}
