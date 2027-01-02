@@ -210,6 +210,10 @@ class MultimodalR2D2Agent:
         self.h = np.zeros(hidden_dim, dtype=np.float64)
         self.c = np.zeros(hidden_dim, dtype=np.float64)
         self.train_steps = 0
+        # Adam optimizer moments (essential for multimodal LSTM scale conditioning)
+        self._adam_keys = ("W_node", "W_edge", "W_lstm", "b_lstm", "W_val", "b_val", "W_adv", "b_adv")
+        self._adam_m = {k: np.zeros_like(getattr(self.online, k)) for k in self._adam_keys}
+        self._adam_v = {k: np.zeros_like(getattr(self.online, k)) for k in self._adam_keys}
 
     def reset_episode(self) -> None:
         self.h = np.zeros(self.hidden_dim, dtype=np.float64)
@@ -290,10 +294,19 @@ class MultimodalR2D2Agent:
         sc = 1.0 / max(k, 1)
         gnorm = float(np.sqrt(sum(float(np.sum((acc[nm] * sc) ** 2)) for nm in keys)))
         clip_sc = min(1.0, self.grad_clip / max(gnorm, 1e-12))
-        for nm in keys:
-            setattr(self.online, nm, getattr(self.online, nm) - self.lr * clip_sc * (acc[nm] * sc))
 
         self.train_steps += 1
+        b1, b2, eps = 0.9, 0.999, 1.0e-8
+        bc1 = 1.0 - b1 ** self.train_steps
+        bc2 = 1.0 - b2 ** self.train_steps
+        for nm in keys:
+            g = clip_sc * (acc[nm] * sc)
+            self._adam_m[nm] = b1 * self._adam_m[nm] + (1.0 - b1) * g
+            self._adam_v[nm] = b2 * self._adam_v[nm] + (1.0 - b2) * (g * g)
+            m_hat = self._adam_m[nm] / bc1
+            v_hat = self._adam_v[nm] / bc2
+            setattr(self.online, nm, getattr(self.online, nm) - self.lr * m_hat / (np.sqrt(v_hat) + eps))
+
         if self.train_steps % self.target_update_interval == 0:
             self.sync_target()
 

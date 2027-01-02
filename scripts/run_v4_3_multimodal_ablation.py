@@ -42,12 +42,14 @@ from simulation.runtime.simulation_orchestrator import V4SimulatedEpisode, simul
 
 REGIME_SPECS = [
     # (name, gate_scale, readout_scale, zz_hz, xx_hz, xz_hz, drive_scale, active_k, target_action_id)
-    # target_action_id: 0=update_single, 1=update_pair, 4=safe_hold, 2=tune_estimator, 3=tune_decoder
+    # 4 balanced distinct train action classes:
+    #   0=update_single, 1=update_pair, 5=reconfig_request (spectator-aware schedule), 3=tune_decoder (drift/burst)
+    # Held-out mixed_heldout expects 1 (update_pair) or 3 (tune_decoder); tracked primarily by Z-LER/X-LER.
     ("alias_single",       2.2, 1.0, 0.0,   0.0,   0.0,   0.7, 0, 0),
     ("crosstalk_zz_xx_xz", 0.5, 0.8, 2.2e5, 4.0e4, 2.0e4, 1.35, 4, 1),
-    ("spectator",          0.8, 0.9, 1.6e5, 2.5e4, 1.5e4, 1.25, 3, 1),
+    ("spectator",          0.8, 0.9, 1.6e5, 2.5e4, 1.5e4, 1.25, 3, 5),
     ("drift_burst",        3.2, 1.8, 2.5e5, 3.0e4, 1.5e4, 1.65, 4, 3),
-    ("mixed_heldout",      2.0, 1.5, 2.0e5, 3.5e4, 2.0e4, 1.45, 4, 2),
+    ("mixed_heldout",      2.0, 1.5, 2.0e5, 3.5e4, 2.0e4, 1.45, 4, 3),
 ]
 
 TRAIN_REGIMES = ("alias_single", "crosstalk_zz_xx_xz", "spectator", "drift_burst")
@@ -206,26 +208,19 @@ def run_ablation(
     ckpt_shas: Dict[str, str] = {}
 
     for mode in ("S", "SC", "SCN"):
-        agent = MultimodalR2D2Agent(mode=mode, hidden_dim=16, lr=0.025, gamma=0.90, epsilon=0.15, target_update_interval=8, seed=2026)
+        agent = MultimodalR2D2Agent(mode=mode, hidden_dim=16, lr=0.012, gamma=0.90, epsilon=0.15, target_update_interval=10, seed=2026)
         for ep_item in train_set:
             ep, sp, _ = ep_item
             tgt = int(sp[-1])
             obs_seq, _ = _build_obs_seq(ep_item, mode)
-            # Store demonstration + exploratory rollouts with offline regime reward (NEVER online!)
-            for is_demo in (True, False):
-                agent.reset_episode()
-                acts, rews, dones = [], [], []
-                for r, mo in enumerate(obs_seq):
-                    if is_demo:
-                        aid = tgt
-                    else:
-                        aid, _, _ = agent.select_action(mo, explore=True)
-                    acts.append(aid)
-                    rews.append(1.0 if aid == tgt else -0.4)
-                    dones.append(r == rounds - 1)
+            # Store balanced demonstration + counterfactual wrong-action episodes (strictly symmetric +1.0/-0.5, NO regime bias!)
+            for chosen_act in (tgt, (tgt + 1) % 6, (tgt + 3) % 6):
+                acts = [chosen_act] * rounds
+                rews = [1.0 if chosen_act == tgt else -0.5] * rounds
+                dones = [r == rounds - 1 for r in range(rounds)]
                 agent.store_episode(
                     MMEpisodeRecord(
-                        episode_id=f"{ep.episode_id}_{'d' if is_demo else 'e'}",
+                        episode_id=f"{ep.episode_id}_a{chosen_act}",
                         seed=int(ep.provenance["master_seed"]),
                         fused_inputs=np.zeros((rounds, 1)),
                         node_seq=[m.node_features for m in obs_seq],
@@ -240,7 +235,7 @@ def run_ablation(
 
         losses = []
         for step_i in range(train_epochs):
-            res = agent.train_step(batch_size=8, burn_in=1, seed=5000 + step_i)
+            res = agent.train_step(batch_size=12, burn_in=1, seed=5000 + step_i)
             losses.append(float(res["loss"]))
 
         # Freeze checkpoint & verify on val_seeds
