@@ -1,0 +1,30 @@
+# AVID V4 — Timestamped Control & Pulse Trace Contract (Output A)
+schema_version: "1.0.0"
+contract_id: "pulse_trace_v1"
+
+time_unit: "seconds"
+clock_domain: "monotonic_sim_ns"
+qiskit_pulse_required: false
+
+record_fields:
+  operation_id: "string (unique per scheduled operation)"
+  seq_id: "uint64 (strictly monotonic within trajectory)"
+  round_index: "int (>= 0, or -1 for state prep / final readout)"
+  circuit_version: "string"
+  qubits: "list[int]"
+  channel_id: "string (e.g., drive_q0, cr_q9_q0, meas_q9)"
+  gate_name: "string"
+  t_start_s: "float"
+  t_end_s: "float"
+  duration_s: "float"
+  waveform_type: "string ('constant' | 'gaussian' | 'drag' | 'zero' | 'readout_box')"
+  commanded_params: "dict (amplitude_hz, phase_rad, freq_hz, detuning_hz)"
+  delivered_params: "dict (distortion/calibration-modified signal; distinct from commanded)"
+  concurrent_ops: "list[str] (operation_ids overlapping in [t_start_s, t_end_s])"
+  signal_quality: "float in [0, 1]"
+  valid: "bool"
+  missing_fields: "list[str]"
+
+invariants:
+  - "Commanded and delivered parameters are stored separately; neither is a fault oracle."
+  - "Exact injected Pauli faults and Hamiltonian state trajectories are NEVER placed in pulse traces."

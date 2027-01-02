@@ -1,0 +1,16 @@
+schema_version: "1.0.0"
+backend: "scipy_midpoint_expm"
+qiskit_pulse_enabled: false
+time_unit: "seconds"
+default_cx_duration_s: 5.2e-7
+default_1q_duration_s: 5.6e-8
+default_meas_duration_s: 1.0e-6
+default_waveform: "gaussian"
+commanded_delivered_distortion:
+  enabled: true
+  gain_drift_std: 0.04
+  phase_jitter_rad: 0.02
+  freq_detuning_std_hz: 1.5e4
+default_timesteps: 24
+hermiticity_tol: 1.0e-12
+unitarity_tol: 1.0e-10

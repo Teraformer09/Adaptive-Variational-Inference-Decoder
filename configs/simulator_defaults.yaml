@@ -1,0 +1,11 @@
+schema_version: "1.0.0"
+default_distance: 3
+default_rounds: 3
+default_logical_basis: "Z"
+default_initial_logical_bit: 0
+default_ancilla_strategy: "one_per_check"
+default_schedule_mode: "sequential_css"
+default_shots: 128
+master_seed: 2026
+simulation_only: true
+ibm_runtime_enabled: false

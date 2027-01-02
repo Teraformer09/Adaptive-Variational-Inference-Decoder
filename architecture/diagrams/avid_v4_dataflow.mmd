@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant C as Code Profile
+  participant S as Dynamic Circuit + Pulse Sim
+  participant T as Telemetry Sync
+  participant L2 as Layer 2 (Graph Norm + Est + R2D2)
+  participant D as Decoder / Shadow Bank
+  participant E as Offline Evaluator
+  C->>S: Hx, Hz, logical X_L/Z_L, layout
+  S->>T: Output A (control trace, commanded & delivered)
+  S->>T: Output B (raw sX, sZ, dX, dZ, flags)
+  S-->>E: Hidden fault truth & regime label (isolated)
+  T->>L2: Aligned joint observation O_t = G(S_<=t, U_<=t)
+  L2->>L2: Bounded L-BFGS fit + R2D2 action a_t
+  L2->>D: Candidate Q7.8 weights (shadow bank)
+  D->>D: Bounds check + atomic commit at safe boundary
+  D->>E: Corrections & logical outcome

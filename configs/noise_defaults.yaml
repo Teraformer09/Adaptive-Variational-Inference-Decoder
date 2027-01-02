@@ -1,0 +1,11 @@
+schema_version: "1.0.0"
+single_qubit_base_p: 0.003
+readout_flip_base_p: 0.012
+reset_flip_base_p: 0.002
+ar1_rho: 0.85
+zz_crosstalk_hz_default: 1.8e5
+xx_crosstalk_hz_default: 3.0e4
+xz_crosstalk_hz_default: 1.5e4
+spectator_rate_default: 0.006
+burst_multiplier: 4.0
+enforce_no_double_counting: true

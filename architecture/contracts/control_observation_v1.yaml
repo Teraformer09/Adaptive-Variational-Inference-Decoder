@@ -1,0 +1,39 @@
+# AVID V4 — Control-Informed Joint Observation Contract (Layer 2A)
+schema_version: "1.0.0"
+contract_id: "control_observation_v1"
+
+streams:
+  syndrome_stream: "syndrome_packet_v1 (d=3) or syndrome_packet_v2 (d=3/d=5)"
+  control_stream: "pulse_trace_v1"
+  ground_truth_stream: "STRICTLY SEPARATED (evaluation-only; forbidden in Layer 2 policy/estimator inputs)"
+
+alignment:
+  clock_domain: "monotonic_sim_ns"
+  window_key: "round_index"
+  missing_control_policy: "degrade_gracefully_to_syndrome_only"
+  late_or_duplicate_control_policy: "drop_and_increment_counter"
+
+graph_schema:
+  node_types: ["data_qubit", "x_ancilla", "z_ancilla"]
+  edge_types: ["tanner_check_data", "physical_coupler_pair", "spectator_proximity"]
+  node_feature_names:
+    - "syndrome_rate_mean"
+    - "detection_event_rate"
+    - "gate_count_in_round"
+    - "drive_amp_norm"
+    - "delivered_vs_commanded_ratio"
+    - "duration_norm"
+    - "overlap_degree"
+    - "valid_mask"
+  edge_feature_names:
+    - "is_tanner_edge"
+    - "is_coupler_edge"
+    - "is_spectator_edge"
+    - "concurrent_gate_overlap"
+    - "overlap_duration_norm"
+    - "delivered_amp_product_norm"
+    - "edge_valid_mask"
+  normalisation_invariants:
+    - "Preserve physical qubit/edge IDs and node/edge types separately."
+    - "Normalize continuous features using train-only masked mean/std; never mix single-qubit and pair scales."
+    - "Never zero-impute missing control records without setting valid_mask=0."

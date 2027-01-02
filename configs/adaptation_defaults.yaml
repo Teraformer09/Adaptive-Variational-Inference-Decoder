@@ -1,0 +1,16 @@
+schema_version: "1.0.0"
+primary_controller: "r2d2_graph_recurrent"
+baseline_controller: "tabular_q_learning"
+actions:
+  - "a_S_single_emphasis"
+  - "a_P_pair_emphasis"
+  - "a_M_mixed_model"
+  - "a_H_conservative_hold"
+  - "a_B_burst_response"
+llr_q7_8_scale: 256.0
+llr_clip_min: -32768
+llr_clip_max: 32767
+min_confidence_for_commit: 0.35
+hysteresis_hold_steps: 1
+shadow_bank_required: true
+missing_control_fallback: "syndrome_only"
