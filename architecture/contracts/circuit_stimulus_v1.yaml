@@ -1,0 +1,28 @@
+# AVID Layer 1 Hardware Integration Contract — Circuit Stimulus & Execution Labels
+schema_version: "1.0.0"
+contract_id: "circuit_stimulus_v1"
+
+execution_classes:
+  - "hardware"                       # Actual IBM Quantum QPU job via Qiskit Runtime ISA circuit
+  - "hardware-informed simulation"   # Local Qiskit Aer with calibration-derived stochastic noise
+  - "pulse simulation"               # Qiskit Dynamics / Hamiltonian ODE simulation (never labelled QPU)
+
+required_circuit_stages:
+  - "state_preparation"
+  - "x_stabilizer_extraction"
+  - "z_stabilizer_extraction"
+  - "repeated_rounds"
+  - "final_data_measurement"
+  - "logical_observable_evaluation"
+
+classical_register_conventions:
+  x_round_register_prefix: "sx_r"    # width == CodeProfile.n_x_checks
+  z_round_register_prefix: "sz_r"    # width == CodeProfile.n_z_checks
+  final_data_register: "data_final"  # width == CodeProfile.n_data
+  bit_order_note: "Explicit per-register classical bit mapping recorded in CircuitManifest (never inferred from string slicing)."
+
+compatibility_boundaries:
+  seven_stage_phenomenological: "Retained separately under simulation/stimulus/seven_stage/; not relabelled circuit-level."
+  syndrome_packet_v1: "Unchanged 64-bit LE d=3 contract (0xAAEC0001). Not modified by Stages 1 & 2."
+  qiskit_pulse_import: "FORBIDDEN — qiskit.pulse was removed in Qiskit SDK 2.0."
+  d5_decoder_boundary: "d=5 circuit stimulus generation does not imply d=5 FPGA RTL decoder capability."

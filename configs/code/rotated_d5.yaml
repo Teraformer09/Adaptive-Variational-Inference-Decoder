@@ -1,0 +1,22 @@
+# Rotated d=5 Surface Code Profile Configuration (Layer 1 Hardware Integration)
+# References canonical matrices in architecture/code_model/{Hx,Hz,logical_operators}.json
+# and operational defaults in configs/code/d5_simulation.yaml (no duplication).
+profile_id: "rotated_surface_d5"
+profile_json: "architecture/code_model/rotated_surface_d5.json"
+reference_config: "configs/code/d5_simulation.yaml"
+distance: 5
+n_data_qubits: 25
+n_x_checks: 12
+n_z_checks: 12
+n_checks_per_round: 24
+ancilla_resource_model:
+  default_strategy: "one_per_check"
+  naive_ancillas_required: 24
+  total_physical_qubits_naive: 49
+  reuse_supported: true
+packet_compatibility:
+  v1_supported: false
+  v2_required_for_generalized: true
+  decoder_rtl_boundary: "software_only_until_rtl_d5_verified"
+default_rounds: 5
+default_basis: "Z"

@@ -1,0 +1,15 @@
+# Pulse-Physics Hamiltonian Simulation Policy (Layer 1 — WP 2.4)
+schema_version: "1.0.0"
+backend_mode: "scipy_unitary_ode"   # isolated boundary; qiskit-dynamics optional
+require_hermitian_hamiltonian: true
+hermiticity_tol: 1.0e-12
+unitarity_tol: 1.0e-10
+trace_tol: 1.0e-10
+default_timesteps: 40
+convergence_refinement_factor: 2
+convergence_tol: 1.0e-4
+# Explicit coupling assumptions — never inferred from scalar ECR/CX error rates:
+default_zz_hz: 1.5e5
+default_xx_hz: 0.0
+default_xz_hz: 0.0
+coupling_provenance_label: "declared_synthetic_assumption"

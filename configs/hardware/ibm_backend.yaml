@@ -1,0 +1,9 @@
+# IBM Backend Selection Policy (NON-SECRET — NO TOKENS OR CREDENTIALS)
+# Credentials must be supplied strictly via local QiskitRuntimeService.save_account()
+# or environment variables at runtime, and are redacted from all manifests/logs.
+default_backend_name: "ibm_sherbrooke"
+channel: "ibm_quantum"
+use_runtime_dry_run_when_unauthenticated: true
+require_isa_transpilation: true
+supported_basis_gates_reference: ["ecr", "cz", "cx", "id", "rz", "sx", "x"]
+allow_qiskit_pulse_import: false

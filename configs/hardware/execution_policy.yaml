@@ -1,0 +1,11 @@
+# Layer 1 Hardware Execution Policy (WP 2.1)
+schema_version: "1.0.0"
+default_shots: 512
+default_seed: 2026
+max_runtime_retries: 1
+auto_fallback_runtime_to_aer: false   # STRICT: never silently substitute Aer for QPU
+execution_class_labels:
+  aer: "hardware-informed simulation"
+  runtime: "hardware"
+  dynamics: "pulse simulation"
+missing_credentials_outcome: "INCONCLUSIVE"

@@ -1,0 +1,48 @@
+# AVID Layer 1 — Generalized Syndrome Packet Contract v2 (d=3 and d=5)
+# STATUS: Candidate contract pending formal RTL/firmware ingress review.
+# `syndrome_packet_v1.yaml` (64-bit LE, 0xAAEC0001, d=3 only) remains UNCHANGED.
+schema_version: "2.0.0"
+contract_id: "syndrome_packet_v2"
+approval_status: "proposed_candidate_contract_pending_rtl_review"
+rtl_d5_support_claimed: false
+
+stream_framing:
+  packet_size_bytes: 16
+  endianness: "little"
+  require_non_empty: true
+  byte_length_multiple_of: 16
+  optional_container_header:
+    magic: 0xAAEC0002
+    header_size_bytes: 16
+    layout_struct: "<IIIBBBB (magic, n_rounds, schema_version=2, n_check_x, n_check_z, distance, reserved=0)"
+    payload_offset_bytes: 16
+
+per_round_packet_u128:
+  lo_u64_bits:
+    s_x_bits: { lsb: 0, msb: 15, width: 16, note: "4 active for d=3, 12 active for d=5; upper bits MUST be 0" }
+    s_z_bits: { lsb: 16, msb: 31, width: 16, note: "4 active for d=3, 12 active for d=5; upper bits MUST be 0" }
+    distance: { lsb: 32, msb: 39, width: 8 }
+    n_check_x: { lsb: 40, msb: 47, width: 8 }
+    n_check_z: { lsb: 48, msb: 55, width: 8 }
+    flags:
+      lsb: 56
+      msb: 63
+      width: 8
+      valid_bit: 0
+      overflow_bit: 1
+      parity_err_bit: 2
+      epoch_mark_bit: 3
+      dropout_bit: 4
+      reserved_mask: 0xE0
+  hi_u64_bits:
+    epoch_id: { lsb: 0, msb: 15, width: 16 }
+    seq_id: { lsb: 16, msb: 47, width: 32 }
+    schema_version: { lsb: 48, msb: 55, width: 8, value: 2 }
+    reserved: { lsb: 56, msb: 62, width: 7, must_be: 0 }
+    even_parity_bit: { lsb: 63, msb: 63, width: 1, note: "Even XOR parity over lo_u64 and hi_u64[62:0]" }
+
+invariants:
+  - "Never truncate d=5 checks into v1 4-bit fields; reject d != 3 in v1."
+  - "Unused bits in s_x/s_z above n_check_x/n_check_z MUST be zero."
+  - "Reserved flag bits (0xE0) and hi[62:56] MUST be zero."
+  - "Reject invalid parity, sequence gaps/duplicates, epoch regressions, and malformed lengths."

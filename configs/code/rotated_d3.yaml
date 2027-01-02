@@ -1,0 +1,21 @@
+# Rotated d=3 Surface Code Profile Configuration (Layer 1 Hardware Integration)
+# References canonical matrices in architecture/code_model/{Hx,Hz,logical_operators}.json
+# and operational defaults in configs/code/d3_reference.yaml (no duplication).
+profile_id: "rotated_surface_d3"
+profile_json: "architecture/code_model/rotated_surface_d3.json"
+reference_config: "configs/code/d3_reference.yaml"
+distance: 3
+n_data_qubits: 9
+n_x_checks: 4
+n_z_checks: 4
+n_checks_per_round: 8
+ancilla_resource_model:
+  default_strategy: "one_per_check"
+  naive_ancillas_required: 8
+  total_physical_qubits_naive: 17
+  reuse_supported: true
+packet_compatibility:
+  v1_supported: true
+  v2_required_for_generalized: false
+default_rounds: 3
+default_basis: "Z"
