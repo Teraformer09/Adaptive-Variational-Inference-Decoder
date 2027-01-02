@@ -1,0 +1,44 @@
+name: AVID V4 Tests
+
+on:
+  push:
+    branches:
+      - avid-v4-completion
+  pull_request:
+    branches:
+      - avid-v4-control-informed
+
+jobs:
+  v4-test-suite:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONPATH: "."
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install V4 dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy scipy pyyaml jsonschema matplotlib pytest qiskit==2.6.3 qiskit-aer==0.18.4
+      - name: Validate code profiles
+        run: python scripts/validate_code_profiles.py --all
+      - name: Run V4 test suites (zero skips)
+        run: |
+          python -m pytest -q -rs -p no:cacheprovider \
+            --junitxml=/tmp/v4_junit.xml \
+            tests/mathematical \
+            tests/unit \
+            tests/integration \
+            tests/theoretical_benchmarks \
+            tests/system \
+            tests/statistical \
+            tests/performance \
+            tests/robustness
+      - name: Enforce zero skips in JUnit XML
+        run: |
+          python -c "import xml.etree.ElementTree as ET, sys; root=ET.parse('/tmp/v4_junit.xml').getroot(); skips=sum(int(s.attrib.get('skipped',0)) for s in ([root] if root.tag=='testsuite' else root.findall('testsuite'))); print(f'skipped={skips}'); sys.exit(1 if skips else 0)"

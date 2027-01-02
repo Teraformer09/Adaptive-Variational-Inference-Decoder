@@ -51,6 +51,45 @@ class V4SimulatedEpisode:
     pulse_mean_infidelity: float
 
 
+    provenance: Dict[str, Any] = None  # type: ignore[assignment]
+
+
+def _validate_episode_inputs(
+    *,
+    distance: int,
+    rounds: int,
+    shots: int,
+    gate_scale: float,
+    readout_scale: float,
+    zz_mean_hz: float,
+    xx_mean_hz: float,
+    xz_mean_hz: float,
+    drive_scale: float,
+    active_k_edges: int,
+    timesteps: int,
+) -> None:
+    if distance not in (3, 5):
+        raise ValueError(f"Unsupported code distance {distance}; expected 3 or 5")
+    if rounds < 1:
+        raise ValueError(f"rounds must be >= 1, got {rounds}")
+    if shots < 1:
+        raise ValueError(f"shots must be >= 1, got {shots}")
+    if timesteps < 1:
+        raise ValueError(f"timesteps must be >= 1, got {timesteps}")
+    if active_k_edges < 0:
+        raise ValueError(f"active_k_edges must be >= 0, got {active_k_edges}")
+    for name, val in (
+        ("gate_scale", gate_scale),
+        ("readout_scale", readout_scale),
+        ("zz_mean_hz", zz_mean_hz),
+        ("xx_mean_hz", xx_mean_hz),
+        ("xz_mean_hz", xz_mean_hz),
+        ("drive_scale", drive_scale),
+    ):
+        if not np.isfinite(val) or val < 0.0:
+            raise ValueError(f"{name} must be finite and >= 0, got {val!r}")
+
+
 def simulate_v4_episode(
     *,
     episode_id: str,
@@ -70,6 +109,19 @@ def simulate_v4_episode(
     active_k_edges: int = 4,
     timesteps: int = 20,
 ) -> V4SimulatedEpisode:
+    _validate_episode_inputs(
+        distance=distance,
+        rounds=rounds,
+        shots=shots,
+        gate_scale=gate_scale,
+        readout_scale=readout_scale,
+        zz_mean_hz=zz_mean_hz,
+        xx_mean_hz=xx_mean_hz,
+        xz_mean_hz=xz_mean_hz,
+        drive_scale=drive_scale,
+        active_k_edges=active_k_edges,
+        timesteps=timesteps,
+    )
     seeds = ExperimentSeedManager(master_seed)
     profile = load_code_profile(distance)
     cal = load_calibration_from_json(calibration_json)
@@ -188,6 +240,21 @@ def simulate_v4_episode(
         logical_outcomes=traj.truth_sidecar["logical_outcomes"],
     )
 
+    # Verify no double-counting overlap between coherent-owned and stochastic-only events.
+    double_counting_ok = all(
+        (ev.pair not in coh_edges) or (ev.provenance_label == "pulse_hamiltonian_twirl")
+        for ev in validated_events
+    )
+    provenance = {
+        "implementation_version": "v4.1",
+        "master_seed": seeds.master_seed,
+        "code_profile_hash": profile.profile_hash,
+        "calibration_snapshot_hash": cal.snapshot_hash,
+        "logical_circuit_hash": built.logical_circuit_hash,
+        "schedule_mode": schedule_mode,
+        "derived_seeds": seeds.recorded_seeds(),
+    }
+
     return V4SimulatedEpisode(
         episode_id=episode_id,
         distance=distance,
@@ -198,6 +265,7 @@ def simulate_v4_episode(
         sync_stats=sync_stats,
         syndrome_inference_dict=syn_rec.records[0],
         truth_eval_only=gt_rec.export_for_evaluation_only()[0],
-        double_counting_verified=True,
+        double_counting_verified=double_counting_ok,
         pulse_mean_infidelity=float(np.mean(infids)) if infids else 0.0,
+        provenance=provenance,
     )

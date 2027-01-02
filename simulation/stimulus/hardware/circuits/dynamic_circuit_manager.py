@@ -121,9 +121,24 @@ class DynamicCircuitManager:
         return list(self._history)
 
     def build(self, cfg: DynamicCircuitConfig, *, allow_mid_round: bool = False) -> BuiltSurfaceCodeCircuit:
-        if allow_mid_round:
-            raise ValueError("Mid-round circuit mutation is forbidden by circuit_config_v1 contract")
-        cfg.validate()
+        """
+        Safely build/reconfigure using immutable versioned snapshots.
+        If validation or circuit construction fails at any point, the previous
+        active configuration and history remain completely unchanged (rollback).
+        """
+        prev_config = self._active_config
+        prev_history_len = len(self._history)
+        try:
+            if allow_mid_round:
+                raise ValueError("Mid-round circuit mutation is forbidden by circuit_config_v1 contract")
+            cfg.validate()
+            return self._build_validated(cfg)
+        except Exception:
+            self._active_config = prev_config
+            del self._history[prev_history_len:]
+            raise
+
+    def _build_validated(self, cfg: DynamicCircuitConfig) -> BuiltSurfaceCodeCircuit:
         profile: CodeProfile = load_code_profile(cfg.distance)
         registry = StabilizerRegistry(profile)
         x_stabs = registry.x_stabilizers

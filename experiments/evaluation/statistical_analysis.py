@@ -1,11 +1,12 @@
-"""Statistical Analysis Utilities (Wilson 95% CI, paired mean difference)."""
+"""Statistical Analysis Utilities (Wilson 95% CI, paired tests, bootstrap CI, Holm-Bonferroni)."""
 
 from __future__ import annotations
 
 import math
-from typing import Dict, Sequence, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
+from scipy import stats
 
 
 def wilson_95(k: int, n: int) -> Tuple[float, float]:
@@ -19,14 +20,81 @@ def wilson_95(k: int, n: int) -> Tuple[float, float]:
     return (float(max(0.0, c - h)), float(min(1.0, c + h)))
 
 
-def summarize_paired_rates(vals_a: Sequence[float], vals_b: Sequence[float]) -> Dict[str, float]:
+def bootstrap_mean_ci(
+    values: Sequence[float],
+    *,
+    confidence: float = 0.95,
+    n_boot: int = 2000,
+    seed: int = 2026,
+) -> Tuple[float, float]:
+    arr = np.asarray(values, dtype=float)
+    if arr.size == 0:
+        return (0.0, 0.0)
+    if arr.size == 1:
+        v = float(arr[0])
+        return (v, v)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, arr.size, size=(n_boot, arr.size))
+    means = arr[idx].mean(axis=1)
+    alpha = 0.5 * (1.0 - confidence)
+    lo, hi = np.quantile(means, [alpha, 1.0 - alpha])
+    return (float(lo), float(hi))
+
+
+def holm_bonferroni(p_values: Sequence[float]) -> List[float]:
+    """Return Holm-Bonferroni adjusted p-values preserving original order."""
+    m = len(p_values)
+    if m == 0:
+        return []
+    order = np.argsort(p_values)
+    adj = np.empty(m, dtype=float)
+    running_max = 0.0
+    for rank, idx in enumerate(order):
+        val = min(1.0, (m - rank) * float(p_values[idx]))
+        running_max = max(running_max, val)
+        adj[idx] = running_max
+    return [float(x) for x in adj]
+
+
+def summarize_paired_rates(
+    vals_a: Sequence[float],
+    vals_b: Sequence[float],
+    *,
+    seed: int = 2026,
+) -> Dict[str, float]:
     a = np.asarray(vals_a, dtype=float)
     b = np.asarray(vals_b, dtype=float)
+    if a.shape != b.shape:
+        raise ValueError(f"Paired arrays must match shape: {a.shape} vs {b.shape}")
     diff = b - a
+    n = int(len(a))
+    std_diff = float(diff.std(ddof=1) if n > 1 else 0.0)
+    ci_lo, ci_hi = bootstrap_mean_ci(diff, seed=seed)
+    if n >= 2 and std_diff > 0.0:
+        t_stat, t_p = stats.ttest_rel(b, a)
+        t_p_val = float(t_p)
+        t_stat_val = float(t_stat)
+    else:
+        t_stat_val = 0.0
+        t_p_val = 1.0
+    if n >= 1 and np.any(diff != 0.0):
+        try:
+            w_stat, w_p = stats.wilcoxon(diff, zero_method="wilcox")
+            w_stat_val, w_p_val = float(w_stat), float(w_p)
+        except ValueError:
+            w_stat_val, w_p_val = 0.0, 1.0
+    else:
+        w_stat_val, w_p_val = 0.0, 1.0
     return {
-        "n_independent_units": int(len(a)),
-        "mean_a": float(a.mean()),
-        "mean_b": float(b.mean()),
-        "mean_diff_b_minus_a": float(diff.mean()),
-        "std_diff": float(diff.std(ddof=1) if len(diff) > 1 else 0.0),
+        "n_independent_units": n,
+        "mean_a": float(a.mean()) if n else 0.0,
+        "mean_b": float(b.mean()) if n else 0.0,
+        "mean_diff_b_minus_a": float(diff.mean()) if n else 0.0,
+        "std_diff": std_diff,
+        "diff_ci95_low": ci_lo,
+        "diff_ci95_high": ci_hi,
+        "paired_t_stat": t_stat_val,
+        "paired_t_pvalue": t_p_val,
+        "wilcoxon_stat": w_stat_val,
+        "wilcoxon_pvalue": w_p_val,
     }
