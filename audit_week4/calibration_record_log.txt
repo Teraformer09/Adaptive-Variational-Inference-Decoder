@@ -1,0 +1,64 @@
+== C1 trace (verifies the stored trace; does not rerun the decoder)
+check_trace.sh: PASSED
+
+== C2, C3 pair projection (mean of 30 stored trials: mode B -> mode D)
+C2 heldout_multi_pair_12_67: 15.47% -> 6.95%  static 15.70%  n=30
+C3 alias_single_hot_matched: 3.41% -> 9.86%  static 3.25%  n=30
+
+== C4 veto, 256 labels vs none, held-out single (50 seeds)
+C4 joint_dp_proj: 15.11% -> 5.05%  change -66.6%  n=50,50
+C4 avid_r2d2: 15.19% -> 8.99%  change -40.8%  n=50,50
+
+== C5 calibration rules, matched single, R2D2 (30 seeds)
+C5 veto: 8.962%  static 3.246%  n=30
+C5 hybrid_ab: 3.340%  static 3.246%  n=30
+
+== C6 calibrated vs uncalibrated (#47): mean LER %
+C6 alias_single_hot_matched   avid_r2d2                     10.019  n=10
+C6 alias_single_hot_matched   avid_r2d2+hybrid_a256          7.038  n=10
+C6 alias_single_hot_matched   avid_r2d2+hybrid_ab256         3.108  n=10
+C6 alias_single_hot_matched   avid_r2d2+veto256              8.875  n=10
+C6 correlated_noise           avid_r2d2                      4.333  n=10
+C6 correlated_noise           avid_r2d2+hybrid_a256          4.426  n=10
+C6 correlated_noise           avid_r2d2+hybrid_ab256         4.426  n=10
+C6 correlated_noise           avid_r2d2+veto256              4.331  n=10
+C6 heldout_alias_single_08    avid_r2d2                     15.452  n=10
+C6 heldout_alias_single_08    avid_r2d2+hybrid_a256          7.058  n=10
+C6 heldout_alias_single_08    avid_r2d2+hybrid_ab256         4.463  n=10
+C6 heldout_alias_single_08    avid_r2d2+veto256              9.612  n=10
+C6 heldout_multi_pair_12_67   avid_r2d2                      6.621  n=10
+C6 heldout_multi_pair_12_67   avid_r2d2+hybrid_a256          5.737  n=10
+C6 heldout_multi_pair_12_67   avid_r2d2+hybrid_ab256         5.535  n=10
+C6 heldout_multi_pair_12_67   avid_r2d2+veto256              6.130  n=10
+
+== C7 Task 17 (from ~/task17_label_check.log)
+stimulus hashes matching the register: 16 / 16
+heldout cal_matched 900 5.493%
+heldout cal_orig 1777 10.846%
+heldout heldout_pair_12_67 cal_matched 900 5.493%
+heldout heldout_pair_12_67 cal_orig 1777 10.846%
+heldout heldout_pair_12_67 r2d2 1055 6.439%
+heldout heldout_pair_12_67 r2d2_scen 1055 6.439%
+heldout r2d2 1055 6.439%
+heldout r2d2_scen 1055 6.439%
+test abrupt_switch cal_matched 482 3.923%
+test abrupt_switch cal_orig 551 4.484%
+test abrupt_switch r2d2 382 3.109%
+test abrupt_switch r2d2_scen 382 3.109%
+test cal_matched 1900 3.866%
+test cal_orig 2801 5.699%
+test gradual_drift cal_matched 581 4.728%
+test gradual_drift cal_orig 787 6.405%
+test gradual_drift r2d2 591 4.810%
+test gradual_drift r2d2_scen 591 4.810%
+test hot_pair cal_matched 549 4.468%
+test hot_pair cal_orig 1172 9.538%
+test hot_pair r2d2 641 5.216%
+test hot_pair r2d2_scen 641 5.216%
+test r2d2 1906 3.878%
+test r2d2_scen 1906 3.878%
+test stationary cal_matched 288 2.344%
+test stationary cal_orig 291 2.368%
+test stationary r2d2 292 2.376%
+test stationary r2d2_scen 292 2.376%
+

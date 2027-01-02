@@ -1,0 +1,4 @@
+AVID circuit (s_x, s_z) changes: [('0x4', '0x1')] PASS
+
+Repetition code, readout noise only, no injected error, 4096 shots
+counts: {'01': 22, '10': 23, '00': 4051} | predicted '01' and '10': about 21.9 each
