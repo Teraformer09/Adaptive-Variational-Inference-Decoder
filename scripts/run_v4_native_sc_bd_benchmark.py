@@ -767,7 +767,7 @@ def main() -> int:
     lines += ["", "![Native Verilator V3 vs V4-gated](figures/fig_native_v3_vs_v4_gated.png)", ""]
     (out_root / "NATIVE_SC_BD_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    arts = {str(p.relative_to(REPO_ROOT)): _sha256(p) for p in sorted(out_root.rglob("*")) if p.is_file() and p.name != "manifest.json"}
+    arts = {str(p.resolve().relative_to(REPO_ROOT.resolve())): _sha256(p) for p in sorted(out_root.rglob("*")) if p.is_file() and p.name != "manifest.json"}
     (out_root / "manifests" / "manifest.json").write_text(json.dumps({"commit": commit_sha, "artifacts": arts}, indent=2) + "\n", encoding="utf-8")
     print(f"[DONE NATIVE VERILATOR BENCHMARK] artifacts={len(arts)} report={out_root / 'NATIVE_SC_BD_REPORT.md'}")
     return 0
