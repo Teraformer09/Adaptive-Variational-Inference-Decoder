@@ -1,0 +1,4 @@
+scenario,v3_mode_d_ler,v3_mode_d_false_pair_rate,v4_3_sc_ler,v4_3_sc_false_pair_rate,delta_ler,rel_imp_pct
+stationary_noise,0.05477,0.23,0.05742,0.0,0.00266,-4.85
+alias_single_hot_matched,0.05125,1.0,0.20766,0.0,0.15641,-305.18
+heldout_alias_single_08,0.05516,1.0,0.04945,0.0,-0.0057,10.34

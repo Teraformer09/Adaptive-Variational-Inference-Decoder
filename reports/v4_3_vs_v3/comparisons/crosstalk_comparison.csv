@@ -1,0 +1,6 @@
+scenario,v3_mode_d_z,v3_mode_d_x,v4_3_sc_z,v4_3_sc_x
+heldout_multi_pair_12_67,0.23727,0.02148,0.23508,0.02156
+zz_crosstalk,0.17539,0.01758,0.175,0.0175
+xx_crosstalk,0.01773,0.15516,0.0182,0.15492
+xz_crosstalk,0.02234,0.15047,0.02094,0.15047
+spectator_burst_mixed,0.09883,0.0582,0.1775,0.05797
