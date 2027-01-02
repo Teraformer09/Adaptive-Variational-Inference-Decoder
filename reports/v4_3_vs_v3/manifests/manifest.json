@@ -1,0 +1,25 @@
+{
+  "v3_commit": "aac3c11fbe67e92f72ef2a4592663aa7d32fb07e",
+  "v4_1_commit": "506cdf147b5e520ed3c15caeba64c092dab77c99",
+  "v4_3_commit": "ab3a4607778c0dda7c8bdbc3f804cb13752c1f93",
+  "artifacts": {
+    "reports/v4_3_vs_v3/FINAL_V3_V43_COMPARISON_REPORT.md": "1799a21a430e14beb5fbc484b828d5bbb6a0f6c2decae629ef11819c9927fd74",
+    "reports/v4_3_vs_v3/comparisons/adaptation_metrics.csv": "284212caeeeff190f76a664fe578782964fceb7761c1f67a472fb7ebd0d46f2c",
+    "reports/v4_3_vs_v3/comparisons/alias_regression_analysis.csv": "ec0a1b243b03c5a57ca308bbcfea92457cd9b8db8e35a45e1dbbb2e76a80e974",
+    "reports/v4_3_vs_v3/comparisons/crosstalk_comparison.csv": "e8412c2aa1548992b9257e89d62d30cb0b4aee138d17b1732960debc477b81bf",
+    "reports/v4_3_vs_v3/comparisons/logical_error_comparison.csv": "9fed0d81853a82893d20a4700d7e675d47f4a2ee8e5013fbb10cea6342c70fa8",
+    "reports/v4_3_vs_v3/comparisons/performance_comparison.csv": "036e9564349fcc231897ba8d0e726121ddb876b31f04161d96ba8690cde65712",
+    "reports/v4_3_vs_v3/comparisons/statistical_analysis.json": "099164ac70e3e821351e707cd1df7d4f4cf8af5186632157093c4e770eaa98f8",
+    "reports/v4_3_vs_v3/figures/fig_v3_vs_v43_alias_gate.png": "7c0d6775b575a0f6b60666b752eb4d3230322eb53cbff66581a08d56a483f79a",
+    "reports/v4_3_vs_v3/figures/fig_v3_vs_v43_ler_comparison.png": "725a60bb2c9adb9750c91d23bcefa7bc170e9f383356212b254ab0b103fc10e1",
+    "reports/v4_3_vs_v3/figures/fig_v3_vs_v43_multimodal_ablation.png": "28915672bd0f6d7defbec0592eae1a977d700a51df2ef5142c4308dbe0d2f4a1",
+    "reports/v4_3_vs_v3/protocol/matched_evaluation_config.yaml": "dc26ec9e9039e85c4ed154b28c2b99302071a64d9365009ad5f74c2c77bb2c47",
+    "reports/v4_3_vs_v3/protocol/v3_reproduction_protocol.md": "d34a64d5e4af6908c17d989f3ad77a750c82e0d9aa8d74bf10f70686317dbdcd",
+    "reports/v4_3_vs_v3/v3_baseline/summary.json": "895a544d56652d821cc034965003b9b33759dbc45f0e09aef0e124429a2dc758",
+    "reports/v4_3_vs_v3/v3_baseline/trajectories.jsonl": "612c09677a66422f03e9059cd201a5531c92406dd6f88affe481e6510066eec5",
+    "reports/v4_3_vs_v3/v4_1_reference/summary.json": "8948db195ea0e884e7e4e0674eb8a3a004601f7d302f40708819ed171c86949e",
+    "reports/v4_3_vs_v3/v4_1_reference/trajectories.jsonl": "747c312665cd26c766ca4bb45e2a231b36e1ed392550a1aab5d80894c4e08903",
+    "reports/v4_3_vs_v3/v4_3_candidate/summary.json": "cc4bfdee4e9dc696c16778ac3f96173690ab764f0668bb3028f3cbeb47d856dd",
+    "reports/v4_3_vs_v3/v4_3_candidate/trajectories.jsonl": "c9bbd650aed9b6f0a161cad6f7b7b381a3445d2b7395e928c323c3a2db5a4e41"
+  }
+}
