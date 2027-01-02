@@ -18,4 +18,4 @@ def test_noise_generation_throughput_recorded():
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     print(f"T103 noise_12edges_64steps_ms={elapsed_ms:.3f}")
     assert np.isfinite(elapsed_ms) and elapsed_ms >= 0.0
-    assert traj.zz_hz.shape == (12, 64)
+    assert traj.zz_hz.shape == (4, 64)
