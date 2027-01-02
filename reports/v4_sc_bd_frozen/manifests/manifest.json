@@ -1,0 +1,10 @@
+{
+  "commit": "f326616b4464215e5977c8a94849c7028f992a1e",
+  "artifacts": {
+    "reports/v4_sc_bd_frozen/FROZEN_BASELINE_REPORT.md": "b9195f7ef71b580ef50b090a604216e1144e65a460e79971378151faf9523b03",
+    "reports/v4_sc_bd_frozen/data/frozen_sc_bd_summary.csv": "5b607ea268b0056b11decd57c5e66b1cf6b8c55021bcf21af0e61b53bc5bc260",
+    "reports/v4_sc_bd_frozen/data/summary.json": "d1a054ef2fe5975a0b14dcc676a695a326941438aa3844c3a32f8b6f5fc07c1d",
+    "reports/v4_sc_bd_frozen/data/trajectories_100seeds.jsonl": "a993a64b361d56411de3a563a59b26b0f9257576ae0823b6e4de2bd9c4b8f365",
+    "reports/v4_sc_bd_frozen/figures/fig_v4_sc_bd_frozen_comparison.png": "44649f4615e7ed4cc12192b8a9781ba5464c901c83de6db59e35a9aae99fcdb1"
+  }
+}
