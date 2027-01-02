@@ -1,0 +1,22 @@
+# AVID V4.2 Experiment Protocol
+
+- **Baseline frozen:** V4.1 `avid-v4-completion` @ `506cdf1` (preserved untouched)
+- **Target branch:** `avid-v4.2-adaptive-decoder` (code evaluated @ `f5482f4b4312a4ab2b88ac186d2abb001b6ae0b5`)
+- **Execution host:** Google Cloud Shell (`Linux-6.18.66+-x86_64`, Python `3.12.3`, `2` vCPU, `numpy 2.6.0`, `scipy 1.18.1`, `qiskit 2.6.3`, `qiskit-aer 0.18.4`, `pytest 9.2.0`)
+- **Execution class:** `hardware-informed simulation` (zero IBM Runtime, zero `qiskit.pulse`, FPGA RTL untouched, `d=5` software-only)
+- **Disjoint splits:**
+  - `train_seeds = 2026..2029` (`12` episodes/distance)
+  - `val_seeds = 3026..3027` (`6` episodes/distance, checkpoint frozen after training)
+  - `eval_seeds = 4026..4045` (`N = 20` independent master seeds, `60` episodes/distance, `rounds = 3`, `shots = 64`)
+- **Matched Modes `A–I` (paired CRN on identical trajectories):**
+  - `A_static`: Fixed uniform `p=0.01`, `standard_bp`
+  - `B_syndrome_only`: `NoiseBelief` from syndrome features only, `standard_bp`
+  - `C_control_only`: `NoiseBelief` from independent control features only (zero syndrome input), `standard_bp`
+  - `D_joint_std`: Joint `NoiseBelief`, `standard_bp`
+  - `E_oracle`: Offline non-deployable ground-truth upper bound (`correlated_bp`)
+  - `F_heuristic_corr`: Joint `NoiseBelief` + fixed heuristic policy, `correlated_bp` / `standard_bp`
+  - `G_r2d2_corr`: Joint `NoiseBelief` + frozen recurrent R2D2 policy (burn-in, PER, Double-Q, target sync, BPTT encoder)
+  - `H_joint_corr`: Joint `NoiseBelief` + `correlated_bp`
+  - `I_joint_std_paired`: Joint `NoiseBelief` + `standard_bp` paired directly against `H_joint_corr`
+- **Confirmatory comparisons (Holm-Bonferroni corrected):** `H_minus_A`, `H_minus_I`, `D_minus_B`, `G_minus_F`, `E_minus_A` + TOST equivalence (`margin = 0.02`).
+- **Reproduction command:** `PYTHONPATH=. python scripts/run_v4_2_matched_modes.py --distance 3 --n-eval-seeds 20` (and `--distance 5`).
