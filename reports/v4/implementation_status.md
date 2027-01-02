@@ -15,4 +15,13 @@
 | `simulation/runtime/` & `avid/layer1/` | Implemented & tested | Orchestrator, seed manager, config loader, packet v1/v2 wrappers |
 | `avid/layer2/` | Implemented & tested | Alignment/fallback, typed graph normalizer, control-conditioned MAP/L-BFGS, R2D2 graph agent, Q-learning baseline, atomic shadow bank |
 | `decoder/` | Implemented & tested | Software normalized Min-Sum BP (`alpha=0.75`) + X/Z fusion (`d=3` & `d=5`) |
-| `experiments/` & `scripts/` | Implemented & executed | `d=3` and `d=5` smoke ablations archived under `reports/v4/` |
+| `experiments/` & `scripts/` | Implemented & executed | `d=3` and `d=5` smoke ablations + V4.1 `N=20` matched Modes A–E archived under `reports/v4/` |
+
+## V4.1 Completion Audit (`avid-v4-completion`)
+
+- **Base branch:** `avid-v4-control-informed` @ `ef76323` (never merged into `AVID_EPJ_Patches` @ `1fc253a`)
+- **GCS Ledger audit (`.agent/agent_tools.py check`):** **`AUDIT PASSED: all 207 items present and done`** across Phases 0–10 (`0` open, `0` blocked)
+- **GCS V4 test suite (114 ledger test files):** **`137 passed, 0 failed, 0 errors, 0 skipped`** on two consecutive runs (`16.19s` / `16.17s`)
+- **GCS mutation testing:** **`10/10 KILLED`** (restored cleanly)
+- **Matched Modes A–E (`reports/v4/v4_1_matched/`):** `N=20` independent eval seeds (`60` episodes/distance), manifest SHA-256 verified `[MATCH]` for both `d=3` and `d=5` (software-only). See `reports/v4/validation_report.md` §3 for full results including null/adverse findings.
+- **CI workflow added:** `.github/workflows/v4-tests.yml` (zero-skip JUnit enforcement on `avid-v4-completion`).
