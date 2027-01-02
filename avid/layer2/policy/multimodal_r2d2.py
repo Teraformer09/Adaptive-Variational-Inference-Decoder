@@ -185,7 +185,7 @@ class MultimodalR2D2Agent:
     def __init__(
         self,
         *,
-        mode: str = "SCN",
+        mode: str = "SC",
         hidden_dim: int = 16,
         lr: float = 0.015,
         gamma: float = 0.90,

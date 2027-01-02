@@ -1,7 +1,10 @@
 schema_version: "1.0.0"
 config_kind: "default"
 description: "Default Layer 2 estimator, controller, and bounded adaptation config."
-primary_controller: "r2d2_graph_recurrent"
+primary_controller: "r2d2_multimodal_sc"
+default_observation_mode: "SC"
+ablation_observation_modes: ["S", "SC", "SCN"]
+default_pair_projection_mode: "gated_BD"
 baseline_controller: "tabular_q_learning"
 actions:
   - "a_S_single_emphasis"

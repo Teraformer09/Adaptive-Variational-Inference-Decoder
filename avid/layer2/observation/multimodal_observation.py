@@ -40,12 +40,15 @@ class MultimodalObservation:
     group_masks: Dict[str, float]
 
 
+DEFAULT_OBSERVATION_MODE = "SC"
+
+
 def build_multimodal_observation(
     profile: CodeProfile,
     registry: PairEdgeRegistry,
     syndrome_dict: Mapping[str, object],
     *,
-    mode: str = "SCN",
+    mode: str = DEFAULT_OBSERVATION_MODE,
     round_index: int = 0,
     control_features: Optional[ControlFeatures] = None,
     belief: Optional[NoiseBelief] = None,
