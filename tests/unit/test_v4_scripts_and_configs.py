@@ -61,7 +61,7 @@ def test_evaluation_helpers_and_memory_runner():
 
     # adaptation_metrics
     cm = summarize_commit_log([{"committed": True}, {"committed": False}])
-    assert cm["committed"] == 1 and cm["rejected"] == 1 and cm["total"] == 2
+    assert cm["n_committed"] == 1 and cm["n_rejected_or_held"] == 1 and cm["n_proposals"] == 2
 
     # statistical_analysis
     lo, hi = wilson_95(0, 10)

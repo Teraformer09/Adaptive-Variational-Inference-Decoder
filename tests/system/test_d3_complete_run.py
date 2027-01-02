@@ -32,7 +32,7 @@ def test_d3_complete_system_run():
         timesteps=12,
     )
     assert ep.double_counting_verified is True
-    assert ep.sync_stats["aligned_rounds"] == 3
+    assert ep.sync_stats["matched_rounds"] == 3
     assert len(ep.provenance["code_profile_hash"]) == 64
 
     aligned = align_episode_observations(ep.syndrome_inference_dict, ep.control_summary_by_round, enable_control=True)

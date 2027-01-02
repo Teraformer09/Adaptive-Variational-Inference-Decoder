@@ -14,5 +14,5 @@ def test_timestamp_jitter_and_gaps_flagged():
     assert aligned[0] is not None
     assert aligned[1] is None
     assert aligned[2] is not None
-    assert stats["aligned_rounds"] == 2
+    assert stats["matched_rounds"] == 2
     assert stats["missing_control_rounds"] == 1

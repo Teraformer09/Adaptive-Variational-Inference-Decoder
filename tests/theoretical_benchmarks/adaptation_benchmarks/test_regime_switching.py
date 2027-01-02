@@ -47,5 +47,5 @@ def test_regime_switching_shifts_estimated_rates_and_recovers():
     assert rates[1] > rates[0]
     assert rates[2] < rates[1]
     summary = summarize_commit_log(bank.commit_log)
-    assert summary["committed"] >= 1
-    assert summary["total"] == 3
+    assert summary["n_committed"] >= 1
+    assert summary["n_proposals"] == 3
