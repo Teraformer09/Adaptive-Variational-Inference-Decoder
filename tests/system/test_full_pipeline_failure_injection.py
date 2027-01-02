@@ -44,5 +44,5 @@ def test_full_pipeline_failure_injection_preserves_active_bank():
         p_burst=0.0, temporal_rho=0.0, uncertainty={}, round_index=1, confidence=0.05, validity={},
     )
     ok_l, _, r_l = propose_and_commit_belief(b_low, reg, bank, decoder_mode="correlated_bp", min_confidence=0.35)
-    assert ok_l is False and r_l == "low_confidence"
+    assert ok_l is False and r_l == "below_confidence_gate"
     assert bank.active_structured.checksum == w0.checksum
