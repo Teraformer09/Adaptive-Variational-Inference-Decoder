@@ -1,0 +1,165 @@
+{
+  "schema_version": "v4.0.0",
+  "distance": 3,
+  "execution_class": "hardware-informed simulation (no IBM Runtime)",
+  "n_train_episodes": 6,
+  "n_eval_episodes": 9,
+  "n_eval_independent_seeds": 3,
+  "shots_per_episode": 64,
+  "rounds": 3,
+  "estimator_syndrome_only_attribution": {
+    "n_samples": 9,
+    "accuracy": 0.6666666666666666,
+    "false_pair_attribution_rate": 0.0,
+    "false_single_attribution_rate": 0.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_P": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      },
+      "R_B": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      }
+    }
+  },
+  "estimator_control_informed_attribution": {
+    "n_samples": 9,
+    "accuracy": 0.6666666666666666,
+    "false_pair_attribution_rate": 1.0,
+    "false_single_attribution_rate": 0.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 0,
+        "R_P": 3,
+        "R_B": 0
+      },
+      "R_P": {
+        "R_S": 0,
+        "R_P": 3,
+        "R_B": 0
+      },
+      "R_B": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      }
+    }
+  },
+  "q_learning_syndrome_only_attribution": {
+    "n_samples": 9,
+    "accuracy": 1.0,
+    "false_pair_attribution_rate": 0.0,
+    "false_single_attribution_rate": 0.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_P": {
+        "R_S": 0,
+        "R_P": 3,
+        "R_B": 0
+      },
+      "R_B": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      }
+    }
+  },
+  "q_learning_control_informed_attribution": {
+    "n_samples": 9,
+    "accuracy": 0.3333333333333333,
+    "false_pair_attribution_rate": 0.0,
+    "false_single_attribution_rate": 1.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_P": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_B": {
+        "R_S": 0,
+        "R_P": 3,
+        "R_B": 0
+      }
+    }
+  },
+  "r2d2_syndrome_only_attribution": {
+    "n_samples": 9,
+    "accuracy": 0.3333333333333333,
+    "false_pair_attribution_rate": 0.0,
+    "false_single_attribution_rate": 0.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      },
+      "R_P": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      },
+      "R_B": {
+        "R_S": 0,
+        "R_P": 0,
+        "R_B": 3
+      }
+    }
+  },
+  "r2d2_control_informed_attribution": {
+    "n_samples": 9,
+    "accuracy": 0.3333333333333333,
+    "false_pair_attribution_rate": 0.0,
+    "false_single_attribution_rate": 1.0,
+    "confusion_matrix": {
+      "R_S": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_P": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      },
+      "R_B": {
+        "R_S": 3,
+        "R_P": 0,
+        "R_B": 0
+      }
+    }
+  },
+  "decoder_z_ler_means": {
+    "static_baseline": 0.16319444444444445,
+    "adaptive_syndrome_only": 0.16319444444444445,
+    "adaptive_control_informed": 0.16319444444444445
+  },
+  "shadow_bank_commits_syndrome_only": {
+    "n_proposals": 9,
+    "n_committed": 9,
+    "n_rejected_or_held": 0,
+    "commit_rate": 1.0
+  },
+  "shadow_bank_commits_control_informed": {
+    "n_proposals": 9,
+    "n_committed": 9,
+    "n_rejected_or_held": 0,
+    "commit_rate": 1.0
+  }
+}

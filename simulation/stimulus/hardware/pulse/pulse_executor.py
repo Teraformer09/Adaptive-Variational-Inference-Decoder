@@ -82,16 +82,21 @@ def execute_time_varying_pulse_pair(
     if not (len(zz) == len(xx) == len(xz) == n):
         raise ValueError("Time-varying coupling series lengths must match timesteps")
 
-    U_ideal = _evolve_tv(duration_s, drive, zeros, zeros, zeros)
-    U_actual = _evolve_tv(duration_s, drive, zz, xx, xz)
+    # Convergence check at 2x resolution via midpoint interpolation (second-order accurate)
+    t_mid_1 = (np.arange(n, dtype=float) + 0.5) / n
+    t_mid_2 = (np.arange(2 * n, dtype=float) + 0.5) / (2 * n)
+    drive_1 = drive_amp_hz * np.exp(-0.5 * ((t_mid_1 - 0.5) / 0.25) ** 2)
+    drive_2 = drive_amp_hz * np.exp(-0.5 * ((t_mid_2 - 0.5) / 0.25) ** 2)
+    zz_1 = np.interp(t_mid_1, t_norm, zz)
+    xx_1 = np.interp(t_mid_1, t_norm, xx)
+    xz_1 = np.interp(t_mid_1, t_norm, xz)
+    zz_2 = np.interp(t_mid_2, t_norm, zz)
+    xx_2 = np.interp(t_mid_2, t_norm, xx)
+    xz_2 = np.interp(t_mid_2, t_norm, xz)
+    U_ideal = _evolve_tv(duration_s, drive_1, zeros, zeros, zeros)
+    U_actual = _evolve_tv(duration_s, drive_1, zz_1, xx_1, xz_1)
     udef = float(np.linalg.norm(U_actual.conj().T @ U_actual - np.eye(4), ord="fro"))
     tdef = float(abs(np.trace(U_actual.conj().T @ U_actual) / 4.0 - 1.0))
-
-    # Convergence check at 2x resolution via linear interpolation
-    drive_2 = np.interp(np.linspace(0, 1, 2 * n), t_norm, drive)
-    zz_2 = np.interp(np.linspace(0, 1, 2 * n), t_norm, zz)
-    xx_2 = np.interp(np.linspace(0, 1, 2 * n), t_norm, xx)
-    xz_2 = np.interp(np.linspace(0, 1, 2 * n), t_norm, xz)
     U_fine = _evolve_tv(duration_s, drive_2, zz_2, xx_2, xz_2)
     conv = float(np.linalg.norm(U_fine - U_actual, ord="fro"))
 
