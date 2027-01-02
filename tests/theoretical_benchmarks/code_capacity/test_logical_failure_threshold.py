@@ -20,9 +20,9 @@ def _code_capacity_ler(distance: int, p_phys: float, n_trials: int, seed: int) -
         sx = (prof.code.Hx @ err_z) % 2
         sz = (prof.code.Hz @ err_x) % 2
         res = decode_xz_fusion(prof, sx, sz, w, w, max_iter=8)
-        true_lz = int((prof.code.lz @ err_x) % 2)
-        true_lx = int((prof.code.lx @ err_z) % 2)
-        if (true_lx ^ int(res["flip_logical_x"])) != 0 or (true_lz ^ int(res["flip_logical_z"])) != 0:
+        true_flip_z = int(np.dot(prof.code.logical_X[0], err_z) % 2)
+        true_flip_x = int(np.dot(prof.code.logical_Z[0], err_x) % 2)
+        if (true_flip_x ^ int(res["flip_logical_x"])) != 0 or (true_flip_z ^ int(res["flip_logical_z"])) != 0:
             fails += 1
     return fails / n_trials
 
