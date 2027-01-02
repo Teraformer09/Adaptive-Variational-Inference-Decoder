@@ -1,0 +1,17 @@
+{
+  "version": "V4.1",
+  "commit": "506cdf147b5e520ed3c15caeba64c092dab77c99",
+  "n_seeds": 100,
+  "matched_100seed_total_ler": {
+    "stationary_noise": 0.0571875,
+    "correlated_noise": 0.0446875,
+    "heldout_multi_pair_12_67": 0.25421875,
+    "alias_single_hot_matched": 0.20734375,
+    "heldout_alias_single_08": 0.046640625,
+    "slowly_drifting_noise": 0.095078125,
+    "zz_crosstalk": 0.18328125,
+    "xx_crosstalk": 0.164609375,
+    "xz_crosstalk": 0.165703125,
+    "spectator_burst_mixed": 0.189375
+  }
+}

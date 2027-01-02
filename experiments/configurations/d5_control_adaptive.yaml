@@ -1,0 +1,7 @@
+distance: 5
+rounds: 3
+shots: 64
+schedule_mode: "hook_mitigated_order"
+adaptive: true
+enable_control: true
+calibration_json: "datasets/hardware/calibration_snapshots/synthetic_grid_d5_fixture.json"

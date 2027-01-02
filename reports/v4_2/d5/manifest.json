@@ -1,0 +1,11 @@
+{
+  "schema_version": "v4.2.0",
+  "distance": 5,
+  "source_commit": "f5482f4b4312a4ab2b88ac186d2abb001b6ae0b5",
+  "artifacts": {
+    "reports/v4_2/d5/trajectories.jsonl": "0764953a30134d33aa2062ad0fa683311ea12c84fa74d3f4eff2d2d9485c31bb",
+    "reports/v4_2/d5/summary.json": "dc8b24937104d2364b89376b315d1628100c95564ac62263eae6e758fcb44183",
+    "reports/v4_2/d5/attribution.json": "adb832d90d4ac2c82efe479ed7d6387e38998296aab9d4868ce257bb0e0df21b",
+    "reports/v4_2/d5/r2d2_checkpoint.json": "32c9492be549a3094cc61d00d758e7a15683bb276639249d19a5450f5f4d0965"
+  }
+}

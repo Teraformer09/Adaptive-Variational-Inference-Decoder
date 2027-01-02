@@ -1,0 +1,25 @@
+# AVID V4 — Runtime Circuit Configuration Contract (Layer 1A)
+schema_version: "1.0.0"
+contract_id: "circuit_config_v1"
+
+required_fields:
+  - config_id
+  - config_version
+  - profile_id            # "rotated_surface_d3" | "rotated_surface_d5"
+  - distance              # 3 | 5
+  - rounds                # integer >= 1
+  - logical_basis         # "Z" | "X"
+  - initial_logical_bit   # 0 | 1
+  - ancilla_strategy      # "one_per_check" | "reused_basis"
+  - schedule_mode         # "sequential_css" | "interleaved_xz" | "hook_mitigated_order"
+  - active_data_qubits    # subset/list validated against CodeProfile
+  - configuration_hash    # SHA-256 canonical digest
+
+reconfiguration_boundaries:
+  allowed_boundaries: ["per_circuit", "per_epoch"]
+  mid_round_mutation: false
+  requires_code_revalidation_on:
+    - "distance_change"
+    - "stabilizer_support_change"
+    - "logical_operator_change"
+  schedule_change_invariant: "Preserves CSS stabilizer commutation, ancilla reset, and exact check-register mapping."

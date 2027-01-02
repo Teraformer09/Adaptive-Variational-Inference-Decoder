@@ -1,0 +1,9 @@
+{
+  "schema_version": "v4.1.0",
+  "distance": 3,
+  "source_commit": "70840d4f380f030a193645260459739b5a8e54aa",
+  "artifacts": {
+    "reports/v4/v4_1_matched/trajectories_d3.jsonl": "1df2fb6180cd9cf256c844349129380d6dbc5cdbd0efa28b1d47b1ffa7c6a632",
+    "reports/v4/v4_1_matched/summary_d3.json": "46ca4870798480d8d0912acca829bf7778ca33eda9b83379b9718d00b375a36a"
+  }
+}

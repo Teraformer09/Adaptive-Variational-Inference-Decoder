@@ -1,0 +1,33 @@
+schema_version: "1.0.0"
+config_kind: "default"
+description: "Canonical default simulation settings for AVID V4 (simulation-only)."
+default_distance: 3
+allowed_distances: [3, 5]
+default_rounds: 3
+min_rounds: 1
+max_rounds: 200
+default_logical_basis: "Z"
+allowed_logical_bases: ["X", "Z"]
+default_initial_logical_bit: 0
+default_ancilla_strategy: "one_per_check"
+default_schedule_mode: "sequential_css"
+allowed_schedule_modes: ["sequential_css", "parallel_x_then_z", "z_then_x"]
+default_shots: 128
+min_shots: 1
+max_shots: 100000
+master_seed: 2026
+seed_policy: "sha256_named_streams_no_global_rng"
+backend_identity: "qiskit_aer_statevector_or_stabilizer"
+numerical_precision: "float64"
+simulation_only: true
+ibm_runtime_enabled: false
+units:
+  rounds: "stabilizer_cycles"
+  shots: "independent_circuit_shots"
+code_profile_refs:
+  d3: "architecture/code_model/rotated_surface_d3.json"
+  d5: "architecture/code_model/rotated_surface_d5.json"
+contract_refs:
+  circuit_config: "architecture/contracts/circuit_config_v1.yaml"
+  syndrome_packet: "architecture/contracts/syndrome_packet_v2.yaml"
+  control_observation: "architecture/contracts/control_observation_v1.yaml"

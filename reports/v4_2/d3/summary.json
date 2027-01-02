@@ -1,0 +1,348 @@
+{
+  "schema_version": "v4.2.0",
+  "distance": 3,
+  "execution_class": "hardware-informed simulation (no IBM Runtime)",
+  "hardware_scope_note": "d=3 software simulation (FPGA RTL unchanged)",
+  "source_commit": "f5482f4b4312a4ab2b88ac186d2abb001b6ae0b5",
+  "code_profile_hash": "919034dfd3bad035c9a666160671961311d92fea2ae55f6f19e60bec77a0f3ff",
+  "registry_hash": "0a26af92bc25042a04be3c9f959d8c9a1c976cd923ab55235dc31795f772be39",
+  "calibration_json": "datasets/hardware/calibration_snapshots/synthetic_sherbrooke_d3_fixture.json",
+  "calibration_sha256": "c7c866c335ce02f126621c658da3ff1685a57812350dda524a1797a6f107198f",
+  "r2d2_checkpoint_sha256": "fcbae4d7158c165e82cb6fba949055c47a3287f48d7c4b3f13fe304067e74357",
+  "r2d2_train_loss_first": 0.15875,
+  "r2d2_train_loss_last": 0.21035536371688834,
+  "r2d2_val_acc": 0.3333333333333333,
+  "train_seeds": [
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "val_seeds": [
+    3026,
+    3027
+  ],
+  "eval_seeds": [
+    4026,
+    4027,
+    4028,
+    4029,
+    4030,
+    4031,
+    4032,
+    4033,
+    4034,
+    4035,
+    4036,
+    4037,
+    4038,
+    4039,
+    4040,
+    4041,
+    4042,
+    4043,
+    4044,
+    4045
+  ],
+  "n_eval_independent_seeds": 20,
+  "n_eval_episodes": 60,
+  "rounds": 3,
+  "shots_per_episode": 64,
+  "elapsed_seconds": 67.933,
+  "z_ler_means": {
+    "A_static": 0.175,
+    "B_syndrome_only": 0.16510416666666666,
+    "C_control_only": 0.175,
+    "D_joint_std": 0.16510416666666666,
+    "E_oracle": 0.175,
+    "F_heuristic_corr": 0.16510416666666666,
+    "G_r2d2_corr": 0.16484375,
+    "H_joint_corr": 0.16484375,
+    "I_joint_std_paired": 0.16510416666666666
+  },
+  "x_ler_means": {
+    "A_static": 0.0453125,
+    "B_syndrome_only": 0.0359375,
+    "C_control_only": 0.0453125,
+    "D_joint_std": 0.0359375,
+    "E_oracle": 0.16015625,
+    "F_heuristic_corr": 0.04609375,
+    "G_r2d2_corr": 0.05286458333333333,
+    "H_joint_corr": 0.05286458333333333,
+    "I_joint_std_paired": 0.0359375
+  },
+  "by_regime": {
+    "R_B": {
+      "n_episodes": 20,
+      "modes": {
+        "A_static": {
+          "z_ler_mean": 0.26328125,
+          "x_ler_mean": 0.0609375
+        },
+        "B_syndrome_only": {
+          "z_ler_mean": 0.24921875,
+          "x_ler_mean": 0.0390625
+        },
+        "C_control_only": {
+          "z_ler_mean": 0.26328125,
+          "x_ler_mean": 0.0609375
+        },
+        "D_joint_std": {
+          "z_ler_mean": 0.24921875,
+          "x_ler_mean": 0.0390625
+        },
+        "E_oracle": {
+          "z_ler_mean": 0.26328125,
+          "x_ler_mean": 0.28203125
+        },
+        "F_heuristic_corr": {
+          "z_ler_mean": 0.24921875,
+          "x_ler_mean": 0.04765625
+        },
+        "G_r2d2_corr": {
+          "z_ler_mean": 0.2484375,
+          "x_ler_mean": 0.04375
+        },
+        "H_joint_corr": {
+          "z_ler_mean": 0.2484375,
+          "x_ler_mean": 0.04375
+        },
+        "I_joint_std_paired": {
+          "z_ler_mean": 0.24921875,
+          "x_ler_mean": 0.0390625
+        }
+      }
+    },
+    "R_P": {
+      "n_episodes": 20,
+      "modes": {
+        "A_static": {
+          "z_ler_mean": 0.1171875,
+          "x_ler_mean": 0.03359375
+        },
+        "B_syndrome_only": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.02734375
+        },
+        "C_control_only": {
+          "z_ler_mean": 0.1171875,
+          "x_ler_mean": 0.03359375
+        },
+        "D_joint_std": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.02734375
+        },
+        "E_oracle": {
+          "z_ler_mean": 0.1171875,
+          "x_ler_mean": 0.15703125
+        },
+        "F_heuristic_corr": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.04921875
+        },
+        "G_r2d2_corr": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.05859375
+        },
+        "H_joint_corr": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.05859375
+        },
+        "I_joint_std_paired": {
+          "z_ler_mean": 0.10546875,
+          "x_ler_mean": 0.02734375
+        }
+      }
+    },
+    "R_S": {
+      "n_episodes": 20,
+      "modes": {
+        "A_static": {
+          "z_ler_mean": 0.14453125,
+          "x_ler_mean": 0.04140625
+        },
+        "B_syndrome_only": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.04140625
+        },
+        "C_control_only": {
+          "z_ler_mean": 0.14453125,
+          "x_ler_mean": 0.04140625
+        },
+        "D_joint_std": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.04140625
+        },
+        "E_oracle": {
+          "z_ler_mean": 0.14453125,
+          "x_ler_mean": 0.04140625
+        },
+        "F_heuristic_corr": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.04140625
+        },
+        "G_r2d2_corr": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.05625
+        },
+        "H_joint_corr": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.05625
+        },
+        "I_joint_std_paired": {
+          "z_ler_mean": 0.140625,
+          "x_ler_mean": 0.04140625
+        }
+      }
+    }
+  },
+  "paired_seed_comparisons_z_ler": {
+    "H_minus_A": {
+      "n_independent_units": 20,
+      "mean_a": 0.175,
+      "mean_b": 0.16484375,
+      "mean_diff_b_minus_a": -0.010156249999999995,
+      "std_diff": 0.015622715476265295,
+      "diff_ci95_low": -0.01718749999999999,
+      "diff_ci95_high": -0.0033854166666666624,
+      "paired_t_stat": -2.9073134476505498,
+      "paired_t_pvalue": 0.009032323234958933,
+      "wilcoxon_stat": 16.5,
+      "wilcoxon_pvalue": 0.013412335855557483,
+      "paired_t_pvalue_holm": 0.045161616174794667
+    },
+    "H_minus_I": {
+      "n_independent_units": 20,
+      "mean_a": 0.16510416666666666,
+      "mean_b": 0.16484375,
+      "mean_diff_b_minus_a": -0.00026041666666666574,
+      "std_diff": 0.0011646187382811364,
+      "diff_ci95_low": -0.0007812499999999972,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": -1.0,
+      "paired_t_pvalue": 0.329876800921125,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 0.31731050786291415,
+      "paired_t_pvalue_holm": 1.0
+    },
+    "D_minus_B": {
+      "n_independent_units": 20,
+      "mean_a": 0.16510416666666666,
+      "mean_b": 0.16510416666666666,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0
+    },
+    "G_minus_F": {
+      "n_independent_units": 20,
+      "mean_a": 0.16510416666666666,
+      "mean_b": 0.16484375,
+      "mean_diff_b_minus_a": -0.00026041666666666574,
+      "std_diff": 0.0011646187382811364,
+      "diff_ci95_low": -0.0007812499999999972,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": -1.0,
+      "paired_t_pvalue": 0.329876800921125,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 0.31731050786291415,
+      "paired_t_pvalue_holm": 1.0
+    },
+    "E_minus_A": {
+      "n_independent_units": 20,
+      "mean_a": 0.175,
+      "mean_b": 0.175,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0
+    }
+  },
+  "equivalence_H_vs_I_margin_0_02": {
+    "equivalent": true,
+    "mean_diff": -0.00026041666666666574,
+    "margin": 0.02,
+    "p_low": 0.0,
+    "p_high": 1.4556378526799536e-25,
+    "p_tost": 1.4556378526799536e-25,
+    "note": "ok"
+  },
+  "power_analysis": {
+    "target_effect": 0.02,
+    "paired_std": 0.015622715476265295,
+    "alpha": 0.05,
+    "n_comparisons": 5,
+    "adjusted_alpha": 0.01,
+    "target_power": 0.8,
+    "required_independent_seeds": 8
+  },
+  "profiler": {
+    "host": {
+      "platform": "Linux-6.18.66+-x86_64-with-glibc2.39",
+      "arch": "x86_64",
+      "cpus": 2
+    },
+    "layers": {
+      "decode_all_9_modes": {
+        "n": 60.0,
+        "median_ms": 543.1450875000792,
+        "iqr_ms": 451.492001250017,
+        "p95_ms": 1205.2090792503575,
+        "p99_ms": 1347.6406826003217,
+        "mean_ms": 594.6707412333581,
+        "peak_bytes": 0.0
+      },
+      "estimator_B_C_D": {
+        "n": 60.0,
+        "median_ms": 12.58892900000319,
+        "iqr_ms": 2.7477352500682173,
+        "p95_ms": 20.518555399939935,
+        "p99_ms": 28.134486899771197,
+        "mean_ms": 13.745191466682627,
+        "peak_bytes": 0.0
+      },
+      "feature_extraction": {
+        "n": 60.0,
+        "median_ms": 1.232847999972364,
+        "iqr_ms": 0.14987699989887915,
+        "p95_ms": 2.2653924502947116,
+        "p99_ms": 4.004849890120557,
+        "mean_ms": 1.4193843000157358,
+        "peak_bytes": 0.0
+      },
+      "r2d2_inference": {
+        "n": 60.0,
+        "median_ms": 3.019965500016042,
+        "iqr_ms": 0.6505510000351933,
+        "p95_ms": 6.118183949820376,
+        "p99_ms": 7.734127359949515,
+        "mean_ms": 3.5414645500168263,
+        "peak_bytes": 0.0
+      },
+      "shadow_commit": {
+        "n": 60.0,
+        "median_ms": 0.977424000211613,
+        "iqr_ms": 0.18103674972280714,
+        "p95_ms": 1.8903898998814836,
+        "p99_ms": 2.232893800096462,
+        "mean_ms": 1.1353333833236927,
+        "peak_bytes": 0.0
+      }
+    }
+  },
+  "host": {
+    "platform": "Linux-6.18.66+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpus": 2
+  }
+}

@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph L1["Layer 1 (Simulation Only — No IBM Runtime)"]
+    C["Code Profile\n(d=3 [[9,1,3]] / d=5 [[25,1,5]])"] --> DC["Layer 1A\nDynamic Circuit Manager"]
+    DC --> P["Layer 1B\nPulse Waveform & H_ctrl + H_XT(t)"]
+    N["Layer 1C\nSeeded AR(1)/OU Noise & Faults"] --> P
+    P --> OA["Output A: Control Trace\n(commanded & delivered)"]
+    P --> OB["Output B: Syndrome Stream\n(v1 d=3 / v2 d=3,d=5)"]
+    N -.-> GT["Hidden Ground Truth\n(Evaluation Only)"]
+  end
+  subgraph L2["Layer 2 (Control-Informed Adaptation)"]
+    OA --> AL["Layer 2A\nClock Alignment & Graph Normaliser"]
+    OB --> AL
+    AL --> EST["Layer 2B\nConditioned Likelihood + L-BFGS"]
+    AL --> POL["Layer 2C\nR2D2 Policy (Q-learning baseline)"]
+    POL --> EST
+    EST --> SB["Safety Check & Shadow Bank"]
+  end
+  subgraph L3["Layer 3 / FPGA Fast Path (Unchanged Architecture)"]
+    OB --> BP["X/Z Min-Sum BP + OSD-0 Fusion"]
+    SB -. "atomic commit" .-> BP
+  end
+  GT -.-> EV["Offline Evaluation\n(LER, Attribution, CIs)"]
+  BP --> EV

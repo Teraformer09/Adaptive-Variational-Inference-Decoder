@@ -1,0 +1,116 @@
+{
+  "schema_version": "v4.4-frozen-sc-bd",
+  "commit": "f326616b4464215e5977c8a94849c7028f992a1e",
+  "default_observation_mode": "SC",
+  "r2d2_sc_checkpoint_sha256": "b675df3f70a5dba3c96f52e8984599d6d22a769d16ea45e83b454a250081f5fd",
+  "n_seeds": 100,
+  "shots_per_seed": 128,
+  "elapsed_seconds": 69.62,
+  "host": {
+    "platform": "Linux-6.18.66+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpus": 2
+  },
+  "stats": {
+    "stationary_noise": {
+      "delta_gated_minus_d": 0.002734375,
+      "rel_imp_pct": -4.992867332382319,
+      "ci95": [
+        0.0,
+        0.005859375
+      ],
+      "wilcoxon_p_raw": 0.03370157990571966,
+      "wilcoxon_p_holm": 0.23591105934003764
+    },
+    "correlated_noise": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    },
+    "heldout_multi_pair_12_67": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    },
+    "alias_single_hot_matched": {
+      "delta_gated_minus_d": 0.156640625,
+      "rel_imp_pct": -305.64024390243907,
+      "ci95": [
+        0.150703125,
+        0.16234375
+      ],
+      "wilcoxon_p_raw": 3.6248291459572085e-18,
+      "wilcoxon_p_holm": 3.624829145957209e-17
+    },
+    "heldout_alias_single_08": {
+      "delta_gated_minus_d": -0.006015625,
+      "rel_imp_pct": 10.906515580736539,
+      "ci95": [
+        -0.00796875,
+        -0.0040625
+      ],
+      "wilcoxon_p_raw": 2.829489673279948e-07,
+      "wilcoxon_p_holm": 2.2635917386239585e-06
+    },
+    "slowly_drifting_noise": {
+      "delta_gated_minus_d": -0.016875,
+      "rel_imp_pct": 13.998703823720026,
+      "ci95": [
+        -0.021875,
+        -0.011875
+      ],
+      "wilcoxon_p_raw": 1.7021904977519466e-08,
+      "wilcoxon_p_holm": 1.5319714479767518e-07
+    },
+    "zz_crosstalk": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    },
+    "xx_crosstalk": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    },
+    "xz_crosstalk": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    },
+    "spectator_burst_mixed": {
+      "delta_gated_minus_d": 0.0,
+      "rel_imp_pct": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p_raw": NaN,
+      "wilcoxon_p_holm": 1.0
+    }
+  }
+}

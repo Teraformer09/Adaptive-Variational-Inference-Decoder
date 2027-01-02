@@ -1,0 +1,26 @@
+# AVID V4 — Extended Noise Channel Contract (Layer 1C)
+# Supersedes neither noise_channel_v1.yaml (phenomenological baseline) nor
+# hardware_calibration_v1.yaml; defines circuit-location & sparse J/K/L models.
+schema_version: "2.0.0"
+contract_id: "noise_channel_v2"
+
+mechanism_families:
+  single_qubit_fault:
+    pauli_set: ["X", "Y", "Z"]
+    locations: ["gate_1q", "gate_2q_participant", "idle", "reset", "ancilla_prep", "readout"]
+    units: "probability_per_location_in_[0,1]"
+  correlated_pair_pauli:
+    pauli_set: ["ZZ", "XX", "XZ", "ZX", "YY", "IZ", "ZI"]
+    locations: ["gate_2q_participant", "spectator_edge"]
+    constraint: "edge must belong to configured connectivity graph E"
+    units: "probability_per_event_in_[0,1]"
+  coherent_crosstalk_hamiltonian:
+    terms: ["J_ij * Z_i Z_j", "K_ij * X_i X_j", "L_ij * X_i Z_j"]
+    units: "Hz (converted via 2*pi to rad/s in Hamiltonian evolution)"
+    stochastic_process: ["constant", "ar1", "ou", "burst_switched"]
+    double_counting_rule: "Mechanism ownership is exclusive: a pair edge is marked 'coherent_hamiltonian' OR 'stochastic_pauli' OR 'twirled_from_coherent', never summed twice."
+  readout_reset_fault:
+    model: "2x2 row-stochastic confusion matrix + optional reset bit-flip probability"
+  regime_process:
+    regimes: ["R_S_stationary_single", "R_P_pair_crosstalk", "R_B_burst_transition", "R_M_mixed"]
+    reproducibility: "master_seed + derived SHA-256 stream seeds"

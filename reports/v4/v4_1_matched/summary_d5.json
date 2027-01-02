@@ -1,0 +1,272 @@
+{
+  "schema_version": "v4.1.0",
+  "distance": 5,
+  "execution_class": "hardware-informed simulation (no IBM Runtime)",
+  "hardware_scope_note": "d=5 is software-only (no d=5 FPGA RTL claim)",
+  "source_commit": "70840d4f380f030a193645260459739b5a8e54aa",
+  "code_profile_hash": "9ac663655c0975d1ad8c9ac3bf1a4132f4e759625953d5d18b40be9ab793c540",
+  "calibration_json": "datasets/hardware/calibration_snapshots/synthetic_grid_d5_fixture.json",
+  "calibration_sha256": "a0960f2434edf071dab8eae2e2140bfbe5c6333610192bf09fe35012e704e4c6",
+  "host": {
+    "platform": "Linux-6.18.66+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpus": 2
+  },
+  "train_seeds": [
+    2026,
+    2027,
+    2028,
+    2029
+  ],
+  "eval_seeds": [
+    4026,
+    4027,
+    4028,
+    4029,
+    4030,
+    4031,
+    4032,
+    4033,
+    4034,
+    4035,
+    4036,
+    4037,
+    4038,
+    4039,
+    4040,
+    4041,
+    4042,
+    4043,
+    4044,
+    4045
+  ],
+  "n_eval_independent_seeds": 20,
+  "n_eval_episodes": 60,
+  "rounds": 3,
+  "shots_per_episode": 64,
+  "elapsed_seconds": 123.871,
+  "z_ler_means": {
+    "A_static": 0.24296875,
+    "B_syndrome_only": 0.24296875,
+    "C_control_only": 0.24296875,
+    "D_joint": 0.24296875,
+    "E_oracle": 0.24296875
+  },
+  "x_ler_means": {
+    "A_static": 0.030989583333333334,
+    "B_syndrome_only": 0.030989583333333334,
+    "C_control_only": 0.030989583333333334,
+    "D_joint": 0.030989583333333334,
+    "E_oracle": 0.030989583333333334
+  },
+  "mechanism_attribution": {
+    "B_syndrome_only": {
+      "n_samples": 60,
+      "accuracy": 0.6666666666666666,
+      "false_pair_attribution_rate": 0.0,
+      "false_single_attribution_rate": 1.0,
+      "confusion_matrix": {
+        "R_S": {
+          "R_S": 20,
+          "R_P": 0,
+          "R_B": 0
+        },
+        "R_P": {
+          "R_S": 20,
+          "R_P": 0,
+          "R_B": 0
+        },
+        "R_B": {
+          "R_S": 0,
+          "R_P": 0,
+          "R_B": 20
+        }
+      }
+    },
+    "C_control_only": {
+      "n_samples": 60,
+      "accuracy": 0.3333333333333333,
+      "false_pair_attribution_rate": 1.0,
+      "false_single_attribution_rate": 0.0,
+      "confusion_matrix": {
+        "R_S": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_P": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_B": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        }
+      }
+    },
+    "D_joint": {
+      "n_samples": 60,
+      "accuracy": 0.35,
+      "false_pair_attribution_rate": 1.0,
+      "false_single_attribution_rate": 0.0,
+      "confusion_matrix": {
+        "R_S": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_P": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_B": {
+          "R_S": 0,
+          "R_P": 19,
+          "R_B": 1
+        }
+      }
+    },
+    "B_r2d2": {
+      "n_samples": 60,
+      "accuracy": 0.3333333333333333,
+      "false_pair_attribution_rate": 0.0,
+      "false_single_attribution_rate": 1.0,
+      "confusion_matrix": {
+        "R_S": {
+          "R_S": 20,
+          "R_P": 0,
+          "R_B": 0
+        },
+        "R_P": {
+          "R_S": 20,
+          "R_P": 0,
+          "R_B": 0
+        },
+        "R_B": {
+          "R_S": 20,
+          "R_P": 0,
+          "R_B": 0
+        }
+      }
+    },
+    "D_r2d2": {
+      "n_samples": 60,
+      "accuracy": 0.3333333333333333,
+      "false_pair_attribution_rate": 1.0,
+      "false_single_attribution_rate": 0.0,
+      "confusion_matrix": {
+        "R_S": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_P": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        },
+        "R_B": {
+          "R_S": 0,
+          "R_P": 20,
+          "R_B": 0
+        }
+      }
+    }
+  },
+  "paired_seed_comparisons_z_ler": {
+    "D_minus_A": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    },
+    "D_minus_B": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    },
+    "D_minus_C": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    },
+    "B_minus_A": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    },
+    "E_minus_A": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    },
+    "E_minus_D": {
+      "n_independent_units": 20,
+      "mean_a": 0.24296875,
+      "mean_b": 0.24296875,
+      "mean_diff_b_minus_a": 0.0,
+      "std_diff": 0.0,
+      "diff_ci95_low": 0.0,
+      "diff_ci95_high": 0.0,
+      "paired_t_stat": 0.0,
+      "paired_t_pvalue": 1.0,
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_pvalue": 1.0,
+      "paired_t_pvalue_holm": 1.0,
+      "wilcoxon_pvalue_holm": 1.0
+    }
+  },
+  "underpowered_warning": false
+}

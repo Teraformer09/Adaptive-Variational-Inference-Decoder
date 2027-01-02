@@ -1,0 +1,46 @@
+schema_version: "1.0.0"
+config_kind: "default"
+description: "Default stochastic + coherent-twirled noise configuration (no double counting)."
+single_qubit_base_p: 0.003
+readout_flip_base_p: 0.012
+reset_flip_base_p: 0.002
+ar1_rho: 0.85
+temporal_convention: "stationary_init"
+zz_crosstalk_hz_default: 1.8e5
+xx_crosstalk_hz_default: 3.0e4
+xz_crosstalk_hz_default: 1.5e4
+spectator_rate_default: 0.006
+burst_multiplier: 4.0
+enforce_no_double_counting: true
+units:
+  probability: "dimensionless_probability_per_location"
+  coupling_rate: "Hz"
+  ar1_rho: "dimensionless_autoregressive_coefficient"
+  burst_multiplier: "dimensionless_scale"
+bounds:
+  probability: [0.0, 0.5]
+  ar1_rho: [-0.999, 0.999]
+  coupling_hz: [0.0, 1.0e8]
+  burst_multiplier: [1.0, 100.0]
+seed_streams:
+  single_qubit: "noise_single_qubit"
+  pair_coupling: "ar1_couplings"
+  temporal: "noise_temporal"
+  burst: "noise_burst"
+mechanisms:
+  - id: "single_qubit_depol"
+    location_class: "one_qubit_gate"
+    channel_type: "stochastic_pauli"
+  - id: "readout_flip"
+    location_class: "measurement"
+    channel_type: "stochastic_pauli"
+  - id: "reset_flip"
+    location_class: "reset"
+    channel_type: "stochastic_pauli"
+  - id: "coherent_zz_xx_xz_twirl"
+    location_class: "two_qubit_gate"
+    channel_type: "coherent_hamiltonian_twirled"
+  - id: "spectator_crosstalk"
+    location_class: "spectator_window"
+    channel_type: "stochastic_pauli"
+contract_ref: "architecture/contracts/noise_channel_v2.yaml"

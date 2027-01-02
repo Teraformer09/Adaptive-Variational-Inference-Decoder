@@ -1,0 +1,7 @@
+v3_commit: "aac3c11fbe67e92f72ef2a4592663aa7d32fb07e"
+v4_1_commit: "506cdf147b5e520ed3c15caeba64c092dab77c99"
+v4_3_commit: "ab3a4607778c0dda7c8bdbc3f804cb13752c1f93"
+n_seeds: 100
+shots_per_seed: 128
+rounds: 3
+scenarios: ['stationary_noise', 'correlated_noise', 'heldout_multi_pair_12_67', 'alias_single_hot_matched', 'heldout_alias_single_08', 'slowly_drifting_noise', 'zz_crosstalk', 'xx_crosstalk', 'xz_crosstalk', 'spectator_burst_mixed']

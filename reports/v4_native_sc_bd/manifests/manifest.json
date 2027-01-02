@@ -1,0 +1,10 @@
+{
+  "commit": "2cd7639d44b6989f4d74070e282ef11202eceeb6",
+  "artifacts": {
+    "reports/v4_native_sc_bd/NATIVE_SC_BD_REPORT.md": "8fb5d1d52f0b373c0f7f71812e099f0f253ac86171ed13850b02f0525585ab27",
+    "reports/v4_native_sc_bd/data/native_5cfg_per_seed.csv": "7601c17a9c3ca60e7d728e4cede0712423cae324d80572d5fde363c1f64d90fc",
+    "reports/v4_native_sc_bd/data/native_5cfg_summary.csv": "142cf0458b80a2e3d05bf4fe06af55632cf275561e923fa37e56aaaf836a2df9",
+    "reports/v4_native_sc_bd/data/summary.json": "480e63769628ef9cab4de1c8e781d13206d8c7508d27f12980e5d09598067ba6",
+    "reports/v4_native_sc_bd/figures/fig_native_v3_vs_v4_gated.png": "a664f3111527b4c3b26a8d7c721547fe710c2e01e38eb52b0d241d7c05cdcc79"
+  }
+}

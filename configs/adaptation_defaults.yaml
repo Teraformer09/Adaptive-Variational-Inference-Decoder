@@ -1,0 +1,34 @@
+schema_version: "1.0.0"
+config_kind: "default"
+description: "Default Layer 2 estimator, controller, and bounded adaptation config."
+primary_controller: "r2d2_multimodal_sc"
+default_observation_mode: "SC"
+ablation_observation_modes: ["S", "SC", "SCN"]
+default_pair_projection_mode: "gated_BD"
+baseline_controller: "tabular_q_learning"
+actions:
+  - "a_S_single_emphasis"
+  - "a_P_pair_emphasis"
+  - "a_M_mixed_model"
+  - "a_H_conservative_hold"
+  - "a_B_burst_response"
+estimator_window_rounds: 64
+llr_q7_8_scale: 256.0
+llr_clip_min: -32768
+llr_clip_max: 32767
+min_confidence_for_commit: 0.35
+hysteresis_hold_steps: 1
+shadow_bank_required: true
+missing_control_fallback: "syndrome_only"
+checkpoint_schema_version: "1.0.0"
+units:
+  estimator_window_rounds: "rounds"
+  llr: "Q7.8_fixed_point"
+  min_confidence_for_commit: "dimensionless_probability"
+  hysteresis_hold_steps: "adaptation_epochs"
+bounds:
+  estimator_window_rounds: [1, 4096]
+  min_confidence_for_commit: [0.0, 1.0]
+  hysteresis_hold_steps: [0, 64]
+  llr_clip_range: [-32768, 32767]
+contract_ref: "architecture/contracts/control_observation_v1.yaml"

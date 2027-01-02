@@ -25,6 +25,8 @@
 #include <vector>
 #include <unistd.h>
 #include <signal.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 
 #include "ring_buffer.h"
 #include "noise_model.h"
@@ -78,6 +80,78 @@ static avid_hal_t                 g_hal;
 static avid_dma_ring_t            g_dma_ring;
 static avid_stage_profiler_t      g_prof_est;
 static avid_fallback_fsm_t        g_fallback;
+
+static int sc_gate_connect_unix(const char *path) {
+    if (!path || !path[0] || std::strlen(path) >= sizeof(((struct sockaddr_un *)0)->sun_path)) {
+        return -1;
+    }
+    int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0) return -1;
+    struct sockaddr_un addr{};
+    addr.sun_family = AF_UNIX;
+    std::strncpy(addr.sun_path, path, sizeof(addr.sun_path) - 1);
+    if (::connect(fd, reinterpret_cast<struct sockaddr *>(&addr), sizeof(addr)) != 0) {
+        ::close(fd);
+        return -1;
+    }
+    return fd;
+}
+
+static bool sc_gate_query(int fd, int epoch, uint32_t rounds, const uint32_t hist_x[16], const uint32_t hist_z[16],
+                          int *action_id_out, bool *project_pairs_out) {
+    if (fd < 0) return false;
+    char req[768];
+    int n = std::snprintf(req, sizeof(req),
+                          "{\"epoch\":%d,\"rounds\":%u,\"hist_x\":[",
+                          epoch, (unsigned)rounds);
+    for (int s = 0; s < 16 && n > 0 && n < (int)sizeof(req) - 64; ++s) {
+        n += std::snprintf(req + n, sizeof(req) - (size_t)n, "%s%u", s ? "," : "", (unsigned)hist_x[s]);
+    }
+    if (n <= 0 || n >= (int)sizeof(req) - 64) return false;
+    n += std::snprintf(req + n, sizeof(req) - (size_t)n, "],\"hist_z\":[");
+    for (int s = 0; s < 16 && n > 0 && n < (int)sizeof(req) - 16; ++s) {
+        n += std::snprintf(req + n, sizeof(req) - (size_t)n, "%s%u", s ? "," : "", (unsigned)hist_z[s]);
+    }
+    if (n <= 0 || n >= (int)sizeof(req) - 8) return false;
+    n += std::snprintf(req + n, sizeof(req) - (size_t)n, "]}\n");
+    if (n <= 0 || n >= (int)sizeof(req)) return false;
+
+    size_t sent = 0;
+    while (sent < static_cast<size_t>(n)) {
+        ssize_t w = ::send(fd, req + sent, static_cast<size_t>(n) - sent, MSG_NOSIGNAL);
+        if (w <= 0) return false;
+        sent += static_cast<size_t>(w);
+    }
+
+    char resp[256];
+    size_t rpos = 0;
+    while (rpos + 1 < sizeof(resp)) {
+        char ch = 0;
+        ssize_t r = ::recv(fd, &ch, 1, 0);
+        if (r <= 0) return false;
+        if (ch == '\n') break;
+        resp[rpos++] = ch;
+    }
+    resp[rpos] = '\0';
+
+    const char *ap = std::strstr(resp, "\"action_id\":");
+    const char *pp = std::strstr(resp, "\"project_pairs\":");
+    if (!ap || !pp) return false;
+    int aid = std::atoi(ap + 12);
+    const char *pv = pp + 16;
+    while (*pv == ' ' || *pv == '\t') ++pv;
+    bool prop = false;
+    if (*pv == '1' || std::strncmp(pv, "true", 4) == 0) {
+        prop = true;
+    } else if (*pv == '0' || std::strncmp(pv, "false", 5) == 0) {
+        prop = false;
+    } else {
+        return false;
+    }
+    if (action_id_out) *action_id_out = aid;
+    if (project_pairs_out) *project_pairs_out = prop;
+    return true;
+}
 
 static volatile int g_running = 1;
 static void sigint_handler(int) { g_running = 0; }
@@ -705,6 +779,8 @@ int main(int argc, char *argv[]) {
     std::string state_out_str;
     std::string trace_out_str;
     std::string diag_window_out_str;
+    std::string sc_gate_socket_str;
+    std::string sc_gate_override_str = "auto";
     std::string calibration_mode_str = "auto";
     std::string calibration_rule_str = "veto";
     bool        project_pairs        = true; /* V3 ablation flag: default true preserves Mode D (joint_dp_proj) */
@@ -1012,6 +1088,22 @@ int main(int argc, char *argv[]) {
                 return 2;
             }
             diag_window_out_str = argv[++i];
+        } else if (std::strcmp(argv[i], "--sc-gate-socket") == 0) {
+            if (i + 1 >= argc) {
+                std::fprintf(stderr, "[avid_daemon] Missing value for --sc-gate-socket\n");
+                return 2;
+            }
+            sc_gate_socket_str = argv[++i];
+        } else if (std::strcmp(argv[i], "--sc-gate-override") == 0) {
+            if (i + 1 >= argc) {
+                std::fprintf(stderr, "[avid_daemon] Missing value for --sc-gate-override\n");
+                return 2;
+            }
+            sc_gate_override_str = argv[++i];
+            if (sc_gate_override_str != "auto" && sc_gate_override_str != "force_b" && sc_gate_override_str != "force_d") {
+                std::fprintf(stderr, "[avid_daemon] Invalid --sc-gate-override (expected auto|force_b|force_d)\n");
+                return 2;
+            }
         } else if (std::strcmp(argv[i], "--no-project-pairs") == 0) {
             project_pairs = false;
         } else if (std::strcmp(argv[i], "--project-pairs") == 0) {
@@ -1452,6 +1544,21 @@ int main(int argc, char *argv[]) {
         diag_fp = std::fopen(diag_window_out_str.c_str(), "w");
     }
     uint64_t total_pair_projection_edits = 0ULL;
+    int      sc_gate_fd = -1;
+    uint64_t sc_gate_queries = 0ULL;
+    uint64_t sc_gate_mode_d_count = 0ULL;
+    uint64_t sc_gate_errors = 0ULL;
+    if (!sc_gate_socket_str.empty()) {
+        sc_gate_fd = sc_gate_connect_unix(sc_gate_socket_str.c_str());
+        if (sc_gate_fd < 0) {
+            std::fprintf(stderr, "[avid_daemon] Failed to connect --sc-gate-socket: %s\n", sc_gate_socket_str.c_str());
+            if (diag_fp) std::fclose(diag_fp);
+            if (truth_fp) std::fclose(truth_fp);
+            if (stim_fp) std::fclose(stim_fp);
+            avid_hal_close(&g_hal);
+            return 2;
+        }
+    }
 
     double last_res_tvd = 0.0;
     double last_post_var_21[21];
@@ -1930,11 +2037,31 @@ int main(int argc, char *argv[]) {
             }
             int win_pair_edits_z = 0;
             int win_pair_edits_x = 0;
+            int sc_action_id = -1;
+            bool sc_proposed_pp = project_pairs;
+            bool effective_project_pairs = project_pairs;
+            if (sc_gate_fd >= 0) {
+                if (sc_gate_query(sc_gate_fd, epochs, acc_rounds, hist_x, hist_z, &sc_action_id, &sc_proposed_pp)) {
+                    sc_gate_queries++;
+                    if (sc_proposed_pp) sc_gate_mode_d_count++;
+                    if (sc_gate_override_str == "force_b") {
+                        effective_project_pairs = false;
+                    } else if (sc_gate_override_str == "force_d") {
+                        effective_project_pairs = true;
+                    } else {
+                        effective_project_pairs = sc_proposed_pp;
+                    }
+                } else {
+                    sc_gate_errors++;
+                    /* Fail closed to CLI static project_pairs flag */
+                    effective_project_pairs = project_pairs;
+                }
+            }
             if (pair_weight_scale > 0.0 && bounds_ok) {
                 const double *gains_ptr = (std::strcmp(controller_mode, "avid_r2d2") == 0) ? r2d2_gains : nullptr;
                 g_model_z.to_pair_projected_q7_8_llr(base_q78_z, gains_ptr, pair_weight_scale, false, nullptr);
-                g_model_z.to_pair_projected_q7_8_llr(cand_q78_z, gains_ptr, pair_weight_scale, project_pairs, &win_pair_edits_z);
-                g_model_x.to_pair_projected_q7_8_llr(cand_q78_x, nullptr, pair_weight_scale, project_pairs, &win_pair_edits_x);
+                g_model_z.to_pair_projected_q7_8_llr(cand_q78_z, gains_ptr, pair_weight_scale, effective_project_pairs, &win_pair_edits_z);
+                g_model_x.to_pair_projected_q7_8_llr(cand_q78_x, nullptr, pair_weight_scale, effective_project_pairs, &win_pair_edits_x);
                 total_pair_projection_edits += static_cast<uint64_t>(win_pair_edits_z);
 
                 /* Detect first epoch where any hotspot pair reduces effective LLR below baseline */
@@ -2069,8 +2196,12 @@ int main(int argc, char *argv[]) {
                 for (int q = 0; q < 9; ++q) {
                     std::fprintf(diag_fp, "%s%d", q ? "," : "", (int)cand_q78_z[q]);
                 }
-                std::fprintf(diag_fp, "],\"pair_edits_z\":%d,\"pair_edits_x\":%d,\"commit_acked\":%s,\"weight_bank_commits\":%u}\n",
+                std::fprintf(diag_fp, "],\"pair_edits_z\":%d,\"pair_edits_x\":%d,\"sc_gate_active\":%s,\"sc_action_id\":%d,\"sc_proposed_project_pairs\":%s,\"effective_project_pairs\":%s,\"commit_acked\":%s,\"weight_bank_commits\":%u}\n",
                              win_pair_edits_z, win_pair_edits_x,
+                             (sc_gate_fd >= 0) ? "true" : "false",
+                             sc_action_id,
+                             sc_proposed_pp ? "true" : "false",
+                             effective_project_pairs ? "true" : "false",
                              epoch_commit_acked ? "true" : "false",
                              (unsigned)commit_ack_count);
             }
@@ -2128,6 +2259,7 @@ int main(int argc, char *argv[]) {
     if (wfp) std::fclose(wfp);
     if (rfp) std::fclose(rfp);
     if (diag_fp) std::fclose(diag_fp);
+    if (sc_gate_fd >= 0) ::close(sc_gate_fd);
 
     bool state_out_written = false;
     if (!state_out_str.empty()) {
@@ -2262,6 +2394,9 @@ int main(int argc, char *argv[]) {
                 "  \"scheduler_commit_delay_rounds\": %d,\n"
                 "  \"project_pairs\": %s,\n"
                 "  \"pair_projection_edits\": %llu,\n"
+                "  \"sc_gate_queries\": %llu,\n"
+                "  \"sc_gate_mode_d_count\": %llu,\n"
+                "  \"sc_gate_errors\": %llu,\n"
                 "  \"ring_buffer_count\": %d,\n"
                 "  \"validator_valid_packets\": %llu,\n"
                 "  \"validator_invalid_flags\": %llu,\n"
@@ -2388,6 +2523,9 @@ int main(int argc, char *argv[]) {
                 commit_delay_rounds,
                 project_pairs ? "true" : "false",
                 (unsigned long long)total_pair_projection_edits,
+                (unsigned long long)sc_gate_queries,
+                (unsigned long long)sc_gate_mode_d_count,
+                (unsigned long long)sc_gate_errors,
                 g_ring_buf.count,
                 (unsigned long long)g_dma_ring.validator.valid_count,
                 (unsigned long long)g_dma_ring.validator.invalid_flag_count,

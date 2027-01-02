@@ -1,0 +1,7 @@
+distance: 3
+rounds: 3
+shots: 64
+schedule_mode: "sequential_css"
+adaptive: false
+enable_control: false
+calibration_json: "datasets/hardware/calibration_snapshots/synthetic_sherbrooke_d3_fixture.json"
