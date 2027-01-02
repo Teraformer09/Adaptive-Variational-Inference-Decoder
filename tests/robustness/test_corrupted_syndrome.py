@@ -14,5 +14,12 @@ def test_corrupted_syndrome_missing_fields_rejected():
         def to_inference_dict(self):
             return {"trajectory_id": "bad", "true_params": {"secret": 1}}
 
-    with pytest.raises(Exception):
+    with pytest.raises(ValueError, match="Forbidden ground-truth"):
         rec.record(_BadTraj())
+
+    class _MissingTraj:
+        def to_inference_dict(self):
+            return {"trajectory_id": "incomplete"}
+
+    with pytest.raises(ValueError, match="missing required"):
+        rec.record(_MissingTraj())
