@@ -98,3 +98,49 @@ def summarize_paired_rates(
         "wilcoxon_stat": w_stat_val,
         "wilcoxon_pvalue": w_p_val,
     }
+
+
+def tost_equivalence_test(
+    vals_a: Sequence[float],
+    vals_b: Sequence[float],
+    *,
+    margin: float,
+    alpha: float = 0.05,
+) -> Dict[str, object]:
+    """Two One-Sided Tests (TOST) equivalence procedure for paired differences b - a.
+
+    Declares practical equivalence only when both one-sided tests reject outside [-margin, +margin].
+    """
+    if margin <= 0.0 or not np.isfinite(margin):
+        raise ValueError(f"Equivalence margin must be finite and > 0, got {margin!r}")
+    a = np.asarray(vals_a, dtype=float)
+    b = np.asarray(vals_b, dtype=float)
+    if a.shape != b.shape or a.size < 2:
+        raise ValueError("TOST requires paired arrays of matching shape with n >= 2")
+    diff = b - a
+    mean_d = float(diff.mean())
+    se = float(diff.std(ddof=1) / math.sqrt(diff.size))
+    if se == 0.0:
+        # Degenerate zero variance: do not treat zero-width sample variance as proof of equivalence!
+        return {
+            "equivalent": False,
+            "mean_diff": mean_d,
+            "margin": float(margin),
+            "p_low": 1.0,
+            "p_high": 1.0,
+            "p_tost": 1.0,
+            "note": "zero_variance_cannot_claim_tost_equivalence",
+        }
+    df = diff.size - 1
+    p_low = float(1.0 - stats.t.cdf((mean_d + margin) / se, df=df))
+    p_high = float(stats.t.cdf((mean_d - margin) / se, df=df))
+    p_tost = max(p_low, p_high)
+    return {
+        "equivalent": bool(p_tost < alpha),
+        "mean_diff": mean_d,
+        "margin": float(margin),
+        "p_low": p_low,
+        "p_high": p_high,
+        "p_tost": p_tost,
+        "note": "ok",
+    }

@@ -108,9 +108,54 @@ def _order_stabilizers_hook_mitigated(stabs):
 class DynamicCircuitManager:
     """Builds and safely reconfigures rotated surface-code circuits across explicit boundaries."""
 
+    ALLOWED_CHANGE_CLASSES = ("pulse_param", "noise_param", "gate_schedule", "stabilizer_support", "topology")
+    REJECTED_CHANGE_CLASSES = ("unverified_gate_replacement", "mid_round_mutation")
+
     def __init__(self) -> None:
         self._active_config: DynamicCircuitConfig | None = None
         self._history: List[Dict[str, object]] = []
+
+    def classify_reconfiguration(self, new_cfg: DynamicCircuitConfig, *, change_class: str = "auto") -> str:
+        if change_class != "auto":
+            return change_class
+        if self._active_config is None:
+            return "topology"
+        prev = self._active_config
+        if prev.distance != new_cfg.distance or prev.ancilla_strategy != new_cfg.ancilla_strategy:
+            return "topology"
+        if prev.rounds != new_cfg.rounds or prev.logical_basis != new_cfg.logical_basis:
+            return "stabilizer_support"
+        if prev.schedule_mode != new_cfg.schedule_mode:
+            return "gate_schedule"
+        return "pulse_param"
+
+    def request_reconfiguration(
+        self,
+        new_cfg: DynamicCircuitConfig,
+        *,
+        change_class: str = "auto",
+        reason: str = "unspecified",
+        safe_boundary: bool = True,
+    ) -> Tuple[bool, BuiltSurfaceCodeCircuit | None, Dict[str, object]]:
+        cls_name = self.classify_reconfiguration(new_cfg, change_class=change_class)
+        prev_hash = self._active_config.configuration_hash() if self._active_config else ""
+        if not safe_boundary or cls_name == "mid_round_mutation":
+            rec = {"accepted": False, "change_class": "mid_round_mutation", "reason": reason, "prev_hash": prev_hash, "new_hash": ""}
+            return False, None, rec
+        if cls_name == "unverified_gate_replacement":
+            rec = {"accepted": False, "change_class": cls_name, "reason": "unverified_gate_replacement_rejected", "prev_hash": prev_hash, "new_hash": ""}
+            return False, None, rec
+        built = self.build(new_cfg, allow_mid_round=False)
+        rec = {
+            "accepted": True,
+            "change_class": cls_name,
+            "reason": reason,
+            "prev_hash": prev_hash,
+            "new_hash": new_cfg.configuration_hash(),
+            "circuit_hash": built.logical_circuit_hash,
+            "requires_decoder_graph_rebuild": cls_name in ("stabilizer_support", "topology"),
+        }
+        return True, built, rec
 
     @property
     def active_config(self) -> DynamicCircuitConfig | None:
