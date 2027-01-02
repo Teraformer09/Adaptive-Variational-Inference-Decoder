@@ -1,0 +1,7 @@
+s_x            expected 0x0004  got 0x0004
+s_z            expected 0x0001  got 0x0001
+word           expected 0x0114  got 0x0114
+recovered s_x  expected 0x0004  got 0x0004
+recovered s_z  expected 0x0001  got 0x0001
+bytes (little-endian): 14 01 00 00 00 00 00 00
+PASS
