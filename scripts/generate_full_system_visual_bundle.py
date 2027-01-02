@@ -146,15 +146,15 @@ def _plot_pulse_waveforms_and_schedule(out_dir: Path) -> Dict[str, object]:
     ops = [
         {"op_id": "rx_init_a0", "gate_name": "H_DRAG", "qubits": [9], "start_s": 0.0, "duration_s": 40e-9, "round_index": 0},
         {"op_id": "rx_init_a1", "gate_name": "H_DRAG", "qubits": [10], "start_s": 0.0, "duration_s": 40e-9, "round_index": 0},
-        {"op_id": "cx_x0_q0", "gate_name": "CR_CX", "qubits": [9, 0], "start_s": 40e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "cx_x1_q1", "gate_name": "CR_CX", "qubits": [10, 1], "start_s": 40e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "cx_x1_q4", "gate_name": "CR_CX", "qubits": [10, 4], "start_s": 280e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "cx_x2_q5", "gate_name": "CR_CX", "qubits": [11, 5], "start_s": 280e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "cx_z0_q3", "gate_name": "CR_CX", "qubits": [3, 12], "start_s": 520e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "cx_z3_q4", "gate_name": "CR_CX", "qubits": [4, 15], "start_s": 520e-9, "duration_s": 240e-9, "round_index": 0},
-        {"op_id": "rx_fin_a0", "gate_name": "H_DRAG", "qubits": [9], "start_s": 760e-9, "duration_s": 40e-9, "round_index": 0},
-        {"op_id": "ro_anc_x", "gate_name": "MEAS_BOX", "qubits": [9, 10, 11], "start_s": 800e-9, "duration_s": 420e-9, "round_index": 0},
-        {"op_id": "ro_anc_z", "gate_name": "MEAS_BOX", "qubits": [12, 13, 14, 15], "start_s": 800e-9, "duration_s": 420e-9, "round_index": 0},
+        {"op_id": "cx_x0_q0", "gate_name": "CR_CX", "qubits": [9, 0], "start_s": 42e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "cx_x1_q1", "gate_name": "CR_CX", "qubits": [10, 1], "start_s": 42e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "cx_x1_q4", "gate_name": "CR_CX", "qubits": [10, 4], "start_s": 284e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "cx_x2_q5", "gate_name": "CR_CX", "qubits": [11, 5], "start_s": 284e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "cx_z0_q3", "gate_name": "CR_CX", "qubits": [3, 12], "start_s": 526e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "cx_z3_q4", "gate_name": "CR_CX", "qubits": [4, 15], "start_s": 526e-9, "duration_s": 240e-9, "round_index": 0},
+        {"op_id": "rx_fin_a0", "gate_name": "H_DRAG", "qubits": [9], "start_s": 768e-9, "duration_s": 40e-9, "round_index": 0},
+        {"op_id": "ro_anc_x", "gate_name": "MEAS_BOX", "qubits": [9, 10, 11], "start_s": 810e-9, "duration_s": 420e-9, "round_index": 0},
+        {"op_id": "ro_anc_z", "gate_name": "MEAS_BOX", "qubits": [12, 13, 14, 15], "start_s": 810e-9, "duration_s": 420e-9, "round_index": 0},
     ]
     sched = build_circuit_pulse_schedule(ops, connectivity=connectivity, reject_same_qubit_overlap=True)
 
@@ -197,7 +197,7 @@ def _plot_pulse_waveforms_and_schedule(out_dir: Path) -> Dict[str, object]:
 
     paths = _save_both(fig, out_dir, "pulse_waveforms_and_schedule")
     n_overlap = sum(1 for op in sched if op.overlapping_op_ids)
-    return {"n_scheduled_ops": len(sched), "n_overlapping_ops": n_overlap, "round_duration_ns": 1220.0, **paths}
+    return {"n_scheduled_ops": len(sched), "n_overlapping_ops": n_overlap, "round_duration_ns": 1230.0, **paths}
 
 
 def _plot_pipeline_architecture(out_dir: Path) -> Dict[str, object]:
